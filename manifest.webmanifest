@@ -1,0 +1,16 @@
+{
+  "name": "Studentenkompas Green Office",
+  "short_name": "Studentenkompas",
+  "description": "Kompas voor startende stagiairs bij de HAN Green Office.",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D150E",
+  "theme_color": "#0D150E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
