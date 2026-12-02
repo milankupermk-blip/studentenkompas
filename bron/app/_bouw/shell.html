@@ -1,0 +1,87 @@
+<div class="welkom" id="welkom" role="dialog" aria-modal="true" aria-labelledby="welkomkop" hidden>
+  <div class="bubbels" aria-hidden="true">
+    <span style="--x:6%;--y:12%;--r:-3deg;--d:.25s">Mag AI mijn plan van aanpak schrijven?</span>
+    <span style="--x:70%;--y:9%;--r:2deg;--d:.4s">Wat moet ik nu doen?</span>
+    <span style="--x:4%;--y:44%;--r:2deg;--d:.55s">Wie is mijn stagebegeleider?</span>
+    <span style="--x:76%;--y:36%;--r:-2deg;--d:.7s">Hoe meld ik me ziek?</span>
+    <span style="--x:9%;--y:80%;--r:-2deg;--d:.85s">Mijn opdracht is onduidelijk</span>
+    <span style="--x:68%;--y:82%;--r:3deg;--d:1s">Wie beslist hier eigenlijk?</span>
+    <span style="--x:38%;--y:5%;--r:1deg;--d:1.15s">Welke AI-tool gebruik ik?</span>
+    <span style="--x:80%;--y:60%;--r:2deg;--d:1.3s">Waar sla ik mijn werk op?</span>
+    <span style="--x:2%;--y:64%;--r:-1deg;--d:1.45s">Welk hulpmiddel past?</span>
+    <span style="--x:42%;--y:91%;--r:-2deg;--d:1.6s">Wie vult mijn beoordeling in?</span>
+  </div>
+  <div class="welkom-in">
+    <svg class="welkom-logo" viewBox="0 0 38 38" aria-hidden="true">
+      <circle class="wring" cx="19" cy="19" r="17" transform="rotate(-90 19 19)"/>
+      <g class="wnaald">
+        <path d="M19 4 C25 10 25 16 19 19 C13 16 13 10 19 4 Z" fill="var(--blad)"/>
+        <polygon points="19,33 15.5,19 19,21 22.5,19" fill="var(--op-nacht-2)"/>
+        <circle cx="19" cy="19" r="2" fill="var(--nacht)"/>
+      </g>
+    </svg>
+    <div class="eyebrow">HAN Green Office</div>
+    <h1 id="welkomkop">Studentenkompas</h1>
+    <p>Loop je vast? Begin bij het kompas.</p>
+    <div class="acties">
+      <button type="button" class="knop licht" id="welkom-start">Open het kompas</button>
+      <button type="button" class="knop glas" data-film>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg>
+        Bekijk de film, 1 minuut
+      </button>
+    </div>
+    <small>Voor iedereen die net begint bij de Green Office</small>
+  </div>
+</div>
+
+<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Introfilm Studentenkompas" hidden>
+  <div class="film-in">
+    <div class="film-balk"><b>Het Studentenkompas in een minuut</b><button type="button" class="film-dicht" id="film-dicht">Sluiten</button></div>
+    <video id="filmvideo" controls playsinline preload="none" src="intro.mp4"></video>
+    <p class="film-fout" id="film-fout" hidden>De film kon niet laden. De rest van het kompas werkt gewoon.</p>
+  </div>
+</div>
+
+<aside class="zij" id="zij">
+  <button type="button" class="skip" id="skip">Ga naar de inhoud</button>
+  <a class="brand" href="#home" aria-label="Studentenkompas, naar start">
+    <svg width="40" height="40" viewBox="0 0 38 38" aria-hidden="true">
+      <circle cx="19" cy="19" r="17" fill="none" stroke="var(--op-nacht)" stroke-opacity=".3" stroke-width="1.8"/>
+      <g id="logonaald">
+        <path d="M19 4 C25 10 25 16 19 19 C13 16 13 10 19 4 Z" fill="var(--blad)"/>
+        <polygon points="19,33 15.5,19 19,21 22.5,19" fill="var(--op-nacht-2)"/>
+        <circle cx="19" cy="19" r="2" fill="var(--nacht)"/>
+      </g>
+    </svg>
+    <div><strong>Studentenkompas</strong><span>HAN Green Office</span></div>
+  </a>
+  <nav class="tabs" aria-label="Onderdelen">
+    <a href="#home" data-nav="home"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M12.8 7.2 11.3 11.3 7.2 12.8 8.7 8.7z"/></svg><span>Ik loop vast</span></a>
+    <a href="#fase" data-nav="fase"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="15" r="2"/><circle cx="16" cy="5" r="2"/><path d="M6 15h5a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h5" stroke-dasharray="0"/></svg><span>Waar sta ik</span></a>
+    <a href="#scherper" data-nav="scherper"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l1-4L14 3l3 3L7 16z"/><path d="M12 5l3 3"/></svg><span>Vraagscherper</span></a>
+    <a href="#wijzer" data-nav="wijzer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="15" height="10" rx="2"/><path d="M7 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 13 5v1.5M2.5 11h15"/></svg><span>Hulpmiddelen</span></a>
+    <a href="#praktisch" data-nav="praktisch"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8h14M7 2.5v3M13 2.5v3"/></svg><span>Praktisch</span></a>
+    <a href="#faq" data-nav="faq"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.8 7.8a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.9-1.1 1.6"/><path d="M10 14.2v.1"/></svg><span>Vragen</span></a>
+  </nav>
+  <div class="zij-voet">
+    <button type="button" class="filmknop" data-film>
+      <span class="speel" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M4 2v10l8-5z" fill="currentColor"/></svg></span>
+      <b>Introfilm</b><small>Het kompas in een minuut</small>
+    </button>
+    <small>Versie 4 · november 2026</small>
+  </div>
+</aside>
+
+<div class="inhoud" id="inhoud">
+  <div class="proto" id="protobalk" hidden>
+    <div class="wrap"><b>Prototype</b><span>Inhoud met het label <span class="tag" style="margin:0">checken</span> moet voor livegang nagekeken worden door de Green Office. Hulpmiddelen met een stippellijn hebben nog geen link; die met een pijltje openen de Green Office-app.</span></div>
+  </div>
+  <main class="wrap" id="app"></main>
+  <footer class="voet">
+    <div class="wrap">
+      <span>Studentenkompas voor startende stagiairs · HAN Green Office · Versie 4, november 2026</span>
+      <span id="voetfeedback"></span>
+      <span class="opslagnoot">Wat je invult en afvinkt blijft alleen in deze browser, op dit apparaat. Op een ander apparaat begin je opnieuw. <button type="button" class="wis" id="wis">Wis mijn gegevens</button> <span id="wis-status" role="status"></span></span>
+    </div>
+  </footer>
+</div>

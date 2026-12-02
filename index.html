@@ -1,9 +1,11 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D150E"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>Studentenkompas Green Office</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D150E"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
   --paper:#F7F4F0; --surface:#FFFFFF; --ink:#1C1713; --ink-2:#7A6E66; --ink-3:#5E544D; --line:#E4DDD6;
@@ -673,8 +675,49 @@ footer.voet .wrap{padding-block:0}
 @media (max-width:1100px){
   .bubbels span:nth-child(3), .bubbels span:nth-child(4), .bubbels span:nth-child(8), .bubbels span:nth-child(9){display:none}
 }
-</style>
 
+/* =========================================================
+   Ronde na de kritische scan (2 dec 2026): toegankelijkheid, telefoon, contrast
+   ========================================================= */
+:root{--ink-2:#6B6059; --rand-invoer:#8A8079}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--rand-invoer:#7C8779} }
+:root[data-theme="dark"]{--rand-invoer:#7C8779}
+.search input, .veld textarea, .veld select, .mijn select, .bordform input, .optflow textarea{border-color:var(--rand-invoer)}
+.hero .search input{border-color:rgba(243,240,234,.5)}
+.hero .search input::placeholder{color:var(--op-nacht); opacity:.82}
+.miniladder li.gedaan{opacity:.85}
+
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.skip{position:absolute; left:-9999px; top:8px; z-index:40; padding:10px 16px; border-radius:10px; border:0; background:var(--blad); color:var(--nacht); font-weight:700; cursor:pointer}
+.skip:focus{left:8px}
+#app h1[tabindex="-1"]:focus{outline:none}
+
+.opslagnoot{flex-basis:100%; font-size:13px}
+.wis{background:none; border:0; padding:4px 0; color:var(--groen-ink); text-decoration:underline; cursor:pointer; font-size:13px; min-height:24px}
+#wis-status{color:var(--warn); font-weight:600}
+.voorbeeldlabel button{min-height:24px}
+
+.welkom .acties{animation-delay:.6s}
+.welkom-in > small{animation-delay:.8s}
+.bubbels span{animation-iteration-count:1, 6}
+.welkom.klaar .bubbels span{animation:zweef 6s ease-in-out 4 alternate}
+
+@media (max-width:1020px){
+  .uitvoer, .wijzerkaart{position:static}
+  .zij nav.tabs{-webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent); padding-right:28px}
+}
+@media (max-width:760px){
+  .hero{padding:18px 18px 20px; gap:12px}
+  .kompas svg{width:92px}
+  .hero h1{font-size:clamp(30px,9vw,40px); margin-top:6px}
+  .hero .lead{font-size:15px; margin-top:10px}
+  .hero .search{margin-top:16px}
+  .hero .search input{padding:13px 44px 13px 44px}
+  .home{margin-top:22px}
+  .proto{font-size:12.5px; padding-block:6px}
+}
+</style>
+</head><body>
 <div class="welkom" id="welkom" role="dialog" aria-modal="true" aria-labelledby="welkomkop" hidden>
   <div class="bubbels" aria-hidden="true">
     <span style="--x:6%;--y:12%;--r:-3deg;--d:.25s">Mag AI mijn plan van aanpak schrijven?</span>
@@ -720,6 +763,7 @@ footer.voet .wrap{padding-block:0}
 </div>
 
 <aside class="zij" id="zij">
+  <button type="button" class="skip" id="skip">Ga naar de inhoud</button>
   <a class="brand" href="#home" aria-label="Studentenkompas, naar start">
     <svg width="40" height="40" viewBox="0 0 38 38" aria-hidden="true">
       <circle cx="19" cy="19" r="17" fill="none" stroke="var(--op-nacht)" stroke-opacity=".3" stroke-width="1.8"/>
@@ -757,6 +801,7 @@ footer.voet .wrap{padding-block:0}
     <div class="wrap">
       <span>Studentenkompas voor startende stagiairs · HAN Green Office · Versie 4, november 2026</span>
       <span id="voetfeedback"></span>
+      <span class="opslagnoot">Wat je invult en afvinkt blijft alleen in deze browser, op dit apparaat. Op een ander apparaat begin je opnieuw. <button type="button" class="wis" id="wis">Wis mijn gegevens</button> <span id="wis-status" role="status"></span></span>
     </div>
   </footer>
 </div>
@@ -1854,7 +1899,7 @@ function viewHome(){
       <div class="overslaan"><b>Direct naar je stagebegeleider of iemand van het MT</b> bij persoonlijke omstandigheden, een onveilige situatie of als je stage in gevaar komt. Gaat het om ongewenst gedrag, zoals intimidatie, pesten of discriminatie? Dan kun je ook naar een <a href="${esc(BRONNEN.vertrouwenspersoon.url)}" target="_blank" rel="noopener">vertrouwenspersoon van de HAN</a>.</div>
     </aside>
   </div>`;
-  zetNaald();
+  zetNaald(); startKompas();
   bindRoute(app);
   bindMijn(app, () => { const y = scrollY; viewHome(); scrollTo(0, y); });
   const inp = $("#zoek"), res = $("#zoekres");
@@ -1913,7 +1958,7 @@ function viewKnoop(id){
         ? `<a class="optie optielink" href="${esc(o.link)}"><span class="bol" aria-hidden="true"></span><span>${esc(o.label)}</span><span class="pijl" aria-hidden="true">&rarr;</span></a>`
         : `<button type="button" class="optie" data-i="${i}" aria-pressed="${!!o.naar && o.naar===gekozen}"><span class="bol" aria-hidden="true"></span>${esc(o.label)}</button>`).join("")}
     </div></div>` : ""}
-    <div id="uitkomst"></div>
+    <div id="uitkomst" aria-live="polite"></div>
   </div>`;
   if (opties){
     app.querySelectorAll("button.optie").forEach(b => b.addEventListener("click", () => {
@@ -2317,7 +2362,7 @@ function viewPraktisch(deel){
       <thead><tr><th scope="col">Wie</th>${DAGEN.map(([k,d]) => `<th scope="col"><span class="lang">${d}</span><span class="kort">${k}</span></th>`).join("")}</tr></thead>
       <tbody>${MENSEN.map(m => `<tr><th scope="row">${esc(m.naam)}</th>${DAGEN.map(([k,d]) => {
         const er = m.dagen && m.dagen.includes(k);
-        return `<td>${roosterLeeg ? '<span class="onbekend" aria-label="nog niet bekend">?</span>' : er ? `<span class="er" aria-label="${esc(m.naam)} is er op ${d.toLowerCase()}"></span>` : '<span class="niet" aria-label="niet aanwezig"></span>'}</td>`; }).join("")}</tr>`).join("")}</tbody>
+        return `<td>${roosterLeeg ? '<span class="onbekend" aria-hidden="true">?</span><span class="sr">nog niet bekend</span>' : er ? `<span class="er" aria-hidden="true"></span><span class="sr">aanwezig</span>` : '<span class="niet" aria-hidden="true"></span><span class="sr">afwezig</span>'}</td>`; }).join("")}</tr>`).join("")}</tbody>
     </table></div>
   </section>
 
@@ -2510,32 +2555,39 @@ function kompasSvg(){
   </svg>`;
 }
 
-/* De naald veert naar zijn doel, zoals een echt kompas: iets doorschieten, dan tot rust komen. */
-const K = {a:-140, w:0, doel:0, vast:false, t:0, graad:""};
+/* De naald veert naar zijn doel, zoals een echt kompas: iets doorschieten, dan tot rust komen.
+   De lus stopt zodra de naald stilstaat, de startpagina weg is of het venster verborgen is. */
+const K = {a:-140, w:0, doel:0, vast:false, t:0};
+let kompasLoopt = false, rustSinds = 0;
 function zetNaald(){
   const n = document.getElementById("naald");
-  if (!n) return;
-  n.setAttribute("transform", "rotate(" + K.a.toFixed(2) + ")");
-  const g = Math.round(((K.a % 360) + 360) % 360) % 360;
-  const tekst = String(g).padStart(3, "0") + "° " + WIND[Math.round(g / 45) % 8];
-  if (tekst !== K.graad){ K.graad = tekst; const el = document.getElementById("koersgraad"); if (el) el.textContent = tekst; }
+  if (n) n.setAttribute("transform", "rotate(" + K.a.toFixed(2) + ")");
+}
+function startKompas(){
+  if (kompasLoopt || RUSTIG.matches || document.hidden || !document.getElementById("naald")) return;
+  kompasLoopt = true; K.t = 0; rustSinds = 0;
+  requestAnimationFrame(kompasTik);
 }
 function kompasTik(ts){
-  const dt = Math.min(.05, (ts - K.t) / 1000 || .016); K.t = ts;
-  if (document.getElementById("naald")){
-    let doel = K.doel;
-    if (!K.vast) doel += Math.sin(ts / 1900) * 5 + Math.sin(ts / 640) * 1.6;
-    const verschil = ((doel - K.a + 540) % 360 + 360) % 360 - 180;
-    K.w += (verschil * 42 - K.w * 5.2) * dt;
-    K.a += K.w * dt;
-    zetNaald();
-  }
+  if (!document.getElementById("naald") || document.hidden){ kompasLoopt = false; return; }
+  const dt = K.t ? Math.min(.05, (ts - K.t) / 1000) : .016; K.t = ts;
+  let doel = K.doel, wiebel = 0;
+  if (!K.vast){
+    if (!rustSinds) rustSinds = ts;
+    wiebel = Math.max(0, 1 - (ts - rustSinds) / 6000);           // zes seconden zacht zoeken, dan stil
+    doel += (Math.sin(ts / 1900) * 5 + Math.sin(ts / 640) * 1.6) * wiebel;
+  } else rustSinds = 0;
+  const verschil = ((doel - K.a + 540) % 360 + 360) % 360 - 180;
+  K.w += (verschil * 42 - K.w * 5.2) * dt;
+  K.a += K.w * dt;
+  zetNaald();
+  if (wiebel === 0 && Math.abs(verschil) < .05 && Math.abs(K.w) < .05){ kompasLoopt = false; return; }
   requestAnimationFrame(kompasTik);
 }
 function koers(hoek, naam, vast){
   K.doel = hoek; K.vast = vast;
   const el = document.getElementById("koersnaam"); if (el) el.textContent = naam;
-  if (RUSTIG.matches){ K.a = hoek; K.w = 0; zetNaald(); }
+  if (RUSTIG.matches){ K.a = hoek; K.w = 0; zetNaald(); } else startKompas();
 }
 const knoopLink = e => e.target.closest ? e.target.closest(".knopen a[data-hoek]") : null;
 ["mouseover","focusin"].forEach(ev => app.addEventListener(ev, e => {
@@ -2552,27 +2604,48 @@ app.addEventListener("pointermove", e => {
   const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
   if (Math.hypot(dx, dy) < 14) return;
   K.doel = Math.atan2(dx, -dy) * 180 / Math.PI; K.vast = true;
-  if (RUSTIG.matches){ K.a = K.doel; zetNaald(); }
+  if (RUSTIG.matches){ K.a = K.doel; zetNaald(); } else startKompas();
 });
 app.addEventListener("pointerout", e => {
   const hero = e.target.closest ? e.target.closest(".hero") : null;
   if (hero && !(e.relatedTarget && hero.contains(e.relatedTarget))) koers(0, KOERS_RUST, false);
 });
-if (RUSTIG.matches) K.a = 0; else requestAnimationFrame(kompasTik);
+document.addEventListener("visibilitychange", startKompas);
+if (RUSTIG.matches) K.a = 0;
 
-/* Knooppunt openen: de naald draait eerst een heel rondje, daarna opent de pagina */
+/* Knooppunt openen met de muis: de naald draait eerst een heel rondje, daarna opent de pagina.
+   Met het toetsenbord (Enter) opent de pagina direct. */
+let draaiTimer = 0;
 app.addEventListener("click", e => {
   const a = knoopLink(e);
-  if (!a || RUSTIG.matches || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!a || RUSTIG.matches || e.detail === 0 || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  if (a.classList.contains("draai")) return;
-  a.classList.add("draai"); K.w += 1100;
-  setTimeout(() => { location.hash = a.getAttribute("href").slice(1); }, 520);
+  clearTimeout(draaiTimer);
+  app.querySelectorAll(".knopen a.draai").forEach(x => { if (x !== a) x.classList.remove("draai"); });
+  a.classList.add("draai"); K.w += 1100; startKompas();
+  draaiTimer = setTimeout(() => { location.hash = a.getAttribute("href").slice(1); }, 520);
 });
 
-/* Sneltoets: / zet de cursor in het zoekveld */
+/* Toetsenbord: keuzelijsten en schakelknoppen tekenen de pagina opnieuw; zet de focus daarna terug */
+function onthoudFocus(e){
+  const t = e.target; if (!t || !t.dataset) return;
+  const sel = t.id ? "#" + CSS.escape(t.id) : t.dataset.niveau ? `[data-niveau="${t.dataset.niveau}"]` : t.dataset.model ? `[data-model="${t.dataset.model}"]` : null;
+  if (!sel) return;
+  setTimeout(() => {
+    if (app.contains(document.activeElement)) return;
+    const el = app.querySelector(sel); if (el) el.focus({preventScroll:true});
+  }, 0);
+}
+app.addEventListener("change", onthoudFocus, true);
+app.addEventListener("click", onthoudFocus, true);
+
+/* Sneltoetsen: / zet de cursor in het zoekveld, Escape sluit film of welkomstscherm */
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && !$("#film").hidden){ sluitFilm(); return; }
+  if (e.key === "Escape"){
+    if (!$("#film").hidden) sluitFilm();
+    else if (!$("#welkom").hidden && !$("#welkom").classList.contains("weg")) sluitWelkom();
+    return;
+  }
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || !$("#welkom").hidden || !$("#film").hidden) return;
   e.preventDefault();
@@ -2586,6 +2659,7 @@ let filmTerug = null;
 function achtergrond(uit){ ["zij","inhoud"].forEach(id => { const el = document.getElementById(id); if (el) el.inert = uit; }); }
 function openFilm(van){
   filmTerug = van || null;
+  if (video.hidden){ video.hidden = false; $("#film-fout").hidden = true; video.load(); }   // na een fout opnieuw proberen
   film.hidden = false; achtergrond(true); $("#welkom").inert = true;
   $("#film-dicht").focus();
   const p = video.play(); if (p && p.catch) p.catch(() => {});
@@ -2601,15 +2675,25 @@ document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click"
 $("#film-dicht").addEventListener("click", sluitFilm);
 film.addEventListener("click", e => { if (e.target === film) sluitFilm(); });
 
+/* Focus op de hoofdkop van de pagina: zo weet een schermlezer dat de pagina is gewisseld */
+function focusKop(){
+  const kop = app.querySelector("h1"); if (!kop) return;
+  kop.tabIndex = -1; kop.focus({preventScroll:true});
+}
+const skip = $("#skip");
+if (skip) skip.addEventListener("click", focusKop);
+
 /* Welkomstscherm: elke keer dat je de app opent (niet bij een directe link naar een onderdeel) */
 const welkom = $("#welkom");
+let binnenKlaar = 0;
 function sluitWelkom(){
   welkom.classList.add("weg");
   document.documentElement.classList.remove("op-slot");
   achtergrond(false);
-  K.a = -220; K.w = 0;
+  K.a = -220; K.w = 0; startKompas();
   app.classList.remove("binnen"); void app.offsetWidth; app.classList.add("binnen");
-  setTimeout(() => app.classList.remove("binnen"), 1600);
+  clearTimeout(binnenKlaar); binnenKlaar = setTimeout(() => app.classList.remove("binnen"), 1600);
+  focusKop();
   setTimeout(() => { welkom.hidden = true; }, RUSTIG.matches ? 0 : 950);
 }
 if (!location.hash || location.hash === "#home"){
@@ -2621,11 +2705,42 @@ if (!location.hash || location.hash === "#home"){
 }
 $("#welkom-start").addEventListener("click", sluitWelkom);
 
-/* Paginawissel: inhoud rijst in beeld en de naald in het logo draait mee naar het onderdeel */
+/* Opslag: alles wat je invult staat alleen in deze browser. Hier kun je het wissen. */
+const wis = $("#wis"), wisStatus = $("#wis-status");
+let wisZeker = 0;
+if (wis) wis.addEventListener("click", () => {
+  if (!wisZeker){
+    wis.textContent = "Zeker weten? Klik nog een keer";
+    wisZeker = setTimeout(() => { wisZeker = 0; wis.textContent = "Wis mijn gegevens"; }, 5000);
+    return;
+  }
+  clearTimeout(wisZeker); wisZeker = 0; wis.textContent = "Wis mijn gegevens";
+  try {
+    Object.keys(localStorage).filter(k => k.startsWith("studentenkompas-go:")).forEach(k => localStorage.removeItem(k));
+    wisStatus.textContent = "Gewist. De pagina laadt opnieuw.";
+    setTimeout(() => location.reload(), 900);
+  } catch(e){ wisStatus.textContent = "Wissen lukte niet in deze browser."; }
+});
+try { localStorage.setItem("studentenkompas-go:test", "1"); localStorage.removeItem("studentenkompas-go:test"); }
+catch(e){ if (wisStatus) wisStatus.textContent = "Let op: deze browser bewaart niets. Je takenbord en vinkjes verdwijnen als je de pagina sluit."; if (wis) wis.hidden = true; }
+
+/* Paginawissel: titel en focus volgen de pagina, inhoud rijst in beeld,
+   en de naald in het logo draait mee naar het onderdeel */
 const NAVHOEK = {home:0, fase:60, scherper:120, wijzer:180, praktisch:240, faq:300};
-let logoHoek = 0, binnenKlaar = 0;
-function naRoute(anim){
+const isHome = h => !h || h === "#home";
+const hashVan = url => { const i = (url || "").indexOf("#"); return i < 0 ? "" : url.slice(i); };
+let logoHoek = 0, homeY = 0, terugY = 0;
+addEventListener("scroll", () => { if (isHome(location.hash)) homeY = scrollY; }, {passive:true});
+function naRoute(anim, oud){
+  if (anim && isHome(oud)) terugY = homeY;                    // onthoud waar je op de startpagina was
   route();
+  const home = isHome(location.hash);
+  if (anim && home && /^#k-/.test(oud || "")) scrollTo(0, terugY);   // terug vanaf een knooppunt: zelfde plek
+  const kop = app.querySelector("h1");
+  const naam = kop && kop.firstChild ? kop.firstChild.textContent.trim() : "";
+  document.title = (!home && naam ? naam + " · " : "") + "Studentenkompas Green Office";
+  if (anim && welkom.hidden) focusKop();
+  if (home) startKompas();
   const actief = document.querySelector("[data-nav][aria-current]");
   const doel = actief ? NAVHOEK[actief.dataset.nav] : 330;
   logoHoek += ((doel - logoHoek) % 360 + 360) % 360;
@@ -2635,8 +2750,8 @@ function naRoute(anim){
   app.classList.add("binnen");
   clearTimeout(binnenKlaar); binnenKlaar = setTimeout(() => app.classList.remove("binnen"), 900);
 }
-window.addEventListener("hashchange", () => naRoute(true));
-naRoute(false);
+window.addEventListener("hashchange", e => { clearTimeout(draaiTimer); naRoute(true, hashVan(e.oldURL)); });
+naRoute(false, "");
 
 </script>
 <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
