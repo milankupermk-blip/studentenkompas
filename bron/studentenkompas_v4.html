@@ -1336,10 +1336,12 @@ function kopieerKnop(knop, tekst, el){
   });
 }
 
-// Bij Direct openen ook meteen kopiëren, zodat plakken altijd kan als de link de prompt afkapt
+// Bij openen wordt de prompt gekopieerd en opent de AI-dienst leeg: de tekst staat dus niet in het webadres
+// (en niet in de browsergeschiedenis). De stagiair plakt hem zelf met Ctrl+V.
 function kopieerBijOpenen(link, tekst, status, melding){
+  const mislukt = () => { if (status) status.textContent = "Kopiëren lukte niet. Gebruik eerst de knop Kopieer en plak daarna in het nieuwe gesprek."; };
   link.onclick = () => {
-    try { navigator.clipboard.writeText(tekst).then(() => { if (status) status.textContent = melding; }, () => {}); } catch(e){}
+    try { navigator.clipboard.writeText(tekst).then(() => { if (status) status.textContent = melding; }, mislukt); } catch(e){ mislukt(); }
   };
 }
 async function kopieTekst(knop, tekst, label){
@@ -1749,14 +1751,14 @@ function viewScherper(){
       <p class="voorhint" id="voorhint"></p>
       <label class="optschakel" id="optbox" ${staat.voor==="ai" ? "" : "hidden"}><input type="checkbox" id="vs-opt" ${staat.opt ? "checked" : ""}><span><b>Optimaliseer eerst mijn prompt</b><small>Je laat je prompt eerst verbeteren en stelt daarna je vraag met de verbeterde versie. De afspraak dat AI meedenkt en geen eindproduct voor je maakt, blijft staan.</small></span></label>
       <div class="optflow" id="optflow" hidden>
-        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Opent ChatGPT of Claude met alleen de verbeteropdracht, en kopieert die meteen. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
-          <div class="rij"><a id="v-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a><a id="v-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a></div></div></div>
+        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Kopieert de verbeteropdracht en opent ChatGPT of Claude. Plak hem daar met Ctrl+V. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
+          <div class="rij"><a id="v-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a><a id="v-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a></div><small id="v-status" role="status"></small></div></div>
         <div class="st" id="st2"><span class="n">2</span><div><label for="vs-verbeterd"><b>Plak de verbeterde versie hier</b></label><small>Kopieer het codeblok uit ChatGPT of Claude. Het hele antwoord plakken mag ook: de Vraagscherper haalt het laatste codeblok eruit.</small>
           <textarea id="vs-verbeterd" placeholder="Plak hier de verbeterde prompt">${esc(staat.verbeterd.tekst || "")}</textarea></div></div>
-        <div class="st" id="st3"><span class="n">3</span><div><b>Stel je vraag met de verbeterde prompt</b><small>Kopieer hieronder, of open hem direct in een nieuw gesprek.</small></div></div>
+        <div class="st" id="st3"><span class="n">3</span><div><b>Stel je vraag met de verbeterde prompt</b><small>Kopieer hieronder, of open een nieuw gesprek en plak hem daar met Ctrl+V.</small></div></div>
       </div>
       <pre id="uit" tabindex="0"></pre>
-      <div class="openin" id="openin"><span>Direct openen in</span><a id="naar-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a id="naar-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><span id="open-status">Je prompt wordt meteen ook gekopieerd. Staat hij er niet in? Plak met Ctrl+V.</span></div>
+      <div class="openin" id="openin"><span>Kopieer en open</span><a id="naar-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a id="naar-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a><span id="open-status" role="status">Je prompt wordt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V.</span></div>
       <div class="tips" id="tips"></div>
     </div>
   </div>
@@ -1811,9 +1813,8 @@ Groet,
     $("#optflow").hidden = !route;
     if (route){
       const basis = txt, opdr = verbeterOpdracht(basis); staat.laatsteBasis = basis;
-      $("#v-gpt").href = "https://chatgpt.com/?q=" + encodeURIComponent(opdr);
-      $("#v-claude").href = "https://claude.ai/new?q=" + encodeURIComponent(opdr);
-      kopieerBijOpenen($("#v-gpt"), opdr); kopieerBijOpenen($("#v-claude"), opdr);
+      const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V.";
+      kopieerBijOpenen($("#v-gpt"), opdr, vst, vMelding); kopieerBijOpenen($("#v-claude"), opdr, vst, vMelding);
       const geplakt = schoonGeplakt($("#vs-verbeterd").value);
       if (geplakt){
         txt = geplakt;
@@ -1826,11 +1827,8 @@ Groet,
     $("#uit").textContent = txt;
     $("#uit").classList.toggle("wacht", wacht);
     $("#openin").hidden = staat.voor !== "ai" || wacht;
-    const q = encodeURIComponent(txt);
-    $("#naar-gpt").href = "https://chatgpt.com/?q=" + q;
-    $("#naar-claude").href = "https://claude.ai/new?q=" + q;
-    const st = $("#open-status"), klaarMelding = route ? "Verbeterde prompt gekopieerd. Staat hij er niet in? Plak met Ctrl+V." : "Prompt gekopieerd. Staat hij er niet in? Plak met Ctrl+V.";
-    st.textContent = "Je prompt wordt meteen ook gekopieerd. Staat hij er niet in? Plak met Ctrl+V.";
+    const st = $("#open-status"), klaarMelding = route ? "Verbeterde prompt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V." : "Prompt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V.";
+    st.textContent = "Je prompt wordt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V.";
     kopieerBijOpenen($("#naar-gpt"), txt, st, klaarMelding); kopieerBijOpenen($("#naar-claude"), txt, st, klaarMelding);
     const tips = [];
     const alles = [n.doel, n.geprobeerd, n.vraag].join(" ");
