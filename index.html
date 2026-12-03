@@ -721,6 +721,8 @@ footer.voet .wrap{padding-block:0}
 .openin a, .optflow .rij a{display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; border:0; background:var(--groen); color:var(--on-groen); font-weight:700; font-size:14.5px; text-decoration:none; transition:transform .15s, filter .15s}
 .openin a:hover, .optflow .rij a:hover{color:var(--on-groen); filter:brightness(1.08); transform:translateY(-1px)}
 .openin #open-status{flex-basis:100%}
+#open-status a, #v-status a{display:inline; padding:0; background:none; border:0; border-radius:0; color:var(--groen-ink); font-weight:700; font-size:inherit; text-decoration:underline; transform:none}
+#open-status a:hover, #v-status a:hover{color:var(--groen-ink); filter:none; transform:none}
 </style>
 </head><body>
 <div class="welkom" id="welkom" role="dialog" aria-modal="true" aria-labelledby="welkomkop" hidden>
@@ -1723,16 +1725,15 @@ function kopieerBijOpenen(link, tekst, status, melding){
   const q = encodeURIComponent(tekst), past = q.length <= (isClaude ? 12000 : 6000);
   link.href = past ? basis + "?q=" + q : basis;
   const naam = isClaude ? "Claude" : "ChatGPT";
-  link.onclick = e => {
+  link.onclick = () => {
     const gekopieerd = kopieNu(tekst);
     if (!gekopieerd) { try { navigator.clipboard.writeText(tekst).catch(() => {}); } catch(err){} }
-    if (status) status.textContent = past
-      ? (isClaude ? "Je prompt staat klaar in Claude. Claude verstuurt hem niet vanzelf: druk daar op Enter." : "ChatGPT opent met je prompt en begint meteen.") + (gekopieerd ? " Staat hij er niet? Hij is ook gekopieerd: plak hem met Ctrl+V." : "")
+    if (!status) return;
+    const uitleg = past
+      ? (isClaude ? "Je prompt staat klaar in Claude. Claude verstuurt hem niet vanzelf: druk daar op Enter." : "ChatGPT opent met je prompt en begint meteen.")
       : (gekopieerd ? melding : "Kopiëren lukte niet. Gebruik eerst de knop Kopieer en plak daarna in " + naam + ".");
-    // Zelf openen, zodat we merken wanneer de browser het venster tegenhoudt.
-    let w = null; try { w = window.open(link.href, "_blank"); } catch(err){}
-    if (w){ try { w.opener = null; } catch(err){} e.preventDefault(); }
-    else setTimeout(() => { if (status && !document.hidden) status.innerHTML = "Opent er niets? " + (gekopieerd ? "Je prompt is gekopieerd: ga" : "Ga") + " naar <a href=\"" + esc(basis) + "\" target=\"_blank\" rel=\"noopener\">" + esc(basis.replace(/^https:\/\/|\/.*$/g, "")) + "</a> en plak hem met Ctrl+V."; }, 1200);
+    // Gewone link als vangnet, met dezelfde prompt erin, voor als de knop zelf niets opent.
+    status.innerHTML = esc(uitleg) + ' Opent er niets? <a href="' + esc(link.href) + '" target="_blank" rel="noopener">Open ' + naam + ' via deze link</a>' + (past ? "." : " en plak met Ctrl+V.");
   };
 }
 async function kopieTekst(knop, tekst, label){
