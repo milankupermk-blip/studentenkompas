@@ -1344,8 +1344,12 @@ function kopieerBijOpenen(link, tekst, status, melding){
   link.href = past ? basis + "?q=" + q : basis;
   const gelukt = past ? "Geopend met je prompt ingevuld. Staat hij er niet? Plak hem met Ctrl+V." : melding;
   const mislukt = () => { if (status) status.textContent = past ? "Geopend met je prompt ingevuld." : "Kopiëren lukte niet. Gebruik eerst de knop Kopieer en plak daarna in het nieuwe gesprek."; };
-  link.onclick = () => {
-    try { navigator.clipboard.writeText(tekst).then(() => { if (status) status.textContent = gelukt; }, mislukt); } catch(e){ mislukt(); }
+  link.onclick = e => {
+    try { navigator.clipboard.writeText(tekst).then(() => { if (status) status.textContent = gelukt; }, mislukt); } catch(err){ mislukt(); }
+    // Zelf openen, zodat we merken wanneer de browser het venster tegenhoudt.
+    let w = null; try { w = window.open(link.href, "_blank"); } catch(err){}
+    if (w){ try { w.opener = null; } catch(err){} e.preventDefault(); }
+    else setTimeout(() => { if (status && !document.hidden) status.innerHTML = 'Opent er niets? Je prompt is gekopieerd: ga naar <a href="' + esc(basis) + '" target="_blank" rel="noopener">' + esc(basis.replace(/^https:\/\/|\/.*$/g, "")) + '</a> en plak hem met Ctrl+V.'; }, 1200);
   };
 }
 async function kopieTekst(knop, tekst, label){
