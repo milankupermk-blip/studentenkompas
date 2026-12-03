@@ -1705,18 +1705,34 @@ function kopieerKnop(knop, tekst, el){
 
 // Bij openen wordt de prompt gekopieerd en opent de AI-dienst leeg: de tekst staat dus niet in het webadres
 // (en niet in de browsergeschiedenis). De stagiair plakt hem zelf met Ctrl+V.
+// Kopieert direct tijdens de klik, dus voordat het nieuwe venster de focus overneemt.
+function kopieNu(tekst){
+  try {
+    const ta = document.createElement("textarea"), actief = document.activeElement;
+    ta.value = tekst; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove();
+    if (actief && actief.focus) actief.focus({preventScroll:true});
+    return ok;
+  } catch(err){ return false; }
+}
 function kopieerBijOpenen(link, tekst, status, melding){
   // De prompt gaat mee in het webadres, zodat hij al ingevuld staat. Hij wordt ook gekopieerd, als vangnet.
-  const basis = link.href.split("?")[0], q = encodeURIComponent(tekst), past = q.length <= 6000;
+  // Claude is getest tot 12.000 tekens in het adres; bij ChatGPT blijven we voorzichtig.
+  const basis = link.href.split("?")[0], isClaude = basis.includes("claude.ai");
+  const q = encodeURIComponent(tekst), past = q.length <= (isClaude ? 12000 : 6000);
   link.href = past ? basis + "?q=" + q : basis;
-  const gelukt = past ? "Geopend met je prompt ingevuld. Staat hij er niet? Plak hem met Ctrl+V." : melding;
-  const mislukt = () => { if (status) status.textContent = past ? "Geopend met je prompt ingevuld." : "Kopiëren lukte niet. Gebruik eerst de knop Kopieer en plak daarna in het nieuwe gesprek."; };
+  const naam = isClaude ? "Claude" : "ChatGPT";
   link.onclick = e => {
-    try { navigator.clipboard.writeText(tekst).then(() => { if (status) status.textContent = gelukt; }, mislukt); } catch(err){ mislukt(); }
+    const gekopieerd = kopieNu(tekst);
+    if (!gekopieerd) { try { navigator.clipboard.writeText(tekst).catch(() => {}); } catch(err){} }
+    if (status) status.textContent = past
+      ? (isClaude ? "Je prompt staat klaar in Claude. Claude verstuurt hem niet vanzelf: druk daar op Enter." : "ChatGPT opent met je prompt en begint meteen.") + (gekopieerd ? " Staat hij er niet? Hij is ook gekopieerd: plak hem met Ctrl+V." : "")
+      : (gekopieerd ? melding : "Kopiëren lukte niet. Gebruik eerst de knop Kopieer en plak daarna in " + naam + ".");
     // Zelf openen, zodat we merken wanneer de browser het venster tegenhoudt.
     let w = null; try { w = window.open(link.href, "_blank"); } catch(err){}
     if (w){ try { w.opener = null; } catch(err){} e.preventDefault(); }
-    else setTimeout(() => { if (status && !document.hidden) status.innerHTML = 'Opent er niets? Je prompt is gekopieerd: ga naar <a href="' + esc(basis) + '" target="_blank" rel="noopener">' + esc(basis.replace(/^https:\/\/|\/.*$/g, "")) + '</a> en plak hem met Ctrl+V.'; }, 1200);
+    else setTimeout(() => { if (status && !document.hidden) status.innerHTML = "Opent er niets? " + (gekopieerd ? "Je prompt is gekopieerd: ga" : "Ga") + " naar <a href=\"" + esc(basis) + "\" target=\"_blank\" rel=\"noopener\">" + esc(basis.replace(/^https:\/\/|\/.*$/g, "")) + "</a> en plak hem met Ctrl+V."; }, 1200);
   };
 }
 async function kopieTekst(knop, tekst, label){
@@ -2142,7 +2158,7 @@ function viewScherper(){
       <p class="voorhint" id="voorhint"></p>
       <label class="optschakel" id="optbox" ${staat.voor==="ai" ? "" : "hidden"}><input type="checkbox" id="vs-opt" ${staat.opt ? "checked" : ""}><span><b>Optimaliseer eerst mijn prompt</b><small>Je laat je prompt eerst verbeteren en stelt daarna je vraag met de verbeterde versie. De afspraak dat AI meedenkt en geen eindproduct voor je maakt, blijft staan.</small></span></label>
       <div class="optflow" id="optflow" hidden>
-        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Kopieert de verbeteropdracht en opent ChatGPT of Claude. Die opdracht is te lang voor een webadres, dus plak hem daar met Ctrl+V. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
+        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Claude opent met de verbeteropdracht al ingevuld: druk daar op Enter. Bij ChatGPT is de opdracht te lang voor het webadres: plak hem met Ctrl+V. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
           <div class="rij"><a id="v-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a><a id="v-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a></div><small id="v-status" role="status"></small></div></div>
         <div class="st" id="st2"><span class="n">2</span><div><label for="vs-verbeterd"><b>Plak de verbeterde versie hier</b></label><small>Kopieer het codeblok uit ChatGPT of Claude. Het hele antwoord plakken mag ook: de Vraagscherper haalt het laatste codeblok eruit.</small>
           <textarea id="vs-verbeterd" placeholder="Plak hier de verbeterde prompt">${esc(staat.verbeterd.tekst || "")}</textarea></div></div>
@@ -2204,7 +2220,7 @@ Groet,
     $("#optflow").hidden = !route;
     if (route){
       const basis = txt, opdr = verbeterOpdracht(basis); staat.laatsteBasis = basis;
-      const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V.";
+      const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V."; vst.textContent = "";
       kopieerBijOpenen($("#v-gpt"), opdr, vst, vMelding); kopieerBijOpenen($("#v-claude"), opdr, vst, vMelding);
       const geplakt = schoonGeplakt($("#vs-verbeterd").value);
       if (geplakt){
@@ -2219,7 +2235,7 @@ Groet,
     $("#uit").classList.toggle("wacht", wacht);
     $("#openin").hidden = staat.voor !== "ai" || wacht;
     const st = $("#open-status"), klaarMelding = route ? "Verbeterde prompt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V." : "Prompt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V.";
-    st.textContent = "Je prompt staat er dan al in.";
+    st.textContent = "Je prompt staat er dan al in. In Claude druk je zelf nog op Enter.";
     kopieerBijOpenen($("#naar-gpt"), txt, st, klaarMelding); kopieerBijOpenen($("#naar-claude"), txt, st, klaarMelding);
     const tips = [];
     const alles = [n.doel, n.geprobeerd, n.vraag].join(" ");
