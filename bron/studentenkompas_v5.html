@@ -460,7 +460,7 @@ const CONFIG = {
   appUrl: "https://green-office-app.web.app/m/",                 // Green Office-app: hulpmiddelen zonder eigen link openen hier
   appBerichten: "https://green-office-app.web.app/m/#berichten", // Berichten in de Green Office-app
   wijzerTest: true,         // true = hulpmiddelwijzer draait op testdata en toont dat
-  toolkitUrl: "",           // adres van de GO-toolkit; rubrieken krijgen een anker (#aanpak, #verkennen, ...). Invullen zodra het kompas in het intranet staat
+  toolkitUrl: "https://fabianb88.github.io/go-hulpmiddelen/",           // adres van de GO-toolkit; rubrieken krijgen een anker (#aanpak, #verkennen, ...). Invullen zodra het kompas in het intranet staat
   takenbord: "kompas",      // "kompas" = eigen takenbord onder Praktisch; "intranet" = verwijst naar takenbordUrl (leeg = de Green Office-app); "uit" = geen eigen takenbord in het kompas
   takenbordUrl: "",         // alleen bij takenbord: "intranet"
   roosterBevestigd: false,  // true zodra iedereen zijn dagen in "Wie is er wanneer" heeft gecheckt (haalt het checklabel weg)
@@ -487,27 +487,27 @@ const MENSEN = [
 
 const BRONNEN = {
   // intern: pagina in het kompas; tab: de naam van die pagina in het menu, zodat de chip laat zien waar je uitkomt
-  scrum:{label:"Scrum en kanban", soort:"GO-toolkit", url:""},
-  keten:{label:"Ketenschets", soort:"GO-toolkit", url:""},
-  aiweb:{label:"AI naar website", soort:"GO-toolkit", url:""},
-  "tk-aanpak":{label:"Rubriek Aanpak", soort:"GO-toolkit", url:"", anker:"aanpak"},
-  "tk-verkennen":{label:"Rubriek Verkennen", soort:"GO-toolkit", url:"", anker:"verkennen"},
-  "tk-scherpstellen":{label:"Rubriek Scherpstellen", soort:"GO-toolkit", url:"", anker:"scherpstellen"},
-  "tk-ontwikkelen":{label:"Rubriek Ontwikkelen", soort:"GO-toolkit", url:"", anker:"ontwikkelen"},
-  "tk-doorlopend":{label:"Rubriek Doorlopend", soort:"GO-toolkit", url:"", anker:"doorlopend"},
+  scrum:{label:"Scrum en kanban", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/aanpak.html#scrum-en-kanban"},
+  keten:{label:"Ketenschets", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/verkennen.html#ketenschets"},
+  aiweb:{label:"AI naar website", soort:"GO-toolkit", url:"https://fabianb88.github.io/ai-naar-website/"},
+  "tk-aanpak":{label:"Rubriek Aanpak", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/aanpak.html"},
+  "tk-verkennen":{label:"Rubriek Verkennen", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/verkennen.html"},
+  "tk-scherpstellen":{label:"Rubriek Scherpstellen", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/scherpstellen.html"},
+  "tk-ontwikkelen":{label:"Rubriek Ontwikkelen", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/ontwikkelen.html"},
+  "tk-doorlopend":{label:"Rubriek Doorlopend", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/doorlopend.html"},
   // TESTDATA hulpmiddelwijzer: namen zonder nummer, nog niet afgestemd met de GO-toolkit
-  "t-stakeholder":{label:"Stakeholderanalyse", soort:"GO-toolkit", url:"", test:true},
-  "t-gesprek":{label:"Gesprek met opdrachtgever", soort:"GO-toolkit", url:"", test:true},
+  "t-stakeholder":{label:"Stakeholderanalyse", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/verkennen.html#stakeholderanalyse"},
+  "t-gesprek":{label:"Gesprek met opdrachtgever", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/verkennen.html#opdrachtgever-afspraken"},
   "t-interview":{label:"Interview en veldonderzoek", soort:"GO-toolkit", url:"", test:true},
-  "t-probleem":{label:"Probleemdefinitie", soort:"GO-toolkit", url:"", test:true},
-  "t-cemodellen":{label:"Circulaire modellen", soort:"GO-toolkit", url:"", test:true},
-  "t-brainstorm":{label:"Brainstormen en prioriteren", soort:"GO-toolkit", url:"", test:true},
+  "t-probleem":{label:"Probleemdefinitie", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/scherpstellen.html#probleemdefinitie"},
+  "t-cemodellen":{label:"Circulaire modellen", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/scherpstellen.html#circulaire-denkmodellen"},
+  "t-brainstorm":{label:"Brainstormen en prioriteren", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/ontwikkelen.html#brainstorm"},
   "t-prototype":{label:"Prototype of mock-up", soort:"GO-toolkit", url:"", test:true},
   "t-testen":{label:"Testen en valideren", soort:"GO-toolkit", url:"", test:true},
   "t-logboek":{label:"Onderbouwingslogboek", soort:"GO-toolkit", url:"", test:true},
   "t-assistent":{label:"Eigen assistent of custom GPT", soort:"GO-toolkit", url:"", test:true},
-  werkboek:{label:"Werkboek Plan van Aanpak", soort:"werkboek", url:""},
-  leiderschap:{label:"Toolkit leiderschap", soort:"training", url:""},
+  werkboek:{label:"Werkboek Plan van Aanpak", soort:"werkboek", url:"https://fabianb88.github.io/go-hulpmiddelen/aanpak.html#aanpakplan"},
+  leiderschap:{label:"Toolkit leiderschap", soort:"training", url:"https://fabianb88.github.io/leiderschapstoolkit/"},
   bord:{label:"Je eigen takenbord", soort:"kompas", intern:"#praktisch-bord", tab:"Praktisch"},
   clusterbord:{label:"Takenbord van je cluster", soort:"werkplek", url:""},
   map:{label:"Gedeelde map van je cluster", soort:"werkplek", url:""},
