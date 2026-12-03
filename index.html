@@ -877,6 +877,13 @@ const BRONNEN = {
   "t-assistent":{label:"Eigen assistent of custom GPT", soort:"GO-toolkit", url:"", test:true},
   werkboek:{label:"Werkboek Plan van Aanpak", soort:"werkboek", url:"https://milankupermk-blip.github.io/studentenkompas/werkboek-plan-van-aanpak.docx"},
   leiderschap:{label:"Toolkit leiderschap", soort:"training", url:"https://fabianb88.github.io/leiderschapstoolkit/"},
+  // e-learnings van de Green Office (staan in de app onder Learning)
+  "el-scrum":{label:"Scrum en planner in het intranet", soort:"e-learning", url:"https://janssensam07-lang.github.io/scrum-hgo-planner/"},
+  "el-deconstructie":{label:"Deconstructie: van einddoel naar vandaag", soort:"e-learning", url:"https://fabianb88.github.io/deconstructie-elearning/"},
+  "el-ai":{label:"AI leren gebruiken", soort:"e-learning", url:"https://fabianb88.github.io/ai-gebruiken-elearning/"},
+  "el-crm":{label:"Stakeholders en professionele communicatie", soort:"e-learning", url:"https://janssensam07-lang.github.io/crm-stakeholdersmanagement/"},
+  "el-duurzaam":{label:"Fundamenten van duurzaamheid", soort:"e-learning", url:"https://fabianb88.github.io/duurzaamheid-fundamenten/"},
+  "el-onderwijs":{label:"Clustertraining Onderwijs", soort:"e-learning", url:"https://janssensam07-lang.github.io/clustertraining-onderwijs/"},
   bord:{label:"Je eigen takenbord", soort:"kompas", intern:"#praktisch-bord", tab:"Praktisch"},
   clusterbord:{label:"Kanbanbord van je cluster (Berichten)", soort:"werkplek", url:"https://green-office-app.web.app/m/#berichten"},
   map:{label:"Gedeelde map van je cluster", soort:"werkplek", url:""},
@@ -1048,7 +1055,7 @@ const UITKOMSTEN = {
       "Schrijf op maandag drie dingen op die aan het eind van de week af moeten zijn. Maak ze klein en concreet: 'concept poster klaar voor feedback' in plaats van 'bezig met communicatie'.",
       "Bespreek ze met je clusterlead; die stelt elke week doelen en deadlines met je op. Vraag er direct bij: 'Mis ik iets wat deze week belangrijk is voor het cluster?'",
       "Kijk op vrijdag samen met een medestagiair terug: wat is af, wat niet, en waarom? Dat is meteen materiaal voor je logboek of stageverslag."],
-    gebruik:["bord","scrum","fase"], ladder:"begeleiding", wie:"lead"},
+    gebruik:["bord","scrum","fase","el-scrum","el-deconstructie"], ladder:"begeleiding", wie:"lead"},
 
   "doen-fout":{
     titel:"Meld het vroeg en kom met een voorstel",
@@ -1074,7 +1081,7 @@ const UITKOMSTEN = {
       "Vraag je clusterlead: wie is de opdrachtgever, en wie keurt mijn eindproduct goed?",
       "Plan een kort gesprek met je opdrachtgever en je clusterlead samen. Dan horen ze allebei hetzelfde en hoef jij niet heen en weer.",
       "Krijg je daarna tegenstrijdige feedback? Leg beide versies naast elkaar voor aan degene die beslist en kies samen."],
-    gebruik:["werkboek"], ladder:"begeleiding", wie:"lead"},
+    gebruik:["werkboek","el-crm"], ladder:"begeleiding", wie:"lead"},
   "opdr-schuift":{ vragen:["keuze","buiten"],
     titel:"Leg de afspraak vast en verwijs ernaar",
     speelt:"Nieuwe wensen zijn normaal, zeker bij enthousiaste opdrachtgevers. Het wordt een probleem als er steeds iets bij komt en er nooit iets af gaat.",
@@ -1091,7 +1098,7 @@ const UITKOMSTEN = {
       "Neem zo vroeg mogelijk contact op met je opdrachtgever en wacht niet tot je alle details weet. Dan hangt je planning niet af van een late reactie.",
       "Werk intussen verder met wat vaststaat, op een aanname die je opschrijft.",
       "Blijft een reactie te lang uit, of kun je niet verder? Bespreek het met Charlotte. Samen kies je een vervolgstap, bijvoorbeeld een herinneringsmail sturen of bellen."],
-    gebruik:["werkboek"], ladder:"begeleiding", wie:"begeleider",
+    gebruik:["werkboek","el-crm"], ladder:"begeleiding", wie:"begeleider",
     noot:"Contact met opdrachtgevers en stakeholders loopt vooral via e-mail en, als dat past, telefonisch. Niet via WhatsApp."},
 
   "pva-start":{ vragen:["wieweet","aanname"],
@@ -1101,7 +1108,7 @@ const UITKOMSTEN = {
       "Open het werkboek Plan van Aanpak en vul eerst de vragen in waar je het antwoord al op weet. Schrijf in je eigen woorden, steekwoorden mogen.",
       "Loop de vragen die je niet kunt beantwoorden samen door met een medestagiair die zijn plan al af heeft, of met je opdrachtgever. Vaak is één gesprek genoeg.",
       "Pas als het werkboek vol is: laat ChatGPT of Claude er een plan van aanpak van maken. Haal eerst namen en andere persoonsgegevens van je opdrachtgever en betrokkenen eruit. Lees het resultaat na en haal eruit wat niet klopt of wat AI erbij verzonnen heeft."],
-    gebruik:["werkboek","scrum"], ladder:"begeleiding", wie:"begeleider",
+    gebruik:["werkboek","scrum","el-deconstructie"], ladder:"begeleiding", wie:"begeleider",
     noot:"Mbo-stagiair in je 3e jaar? Het werkboek is gemaakt voor hbo. Kies bij dit knooppunt Ik ben mbo-stagiair, of kijk in je stagehandleiding welk format je school gebruikt."},
   "pva-akkoord":{
     titel:"Vraag om een akkoord met een datum",
@@ -1119,7 +1126,7 @@ const UITKOMSTEN = {
       "Vergelijk je planning met wat er echt ligt. Wat is af, wat loopt achter, en waarom?",
       "Kies samen met je clusterlead wat je schrapt, versmalt of verschuift. Doe dat zodra je merkt dat een deadline in gevaar komt, niet erna. Houd je einddatum vast en pas de omvang aan.",
       "Werk je plan van aanpak bij en laat je stagebegeleider weten wat er verandert. Een bijgestuurd plan laat voor school zien dat je kunt plannen."],
-    gebruik:["werkboek","scrum","fase"], ladder:"begeleiding", wie:"lead"},
+    gebruik:["werkboek","scrum","fase","el-scrum"], ladder:"begeleiding", wie:"lead"},
   "pva-mbo":{
     titel:"Zet je opdracht en je afspraken op papier",
     speelt:"Een mbo-stage werkt anders dan een hbo-stage. In je 2e jaar maak je geen plan van aanpak: je werkt aan een vaste opdracht met kaders. In je 3e jaar maak je wel een plan van aanpak, volgens de eisen van je school. In beide gevallen komt er meer bij kijken dan de opdracht alleen: een praktijkovereenkomst, twee begeleiders en werkprocessen die je moet laten zien.",
@@ -1178,7 +1185,7 @@ const UITKOMSTEN = {
       "Maak je eigen takenbord{bordplek}, met Te doen, Bezig, Wacht op en Klaar. Het hulpmiddel Scrum en kanban laat zien hoe het werkt.",
       "Knip je opdracht samen met een medestagiair in stukken van hooguit twee dagen werk. Hardop opknippen gaat sneller dan alleen.",
       "Kies een vast ritme: een weekdoel op maandag, een korte check met je cluster, terugkijken op vrijdag."],
-    gebruik:["bord","scrum","tk-aanpak"], ladder:"collega"},
+    gebruik:["bord","scrum","tk-aanpak","el-scrum"], ladder:"collega"},
   "hm-verkennen":{
     titel:"Verken eerst, bedenk daarna",
     speelt:"Je wilt iets maken, maar weet nog te weinig over de doelgroep of over wat er al bestaat. Wie nu al gaat maken, maakt het vaak twee keer.",
@@ -1186,7 +1193,7 @@ const UITKOMSTEN = {
       "Zoek uit wat er al is. Heeft de Green Office dit eerder gedaan? Vraag het in je cluster en zoek in de gedeelde map. Kijk ook wat er in onderzoek en vakliteratuur over je onderwerp bekend is.",
       "Spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers, en de andere mensen die bij je opdracht betrokken zijn. Neem een medestagiair mee: één vraagt, één schrijft. Vraag naar wat ze nu doen, niet naar wat ze van je idee vinden. Wil je het gesprek opnemen? Vraag vooraf toestemming aan iedereen en leg uit waarvoor je de opname gebruikt.",
       "Kies één hulpmiddel uit de rubriek Verkennen en doe het binnen een dagdeel. Een ruwe eerste versie is genoeg."],
-    gebruik:["tk-verkennen","keten","map"], ladder:"collega"},
+    gebruik:["tk-verkennen","keten","map","el-duurzaam"], ladder:"collega"},
   "hm-scherpstellen":{ vragen:["keuze","veilig"],
     titel:"Kies wat je gaat maken, en waarom",
     speelt:"Je hebt informatie en ideeën genoeg, maar komt niet tot een keuze. Kiezen voelt als dingen laten vallen. Dat klopt, en het is nodig.",
@@ -1219,7 +1226,7 @@ const UITKOMSTEN = {
       "Zet taken samen op het bord van je cluster, met één naam en een datum. Wat geen naam heeft, doet niemand.",
       "Benoem het met feiten in de stand-up: 'Deze taak staat al twee weken open. Wie pakt hem?'",
       "Hangt jouw werk af van een ander? Spreek samen af wanneer je het nodig hebt en wat je doet als het er dan niet is."],
-    gebruik:["clusterbord","scrum"], ladder:"begeleiding", wie:"lead"},
+    gebruik:["clusterbord","scrum","el-scrum"], ladder:"begeleiding", wie:"lead"},
   "sam-begeleiden":{
     titel:"Geef de groep het eigenaarschap",
     speelt:"Voor veel stagiairs is dit de eerste keer dat ze een groep begeleiden. De neiging is alles zelf te regelen. Dan gaat de groep op jou leunen en neemt de inzet af.",
@@ -1252,7 +1259,7 @@ const UITKOMSTEN = {
       "Beschrijf wat je wilt bereiken, voor wie, en wat je al hebt. Plak je eigen materiaal erbij, zoals je werkboek of een concept. Haal eerst namen en andere persoonsgegevens eruit.",
       "Laat AI eerst vragen stellen: 'Stel mij eerst vijf vragen voordat je iets maakt.'",
       "Leg wat AI teruggeeft voor aan een medestagiair: wat klopt, wat is te algemeen? Je moet elke keuze in je werk zelf kunnen uitleggen."],
-    gebruik:["scherper"], ladder:"ai"},
+    gebruik:["scherper","el-ai"], ladder:"ai"},
   "ai-mag":{
     titel:"Geen persoonsgegevens en vertrouwelijke stukken in AI",
     speelt:"AI gebruiken hoort bij het werk bij de Green Office. Je werkt hier met ChatGPT Plus en Claude Pro. De grens ligt bij wat je erin stopt, en bij of jouw eigen aandeel zichtbaar blijft. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert.",
@@ -1266,7 +1273,7 @@ const UITKOMSTEN = {
       "Andere informatie die naar een persoon te herleiden is.",
       "Vertrouwelijke documenten en gegevens van de organisatie."]},
     sjabloon:{kop:"Zelf, AI, gecontroleerd", tekst:"Zelf: [wat je zelf bedacht, besliste of schreef]\nAI: [waarvoor je AI gebruikte]\nGecontroleerd: [wat je hebt nagekeken, en hoe]", voorbeeld:"Voorbeeld: Zelf: de opbouw van de workshop en de keuze voor drie werkvormen. AI: een eerste versie van de instructieteksten. Gecontroleerd: teksten ingekort en nagelopen met de docent; één verzonnen bron eruit gehaald."},
-    gebruik:[], ladder:"begeleiding", wie:"lead"},
+    gebruik:["el-ai"], ladder:"begeleiding", wie:"lead"},
   "ai-bouw":{
     titel:"Terug naar de laatste werkende versie",
     speelt:"Bij bouwen met AI gaat het vaak mis als je te veel tegelijk vraagt. Het model verliest het overzicht en repareert het ene door het andere te breken.",
@@ -1549,19 +1556,19 @@ const DESIGNTHINKING = {
 /* Hulpmiddelwijzer: wat moet je maken of doen, en welk hulpmiddel hoort erbij.
    TESTDATA. Vervangen zodra de lijst van de GO-toolkit er is. */
 const WIJZER = [
-  {taak:"Een event organiseren of een draaiboek maken", rubriek:"Aanpak", hulp:["scrum","t-stakeholder"], tip:"Begin met wie er allemaal bij betrokken zijn en wat ieder nodig heeft. Knip het draaiboek daarna op in taken op het bord."},
-  {taak:"Een lesopdracht of workshop voor docenten maken", rubriek:"Ontwikkelen", hulp:["t-gesprek","t-prototype","t-testen"], tip:"Spreek eerst een docent die het gaat gebruiken. Test daarna een proefversie van één onderdeel, niet de hele les."},
-  {taak:"Een onderwijsspel of game maken", rubriek:"Ontwikkelen", hulp:["t-brainstorm","t-prototype","t-testen"], tip:"Speel een papieren versie met drie mensen voordat je iets gaat vormgeven."},
+  {taak:"Een event organiseren of een draaiboek maken", rubriek:"Aanpak", hulp:["scrum","t-stakeholder","el-crm"], tip:"Begin met wie er allemaal bij betrokken zijn en wat ieder nodig heeft. Knip het draaiboek daarna op in taken op het bord."},
+  {taak:"Een lesopdracht of workshop voor docenten maken", rubriek:"Ontwikkelen", hulp:["t-gesprek","t-prototype","t-testen","el-onderwijs"], tip:"Spreek eerst een docent die het gaat gebruiken. Test daarna een proefversie van één onderdeel, niet de hele les."},
+  {taak:"Een onderwijsspel of game maken", rubriek:"Ontwikkelen", hulp:["t-brainstorm","t-prototype","t-testen","el-onderwijs"], tip:"Speel een papieren versie met drie mensen voordat je iets gaat vormgeven."},
   {taak:"Een communicatiecampagne of social posts maken", rubriek:"Verkennen", hulp:["t-stakeholder","t-brainstorm","huisstijl"], tip:"Bepaal eerst voor wie de boodschap is en welk kanaal die persoon echt gebruikt."},
   {taak:"De doelgroep leren kennen", rubriek:"Verkennen", hulp:["t-interview","t-stakeholder"], tip:"Vraag naar wat mensen nu doen, niet naar wat ze van je idee vinden."},
-  {taak:"Uitzoeken hoe een materiaal- of productstroom loopt", rubriek:"Verkennen", hulp:["keten","t-cemodellen"], tip:"Neem één concreet ding als voorbeeld, zoals de materialen van de duurzaamheidsweek, en volg het van begin tot eind."},
+  {taak:"Uitzoeken hoe een materiaal- of productstroom loopt", rubriek:"Verkennen", hulp:["keten","t-cemodellen","el-duurzaam"], tip:"Neem één concreet ding als voorbeeld, zoals de materialen van de duurzaamheidsweek, en volg het van begin tot eind."},
   {taak:"Kiezen wat ik precies ga maken", rubriek:"Scherpstellen", hulp:["t-probleem","t-brainstorm"], tip:"Schrijf je keuze op in één zin en leg twee of drie varianten voor aan je opdrachtgever."},
   {taak:"Ideeën bedenken en daaruit kiezen", rubriek:"Scherpstellen", hulp:["t-brainstorm"], tip:"Eerst veel, dan kiezen. Leg de criteria vast voordat je gaat kiezen."},
-  {taak:"Een circulaire oplossing bedenken of onderbouwen", rubriek:"Scherpstellen", hulp:["t-cemodellen","keten"], tip:"Laat zien waar in de keten je oplossing ingrijpt en wat er daardoor verandert."},
+  {taak:"Een circulaire oplossing bedenken of onderbouwen", rubriek:"Scherpstellen", hulp:["t-cemodellen","keten","el-duurzaam"], tip:"Laat zien waar in de keten je oplossing ingrijpt en wat er daardoor verandert."},
   {taak:"Iets testen met gebruikers", rubriek:"Ontwikkelen", hulp:["t-testen","t-prototype"], tip:"Kijk wat mensen doen met je versie. Vraag daarna wat ze missen."},
   {taak:"Een website of tool bouwen met AI", rubriek:"Ontwikkelen", hulp:["aiweb"], tip:"Leg doel, opbouw en stijl vast voordat je AI iets laat bouwen. Vraag één verandering per keer."},
-  {taak:"Een eigen AI-assistent maken", rubriek:"Ontwikkelen", hulp:["t-assistent"], tip:"Bepaal vooral wat de assistent niet mag doen, bijvoorbeeld cijfers verzinnen als informatie ontbreekt."},
-  {taak:"Mijn werk plannen en verdelen", rubriek:"Aanpak", hulp:["scrum","werkboek"], tip:"Taken van hooguit twee dagen, met één naam en een datum."},
+  {taak:"Een eigen AI-assistent maken", rubriek:"Ontwikkelen", hulp:["t-assistent","el-ai"], tip:"Bepaal vooral wat de assistent niet mag doen, bijvoorbeeld cijfers verzinnen als informatie ontbreekt."},
+  {taak:"Mijn werk plannen en verdelen", rubriek:"Aanpak", hulp:["scrum","werkboek","el-scrum"], tip:"Taken van hooguit twee dagen, met één naam en een datum."},
   {taak:"Mijn keuzes bijhouden en kunnen uitleggen", rubriek:"Doorlopend", hulp:["t-logboek"], tip:"Schrijf per keuze één zin: wat je koos en waarom. Dat scheelt veel werk bij je stageverslag."}
 ];
 
