@@ -464,7 +464,8 @@ const CONFIG = {
   wieTekstenBevestigd: false, // true zodra iedereen zijn eigen stukje voor "Wie doet wat" heeft aangeleverd (veld wat in MENSEN)
   clusters: ["Communicatie","Onderwijs","Events"],
   praktijkopleider: "charlotte", // standaard praktijkopleider voor mbo-stagiairs (id uit MENSEN); ze kunnen ook iemand anders kiezen
-  mt: "MT Green Office"
+  mt: "MT Green Office",
+  optimizerGpt: "https://chatgpt.com/g/g-67dc7d4aa4348191b8dc26bacd5396b7-prompt-optimizer" // Prompt Optimizer van Fabian (custom GPT in ChatGPT)
 };
 
 /* Mensen van de Green Office. De stagiair kiest zelf zijn stagebegeleider uit deze lijst.
@@ -1262,6 +1263,19 @@ function verbeterOpdracht(prompt){
     "===BEGIN PROMPT===", prompt, "===EINDE PROMPT==="
   ].join("\n");
 }
+// Voor de Prompt Optimizer van Fabian: die GPT kent de configuratie al, dus alleen de afspraken en de prompt gaan mee.
+function verbeterOpdrachtGpt(prompt){
+  return [
+    "Verbeter deze prompt, maar voer hem nog niet uit.",
+    "",
+    "1. Zet de verbeterde versie helemaal aan het eind, in één codeblok, zodat ik hem in zijn geheel kan kopiëren.",
+    "2. Schrijf de verbeterde versie in de ik-vorm, als vraag die ik zelf aan een AI stel.",
+    "3. Verander niets aan feiten, namen, data en aantallen. Neem deze onderdelen letterlijk over: " + PO_VAST.join("; ") + ".",
+    "4. Beantwoord mijn vraag niet. Ik stel de verbeterde versie straks in een nieuw gesprek.",
+    "",
+    "===BEGIN PROMPT===", prompt, "===EINDE PROMPT==="
+  ].join("\n");
+}
 // Haalt de verbeterde prompt uit wat de stagiair plakt: het laatste codeblok, anders alles na "Enhanced Version", anders alles.
 function schoonGeplakt(t){
   t = String(t || "").replace(/\r/g, "").trim();
@@ -1774,9 +1788,9 @@ function viewScherper(){
       <p class="voorhint" id="voorhint"></p>
       <label class="optschakel" id="optbox" ${staat.voor==="ai" ? "" : "hidden"}><input type="checkbox" id="vs-opt" ${staat.opt ? "checked" : ""}><span><b>Optimaliseer eerst mijn prompt</b><small>Je laat je prompt eerst verbeteren en stelt daarna je vraag met de verbeterde versie. De afspraak dat AI meedenkt en geen eindproduct voor je maakt, blijft staan.</small></span></label>
       <div class="optflow" id="optflow" hidden>
-        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Claude opent met de verbeteropdracht al ingevuld: druk daar op Enter. Bij ChatGPT is de opdracht te lang voor het webadres: plak hem met Ctrl+V. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
-          <div class="rij"><a id="v-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">Open in ChatGPT</a><a id="v-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Open in Claude</a></div><small id="v-status" role="status"></small></div></div>
-        <div class="st" id="st2"><span class="n">2</span><div><label for="vs-verbeterd"><b>Plak de verbeterde versie hier</b></label><small>Kopieer het codeblok uit ChatGPT of Claude. Het hele antwoord plakken mag ook: de Vraagscherper haalt het laatste codeblok eruit.</small>
+        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Opent de Prompt Optimizer van Fabian in ChatGPT, met je prompt al ingevuld. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
+          <div class="rij"><a id="v-gpt" href="${esc(CONFIG.optimizerGpt || "https://chatgpt.com/")}" target="_blank" rel="noopener">Open de Prompt Optimizer in ChatGPT <span aria-hidden="true">&nearr;</span></a></div><small id="v-status" role="status"></small></div></div>
+        <div class="st" id="st2"><span class="n">2</span><div><label for="vs-verbeterd"><b>Plak de verbeterde versie hier</b></label><small>Kopieer het codeblok uit ChatGPT. Het hele antwoord plakken mag ook: de Vraagscherper haalt het laatste codeblok eruit.</small>
           <textarea id="vs-verbeterd" placeholder="Plak hier de verbeterde prompt">${esc(staat.verbeterd.tekst || "")}</textarea></div></div>
         <div class="st" id="st3"><span class="n">3</span><div><b>Stel je vraag met de verbeterde prompt</b><small>Kopieer hieronder, of open hem direct in ChatGPT of Claude.</small></div></div>
       </div>
@@ -1786,8 +1800,7 @@ function viewScherper(){
     </div>
   </div>
   <details class="poconfig"><summary>Wat doet de prompt optimizer?</summary>
-    <p style="margin:10px 0 0">Met het vinkje aan gaat je prompt eerst met deze configuratie naar ChatGPT of Claude. Die laat een analyse en een verbeterde versie zien, maar beantwoordt je vraag nog niet. Je plakt de verbeterde versie terug en stelt daarmee je vraag in een nieuw gesprek.</p>
-    <pre>${esc(PROMPT_OPTIMIZER)}</pre></details>`;
+    <p style="margin:10px 0 0">Met het vinkje aan gaat je prompt eerst naar de Prompt Optimizer van Fabian, een eigen GPT in ChatGPT. Die laat een analyse en een verbeterde versie zien, maar beantwoordt je vraag nog niet. Je plakt de verbeterde versie terug en stelt daarmee je vraag in een nieuw gesprek. Je hebt hiervoor een ChatGPT-account nodig; een gratis account is genoeg.</p></details>`;
   const velden = ["cluster","fase","doel","geprobeerd","vraag"];
   const lees = () => { const n = {...s}; velden.forEach(v => n[v] = $("#vs-"+v).value); return n; };
   const render = () => {
@@ -1835,9 +1848,9 @@ Groet,
     let wacht = false, aangevuld = false, verouderd = false;
     $("#optflow").hidden = !route;
     if (route){
-      const basis = txt, opdr = verbeterOpdracht(basis); staat.laatsteBasis = basis;
+      const basis = txt, opdr = CONFIG.optimizerGpt ? verbeterOpdrachtGpt(basis) : verbeterOpdracht(basis); staat.laatsteBasis = basis;
       const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V."; vst.textContent = "";
-      kopieerBijOpenen($("#v-gpt"), opdr, vst, vMelding); kopieerBijOpenen($("#v-claude"), opdr, vst, vMelding);
+      kopieerBijOpenen($("#v-gpt"), opdr, vst, vMelding);
       const geplakt = schoonGeplakt($("#vs-verbeterd").value);
       if (geplakt){
         txt = geplakt;
