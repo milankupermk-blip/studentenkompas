@@ -333,6 +333,9 @@ ul.lijst li b{display:block; color:var(--ink); font-weight:600}
 .praksectie{margin-top:36px; padding-top:28px; border-top:1px solid var(--line); scroll-margin-top:90px; max-width:960px}
 .praksectie h2{font-size:22px}
 .praksectie > .lead{margin-bottom:14px}
+.afspraak{max-width:760px}
+.afspraak p{margin:0 0 12px}
+.afspraak .lijst{margin:0 0 14px}
 .mensen{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
 .mensen li{display:grid; gap:2px; align-content:start; padding:14px 16px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface)}
 .mensen li b{font-size:16px}
@@ -439,7 +442,7 @@ footer.voet .wrap{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-
 
 <footer class="voet">
   <div class="wrap">
-    <span>Studentenkompas voor startende stagiairs · HAN Green Office · Versie 4, november 2026</span>
+    <span>Studentenkompas voor startende stagiairs · HAN Green Office · Versie 5, december 2026</span>
     <span id="voetfeedback"></span>
   </div>
 </footer>
@@ -473,13 +476,13 @@ const CONFIG = {
    rol: functie of korte omschrijving; wat: waar iemand stagiairs mee helpt. Hier komt het korte stukje dat ieder zelf schrijft (zie CONFIG.wieTekstenBevestigd).
    dagen: welke dagen iemand op de Green Office werkt, bijvoorbeeld ["ma","di","do"]. Leeg = nog invullen. */
 const MENSEN = [
-  {id:"charlotte", naam:"Charlotte", rol:"Stagecoördinator", wat:"Helpt stagiairs bij algemene vragen, houdt het stageproces van elke stagiair bij en is meestal de praktijkopleider van mbo-stagiairs.", extra:"Afmelden: maandag t/m donderdag", dagen:["ma","di","wo","do"]},
-  {id:"fabian", naam:"Fabian", rol:"Hoofdcoördinator van de Green Office", wat:"Grondlegger van de Green Office. Weet hoe alles hier werkt en waarom; ga naar hem met vragen die je cluster niet kan beantwoorden.", dagen:["di","wo","do"]},
-  {id:"sam-v", naam:"Sam Visser", rol:"Clusterlead communicatie", wat:"Helpt vooral stagiairs in het cluster communicatie, van A tot Z, met alles wat met communicatie te maken heeft.", cluster:"Communicatie", dagen:["ma","di","wo","do"]},
-  {id:"sam-j", naam:"Sam Janssen", rol:"Clusterlead onderwijs", wat:"Helpt vooral stagiairs in het cluster onderwijs, van A tot Z, met alles rond onderwijs.", cluster:"Onderwijs", extra:"Afmelden: vrijdag", dagen:["di","wo","do","vr"]},
-  {id:"senna", naam:"Senna", rol:"Clusterlead events", wat:"Helpt vooral stagiairs in het cluster events, van A tot Z, bij het opzetten en organiseren van evenementen.", cluster:"Events", dagen:["ma","di","wo","do"]},
+  {id:"charlotte", naam:"Charlotte", rol:"Coördinator stagebegeleiding", wat:"Je aanspreekpunt voor je persoonlijke en professionele ontwikkeling, je leerproces en het verloop van je stage. Ze helpt je zien waar je staat, waar je tegenaan loopt en wat je volgende stap is. Ook als je te weinig uitdaging hebt, werkdruk ervaart, je grenzen lastig bewaakt of onzeker bent over hoe je het doet, kun je bij haar terecht. Daarnaast is ze er voor vragen over je opleiding, stage-eisen, beoordeling en de afstemming met school. Charlotte is een vertrouwelijk aanspreekpunt en meestal de praktijkopleider van mbo-stagiairs.", extra:"Afmelden: maandag t/m donderdag", dagen:["ma","di","wo","do"]},
+  {id:"fabian", naam:"Fabian", rol:"Hoofdcoördinator van de Green Office", wat:"Grondlegger van de Green Office. Weet hoe alles hier werkt en waarom; ga naar hem met vragen die je cluster niet kan beantwoorden. Fabian geeft je aan het begin van je stage toegang tot het intranet en is, net als Charlotte, een vertrouwelijk aanspreekpunt.", dagen:["di","wo","do"]},
+  {id:"sam-v", naam:"Sam Visser", rol:"Clusterlead communicatie", wat:"Je eerste aanspreekpunt als je in het cluster communicatie werkt: voor je dagelijkse werk, je deadlines en je aanpak. Stelt elke week doelen en deadlines met je op.", cluster:"Communicatie", dagen:["ma","di","wo","do"]},
+  {id:"sam-j", naam:"Sam Janssen", rol:"Clusterlead onderwijs", wat:"Je eerste aanspreekpunt als je in het cluster onderwijs werkt: voor je dagelijkse werk, je deadlines en je aanpak. Stelt elke week doelen en deadlines met je op.", cluster:"Onderwijs", extra:"Afmelden: vrijdag", dagen:["di","wo","do","vr"]},
+  {id:"senna", naam:"Senna", rol:"Clusterlead events", wat:"Je eerste aanspreekpunt als je in het cluster events werkt: voor je dagelijkse werk, je deadlines en je aanpak. Stelt elke week doelen en deadlines met je op.", cluster:"Events", dagen:["ma","di","wo","do"]},
   {id:"anouk", naam:"Anouk", rol:"Coördinator binnen de Green Office", wat:"Grondlegger van de Green Office. Kent de projecten, de afspraken en de mensen; ga naar haar als je niet weet bij wie je moet zijn.", dagen:["ma","di","wo"]},
-  {id:"sara", naam:"Sara", rol:"Procescoördinator", wat:"Helpt ook stagiairs, waar dat kan.", dagen:["di","wo","do","vr"]}
+  {id:"sara", naam:"Sara", rol:"Procescoördinator", wat:"Waarvoor je bij Sara terechtkunt, wordt nog met haar afgestemd.", dagen:["di","wo","do","vr"]}
 ];
 
 const BRONNEN = {
@@ -533,13 +536,13 @@ const LADDER = [
   {id:"ai", titel:"AI als sparringpartner", tekst:"Maak je vraag scherp met de Vraagscherper en plak hem in ChatGPT of Claude.",
    actie:{tekst:"Maak je vraag scherp en leg hem voor aan ChatGPT of Claude. AI stelt je eerst vragen en geeft geen kant-en-klaar antwoord.", knop:"Open de Vraagscherper voor AI", voor:"ai"}},
   {id:"begeleiding", titel:"Je stagebegeleider of clusterlead", tekst:"Neem je vraag mee en vertel wat je al geprobeerd hebt.", rollen:true},
-  {id:"mt", titel:"MT Green Office", tekst:"Je clusterlead en je stagebegeleider zitten zelf in het MT. Ga naar een ander MT-lid voor wat je cluster overstijgt, of als je er met hen niet uitkomt.",
-   actie:{tekst:"Neem het mee naar een ander MT-lid, bijvoorbeeld de hoofdcoördinator. Zeg erbij wat je al met je stagebegeleider of clusterlead besproken hebt.", knop:"Maak een bericht", voor:"begeleider"}}
+  {id:"mt", titel:"MT Green Office", tekst:"Het managementteam (MT). Zijn je clusterlead en Charlotte er niet, of kom je er samen niet uit? Ga dan naar een ander MT-lid, bijvoorbeeld Fabian, Anouk of een andere clusterlead.",
+   actie:{tekst:"Ga naar een ander lid van het MT, bijvoorbeeld Fabian, Anouk of een andere clusterlead. Loop even langs op kantoor, stuur een bericht via het intranet of mail. Zeg erbij wat je al met je clusterlead of Charlotte besproken hebt.", knop:"Maak een bericht", voor:"begeleider"}}
 ];
 /* Wie waarvoor is. Staat op één plek, zodat hulpladder, Vraagscherper, Praktisch en Vragen hetzelfde zeggen. */
 const ROL = {
-  begeleider:"Je stage als geheel. Planning, werktijden, voortgang, afspraken met school en hoe het met je gaat.",
-  lead:"Je werk. Je opdracht, wat voorgaat en feedback op wat je maakt."
+  begeleider:"Je ontwikkeling en je stage als geheel. Je leerproces, je voortgang, afspraken met school en hoe het met je gaat.",
+  lead:"Je dagelijkse werk. Je opdracht, je deadlines, je werktijden, wat voorgaat en feedback op wat je maakt."
 };
 const ZIJSPOOR = {id:"school", titel:"Je stagedocent van school", tekst:"Voor alles wat je opleiding eist: leerdoelen, verslag, beoordeling en inlevermomenten. De Green Office kent veel eisen van opleidingen, maar niet die van elke opleiding. Kijk daarom altijd in je stagehandleiding.",
   actie:{tekst:"Neem het mee naar je stagedocent. Zoek eerst in je stagehandleiding of het antwoord daar al staat."}};
@@ -551,14 +554,16 @@ const KNOOPPUNTEN = [
    opties:[
      {label:"Ik heb nu niets te doen, of ik wacht op iemand", naar:"doen-wachten"},
      {label:"Ik heb te veel taken en weet niet wat voorgaat", naar:"doen-teveel"},
-     {label:"Ik weet niet wat er deze week van mij verwacht wordt", naar:"doen-week"}]},
+     {label:"Ik weet niet wat er deze week van mij verwacht wordt", naar:"doen-week"},
+     {label:"Ik heb een fout gemaakt of ga een deadline niet halen", naar:"doen-fout"}]},
   {id:"opdracht", titel:"Mijn opdracht is onduidelijk",
    sub:"Je weet niet precies wat er gevraagd wordt, voor wie het is of wie beslist.",
    vraag:"Wat speelt er?",
    opties:[
      {label:"De opdracht is te vaag of te breed", naar:"opdr-vaag"},
      {label:"Ik weet niet wie mijn opdrachtgever is of wie beslist", naar:"opdr-wie"},
-     {label:"Er komen steeds nieuwe wensen bij", naar:"opdr-schuift"}]},
+     {label:"Er komen steeds nieuwe wensen bij", naar:"opdr-schuift"},
+     {label:"Mijn opdrachtgever reageert niet", naar:"opdr-stil"}]},
   {id:"pva", titel:"Ik kom niet uit mijn plan van aanpak",
    sub:"Het werkboek, de planning of het akkoord loopt vast.",
    vraag:"Waar zit het?",
@@ -568,12 +573,14 @@ const KNOOPPUNTEN = [
      {label:"Mijn planning klopt niet meer", naar:"pva-planning"},
      {label:"Ik ben mbo-stagiair", naar:"pva-mbo"}]},
   {id:"hoe-hier", titel:"Ik weet niet hoe het hier werkt",
-   sub:"Wie is wie, waar staat alles, en wat zijn de afspraken over tijden en afmelden?",
+   sub:"Wie is wie, waar staat alles, en wat zijn de afspraken over tijden, afmelden en kanalen?",
    vraag:"Wat zoek je?",
    opties:[
      {label:"Ik weet niet wie waarvoor is", naar:"hier-wie"},
      {label:"Ik kan bestanden, het takenbord of de huisstijl niet vinden", naar:"hier-waar"},
-     {label:"Ik ken de afspraken over werktijden en afmelden niet", naar:"hier-afspraken"}]},
+     {label:"Ik ken de afspraken over werktijden en afmelden niet", naar:"hier-afspraken"},
+     {label:"Mijn clusterlead en Charlotte zijn er niet", naar:"hier-afwezig"},
+     {label:"Ik weet niet via welk kanaal ik iemand bereik: open Praktisch", link:"#praktisch-kanalen"}]},
   {id:"aanpak", titel:"Ik weet niet welke aanpak of welk hulpmiddel past",
    sub:"De toolkit heeft veel hulpmiddelen en je weet niet welke je nu nodig hebt. Weet je al wat je moet maken? Ga dan direct naar de hulpmiddelwijzer.",
    vraag:"Wat moet je nu vooral doen?",
@@ -590,7 +597,8 @@ const KNOOPPUNTEN = [
      {label:"Ik krijg weinig feedback en weet niet of ik het goed doe", naar:"sam-feedback"},
      {label:"Afspraken worden niet nagekomen of taken blijven liggen", naar:"sam-afspraken"},
      {label:"Ik begeleid een groep studenten en dat loopt niet", naar:"sam-begeleiden"},
-     {label:"Er is spanning of een conflict", naar:"sam-conflict"}]},
+     {label:"Er is spanning of een conflict", naar:"sam-conflict"},
+     {label:"Het loopt niet met mijn clusterlead of stagebegeleider zelf", naar:"sam-begeleider"}]},
   {id:"ai", titel:"Ik kom niet verder met AI of tools",
    sub:"AI geeft algemene antwoorden, je weet niet wat mag, of iets wat je bouwt werkt niet.",
    vraag:"Waar zit het?",
@@ -629,16 +637,19 @@ const NOOD = {id:"persoonlijk", titel:"Het gaat niet goed met mij", sub:"Stress,
    Tekst tussen [ ] wordt gemarkeerd als nog in te vullen. */
 const AFMELDEN = {
   checken: false,
-  tijd: "8.00 uur",
+  tijd: "8.30 uur",
   bij: {ma:"charlotte", di:"charlotte", wo:"charlotte", do:"charlotte", vr:"sam-j"},
   regels: [
-    "Wanneer: vóór 8.00 uur op de dag zelf.",
-    "Bij wie: van maandag tot en met donderdag bij Charlotte, op vrijdag bij Sam Janssen.",
-    "Hoe: bel eerst. Lukt bellen niet, stuur dan een app.",
-    "Langer ziek: bel elke dag dat je ziek bent opnieuw, vóór 8.00 uur. Je hoeft je niet apart beter te melden."
+    "Wanneer: vóór 8.30 uur op de dag zelf.",
+    "Bij wie: van maandag tot en met donderdag bij Charlotte. Op vrijdag bij Sam Janssen, omdat Charlotte dan niet werkt.",
+    "Hoe: telefonisch. Je belt dus zelf.",
+    "Langer ziek: bel elke dag dat je ziek bent opnieuw, vóór 8.30 uur. Je hoeft je niet apart beter te melden.",
+    "Ziek tijdens de werkdag: meld het bij een van de vaste medewerkers van de Green Office. Dat hoeft niet Charlotte of je eigen clusterlead te zijn. Stem met diegene af dat je naar huis gaat.",
+    "Gepland afwezig: heb je een tentamen, een terugkomdag op school of wil je een vrije dag? Stem dat het liefst minstens twee weken van tevoren af met je clusterlead. Dan kan het team rekening houden met je werk en de planning."
   ],
   tips: [
     "Wat je doorgeeft: hoe lang je verwacht weg te zijn, wat er die dag blijft liggen en wie het kan overnemen.",
+    "Telefoonnummers: die staan niet in het kompas. Vraag ze in je eerste week en zet ze in je telefoon.",
     "School: bij veel opleidingen meld je verzuim ook bij je stagedocent. Check je stagehandleiding."
   ]
 };
@@ -666,9 +677,18 @@ const UITKOMSTEN = {
     speelt:"In de trainingsweek heb je veel gehoord. Wat dat voor jouw week betekent, vult niemand voor je in. Dat is bewust: je werkt hier als collega, en collega's bepalen hun week zelf en stemmen die af.",
     stappen:[
       "Schrijf op maandag drie dingen op die aan het eind van de week af moeten zijn. Maak ze klein en concreet: 'concept poster klaar voor feedback' in plaats van 'bezig met communicatie'.",
-      "Bespreek ze in de stand-up of met je stagebegeleider. Vraag er direct bij: 'Mis ik iets wat deze week belangrijk is voor het cluster?'",
+      "Bespreek ze met je clusterlead; die stelt elke week doelen en deadlines met je op. Vraag er direct bij: 'Mis ik iets wat deze week belangrijk is voor het cluster?'",
       "Kijk op vrijdag samen met een medestagiair terug: wat is af, wat niet, en waarom? Dat is meteen materiaal voor je logboek of stageverslag."],
-    gebruik:["bord","scrum","fase"], ladder:"begeleiding", wie:"begeleider"},
+    gebruik:["bord","scrum","fase"], ladder:"begeleiding", wie:"lead"},
+
+  "doen-fout":{
+    titel:"Meld het vroeg en kom met een voorstel",
+    speelt:"Fouten maken hoort bij leren, en een deadline halen lukt niet altijd. Niemand verwacht dat alles goed gaat. Wel dat je verantwoordelijkheid neemt en op tijd laat weten wat er speelt.",
+    stappen:[
+      "Ga je een deadline waarschijnlijk niet halen? Zeg het zo vroeg mogelijk tegen je clusterlead, niet pas als de deadline voorbij is. Samen bespreek je hoe je verder gaat en wat er moet schuiven.",
+      "Heb je een fout gemaakt? Bespreek het met Charlotte. Samen zoek je een passende oplossing en kijk je wat je ervan leert.",
+      "Vertel erbij wat er gebeurd is, wat het gevolg is en wat jij voorstelt. Dan kan de ander direct meedenken."],
+    gebruik:["bord"], ladder:"begeleiding", wie:"lead"},
 
   "opdr-vaag":{ vragen:["keuze","aanname"],
     titel:"Maak er één zin van en kies samen",
@@ -695,6 +715,15 @@ const UITKOMSTEN = {
       "Moet een nieuwe wens er toch in? Zeg wat er dan schuift in je planning en laat dat bevestigen."],
     gebruik:["werkboek","tk-scherpstellen"], ladder:"begeleiding", wie:"lead",
     noot:"Blijft het schuiven? Vraag je clusterlead om bij het volgende gesprek met de opdrachtgever aan te schuiven."},
+  "opdr-stil":{
+    titel:"Geef het tijd, en schakel daarna Charlotte in",
+    speelt:"Opdrachtgevers hebben het druk en reageren niet altijd snel. Hoe lang je wacht, hangt af van hoe dringend je vraag is en van je planning. Het wordt een probleem als jij er niet door verder kunt.",
+    stappen:[
+      "Neem zo vroeg mogelijk contact op met je opdrachtgever en wacht niet tot je alle details weet. Dan hangt je planning niet af van een late reactie.",
+      "Werk intussen verder met wat vaststaat, op een aanname die je opschrijft.",
+      "Blijft een reactie te lang uit, of kun je niet verder? Bespreek het met Charlotte. Samen kies je een vervolgstap, bijvoorbeeld een herinneringsmail sturen of bellen."],
+    gebruik:["werkboek"], ladder:"begeleiding", wie:"begeleider",
+    noot:"Contact met opdrachtgevers en stakeholders loopt vooral via e-mail en, als dat past, telefonisch. Niet via WhatsApp."},
 
   "pva-start":{ vragen:["wieweet","aanname"],
     titel:"Vul het werkboek in, AI ordent daarna",
@@ -702,7 +731,7 @@ const UITKOMSTEN = {
     stappen:[
       "Open het werkboek Plan van Aanpak en vul eerst de vragen in waar je het antwoord al op weet. Schrijf in je eigen woorden, steekwoorden mogen.",
       "Loop de vragen die je niet kunt beantwoorden samen door met een medestagiair die zijn plan al af heeft, of met je opdrachtgever. Vaak is één gesprek genoeg.",
-      "Pas als het werkboek vol is: laat ChatGPT of Claude er een plan van aanpak van maken. Lees het na en haal eruit wat niet klopt of wat AI erbij verzonnen heeft."],
+      "Pas als het werkboek vol is: laat ChatGPT of Claude er een plan van aanpak van maken. Haal eerst namen en andere persoonsgegevens van je opdrachtgever en betrokkenen eruit. Lees het resultaat na en haal eruit wat niet klopt of wat AI erbij verzonnen heeft."],
     gebruik:["werkboek","scrum"], ladder:"begeleiding", wie:"begeleider",
     noot:"Mbo-stagiair in je 3e jaar? Het werkboek is gemaakt voor hbo. Kies bij dit knooppunt Ik ben mbo-stagiair, of kijk in je stagehandleiding welk format je school gebruikt."},
   "pva-akkoord":{
@@ -713,15 +742,15 @@ const UITKOMSTEN = {
       "Lukt dat niet? Stuur het dan met een concrete vraag: 'Kun je vóór donderdag laten weten of je akkoord bent met doel en planning? Zonder reactie start ik vrijdag volgens dit plan.'",
       "Begin intussen met wat vaststaat, zoals verkennen. Wacht niet stil."],
     gebruik:["werkboek"], ladder:"begeleiding", wie:"begeleider",
-    noot:"Twee keer gevraagd en nog geen reactie? Neem het mee naar je stagebegeleider. Dan ligt het niet meer bij jou."},
+    noot:"Twee keer gevraagd en nog geen reactie, of zijn je stagebegeleider en clusterlead er niet? Ga dan naar een ander lid van het MT, bijvoorbeeld Charlotte, Fabian of Anouk. Dan ligt het niet meer bij jou."},
   "pva-planning":{ vragen:["keuze","zichtbaar"],
     titel:"Stuur bij en maak het zichtbaar",
     speelt:"Een planning die niet meer klopt is normaal. Het wordt een probleem als je doet alsof hij nog klopt.",
     stappen:[
       "Vergelijk je planning met wat er echt ligt. Wat is af, wat loopt achter, en waarom?",
-      "Kies samen met je stagebegeleider wat je schrapt, versmalt of verschuift. Houd je einddatum vast en pas de omvang aan.",
-      "Werk je plan van aanpak bij en laat je clusterlead weten wat er voor het cluster verandert. Een bijgestuurd plan laat voor school zien dat je kunt plannen."],
-    gebruik:["werkboek","scrum","fase"], ladder:"begeleiding", wie:"begeleider"},
+      "Kies samen met je clusterlead wat je schrapt, versmalt of verschuift. Doe dat zodra je merkt dat een deadline in gevaar komt, niet erna. Houd je einddatum vast en pas de omvang aan.",
+      "Werk je plan van aanpak bij en laat je stagebegeleider weten wat er verandert. Een bijgestuurd plan laat voor school zien dat je kunt plannen."],
+    gebruik:["werkboek","scrum","fase"], ladder:"begeleiding", wie:"lead"},
   "pva-mbo":{
     titel:"Zet je opdracht en je afspraken op papier",
     speelt:"Een mbo-stage werkt anders dan een hbo-stage. In je 2e jaar maak je geen plan van aanpak: je werkt aan een vaste opdracht met kaders. In je 3e jaar maak je wel een plan van aanpak, volgens de eisen van je school. In beide gevallen komt er meer bij kijken dan de opdracht alleen: een praktijkovereenkomst, twee begeleiders en werkprocessen die je moet laten zien.",
@@ -731,9 +760,9 @@ const UITKOMSTEN = {
       "Spreek met je praktijkopleider een vast weekmoment af om te laten zien wat je gedaan hebt, en laat je uren dan meteen aftekenen."],
     lijst:{kop:"Wat er bij een mbo-stage bij komt kijken", items:[
       "Praktijkovereenkomst (POK): het contract tussen jou, je school en de Green Office. Je school levert hem aan. Begin pas als hij getekend is.",
-      "Erkend leerbedrijf: je stageplek moet erkend zijn door SBB. De Green Office is dat; daar hoef je zelf niets voor te regelen.",
+      "Erkend leerbedrijf: je stageplek moet een erkend leerbedrijf zijn. De Green Office is dat voor verschillende mbo-opleidingen, waaronder opleidingen in marketing en communicatie en facilitair leidinggeven. Twijfel je of jouw opleiding erbij hoort? Vraag het Charlotte.",
       "Praktijkopleider: zo heet je stagebegeleider in mbo-taal. Bij de Green Office is dat meestal Charlotte, maar het kan ook iemand anders uit het MT zijn. Je praktijkopleider begeleidt je stage en geeft input voor je beoordeling. Voor je werk zelf ga je naar je clusterlead.",
-      "Bpv-begeleider van school: houdt je voortgang in de gaten. Uitgangspunt zijn minstens drie contactmomenten per stage, waarvan één op de stageplek als dat kan.",
+      "Begeleider van school: houdt je voortgang in de gaten. Stem aan het begin van je stage met Charlotte af welke contactmomenten met school er zijn en wanneer je op school moet zijn.",
       "Werkprocessen: de onderdelen uit je opleiding die je in de praktijk moet laten zien. Je opdracht moet ruimte geven om ze te oefenen.",
       "Uren: je houdt je stage-uren bij en laat ze aftekenen. Hoe dat gaat, verschilt per school.",
       "Beoordeling: je school beoordeelt aan het eind, met het oordeel van de Green Office erbij. Elke school heeft een eigen formulier, en dat lever je zelf aan. Geef het in je eerste weken aan je praktijkopleider."]},
@@ -760,10 +789,18 @@ const UITKOMSTEN = {
     speelt:"Afspraken over werktijden, thuiswerken en afmelden verschillen per organisatie. Ga er niet van uit dat het werkt zoals bij je vorige stage of bijbaan.",
     stappen:[
       "Lees de vaste afspraken over afmelden hieronder. Zet de nummers van Charlotte en Sam Janssen in je telefoon; heb je die nog niet, vraag ze dan in je eerste week.",
-      "Spreek met je cluster af wie je werk overneemt als je er niet bent, en waar dat staat.",
-      "Vraag je stagebegeleider in je eerste week wat er verder geldt voor werktijden en thuiswerken."],
+      "Stem aan het begin van je stage je werktijden af met je clusterlead. Je hebt daarin ruimte: bijvoorbeeld van 8.00 tot 16.00 uur, van 9.00 tot 17.00 uur of van 10.00 tot 18.00 uur. De gezamenlijke lunchpauze is van 12.00 tot 13.00 uur.",
+      "Werk zo veel mogelijk op kantoor: je werkt hier veel samen. Thuiswerken kan een keer, in overleg met je clusterlead. Onder Praktisch staat alles op een rij."],
     afmelden:true,
-    gebruik:["praktisch"], ladder:"begeleiding", wie:"begeleider"},
+    gebruik:["praktisch"], ladder:"begeleiding", wie:"lead"},
+  "hier-afwezig":{
+    titel:"Je hoeft niet te wachten tot ze terug zijn",
+    speelt:"Het kan gebeuren dat Charlotte en je clusterlead er tegelijk niet zijn. Je hebt een eigen clusterlead en een eigen begeleider, maar de Green Office werkt als één team: iedereen kan elkaar helpen.",
+    stappen:[
+      "Probeer het eerst zelf verder te brengen met AI. De Vraagscherper maakt je vraag scherp.",
+      "Kom je er dan niet uit? Ga naar een andere clusterlead.",
+      "Je kunt ook terecht bij Fabian, Anouk of een andere vaste medewerker. Onder Praktisch zie je wie er vandaag is."],
+    gebruik:["scherper","praktisch"], ladder:"mt"},
 
   "hm-aanpak":{
     titel:"Begin bij de rubriek Aanpak",
@@ -778,7 +815,7 @@ const UITKOMSTEN = {
     speelt:"Je wilt iets maken, maar weet nog te weinig over de doelgroep of over wat er al bestaat. Wie nu al gaat maken, maakt het vaak twee keer.",
     stappen:[
       "Zoek uit wat er al is. Heeft de Green Office dit eerder gedaan? Vraag het in je cluster en zoek in de gedeelde map. Kijk ook wat er in onderzoek en vakliteratuur over je onderwerp bekend is.",
-      "Spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers, en de andere mensen die bij je opdracht betrokken zijn. Neem een medestagiair mee: één vraagt, één schrijft. Vraag naar wat ze nu doen, niet naar wat ze van je idee vinden.",
+      "Spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers, en de andere mensen die bij je opdracht betrokken zijn. Neem een medestagiair mee: één vraagt, één schrijft. Vraag naar wat ze nu doen, niet naar wat ze van je idee vinden. Wil je het gesprek opnemen? Vraag vooraf toestemming aan iedereen en leg uit waarvoor je de opname gebruikt.",
       "Kies één hulpmiddel uit de rubriek Verkennen en doe het binnen een dagdeel. Een ruwe eerste versie is genoeg."],
     gebruik:["tk-verkennen","keten","map"], ladder:"collega"},
   "hm-scherpstellen":{ vragen:["keuze","veilig"],
@@ -794,7 +831,7 @@ const UITKOMSTEN = {
     speelt:"Je bent aan het maken en twijfelt of het goed is. Hoe langer je doorwerkt zonder te testen, hoe duurder een koerswijziging wordt.",
     stappen:[
       "Maak de snelste versie die iemand kan bekijken of gebruiken: een schets, een klikbaar prototype, een proefles, een draaiboek in steekwoorden.",
-      "Test die versie samen met iemand uit de doelgroep of met je opdrachtgever. Kijk wat ze doen en vraag wat ze missen.",
+      "Test die versie samen met iemand uit de doelgroep of met je opdrachtgever. Kijk wat ze doen en vraag wat ze missen. Wil je de test opnemen? Vraag vooraf toestemming aan iedereen die meedoet.",
       "Bespreek in de stand-up wat je verandert en waarom. Schrijf het daarna op: dat is ook materiaal voor je stageverslag."],
     gebruik:["tk-ontwikkelen","aiweb"], ladder:"collega"},
 
@@ -828,26 +865,39 @@ const UITKOMSTEN = {
     stappen:[
       "Zoek de ander op en benoem samen wat je ziet en wat het met het werk doet, zonder oordeel over de persoon.",
       "Kom je er samen niet uit? Vraag je stagebegeleider of clusterlead om het gesprek samen met jullie te voeren.",
-      "Voelt het onveilig of gaat het over meer dan samenwerken? Sla de ladder over en ga direct naar je stagebegeleider of iemand van het MT. Bij ongewenst gedrag kun je ook naar een vertrouwenspersoon van de HAN."],
+      "Voelt het onveilig of gaat het over meer dan samenwerken? Sla de ladder over en ga direct naar Charlotte of Fabian, de vertrouwelijke aanspreekpunten van de Green Office, of naar iemand anders van het MT. Bij ongewenst gedrag kun je ook naar een vertrouwenspersoon van de HAN."],
     gebruik:["vertrouwenspersoon"], ladder:"begeleiding", wie:"begeleider"},
+  "sam-begeleider":{
+    titel:"Bespreek het met Charlotte of Fabian",
+    speelt:"Het is belangrijk dat je je veilig en prettig voelt tijdens je stage. Loopt het niet met je clusterlead of je stagebegeleider zelf, dan kun je altijd bij iemand anders terecht. Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office.",
+    stappen:[
+      "Heb je een probleem met je clusterlead? Bespreek het met Charlotte of Fabian.",
+      "Gaat het om Charlotte? Ga dan naar Fabian.",
+      "Praat je liever met iemand buiten de Green Office? Dan kun je naar een vertrouwenspersoon van de HAN. Mbo-stagiairs kunnen ook naar de vertrouwenspersoon van hun eigen school."],
+    gebruik:["vertrouwenspersoon","praktisch"], ladder:"mt"},
 
   "ai-algemeen":{
     titel:"Geef AI context en laat hem eerst vragen stellen",
     speelt:"'Help me met mijn stageopdracht' levert algemene tekst op. AI helpt pas als hij weet waar je werkt, wat je al hebt en wat je wilt bereiken.",
     stappen:[
-      "Beschrijf wat je wilt bereiken, voor wie, en wat je al hebt. Plak je eigen materiaal erbij, zoals je werkboek of een concept.",
+      "Beschrijf wat je wilt bereiken, voor wie, en wat je al hebt. Plak je eigen materiaal erbij, zoals je werkboek of een concept. Haal eerst namen en andere persoonsgegevens eruit.",
       "Laat AI eerst vragen stellen: 'Stel mij eerst vijf vragen voordat je iets maakt.'",
       "Leg wat AI teruggeeft voor aan een medestagiair: wat klopt, wat is te algemeen? Je moet elke keuze in je werk zelf kunnen uitleggen."],
     gebruik:["scherper"], ladder:"ai"},
   "ai-mag":{
     titel:"Geen persoonsgegevens en vertrouwelijke stukken in AI",
-    speelt:"AI gebruiken hoort bij het werk bij de Green Office. De grens ligt bij wat je erin stopt, en bij of jouw eigen aandeel zichtbaar blijft.",
+    speelt:"AI gebruiken hoort bij het werk bij de Green Office. Je werkt hier met ChatGPT Plus en Claude Pro. De grens ligt bij wat je erin stopt, en bij of jouw eigen aandeel zichtbaar blijft. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert.",
     stappen:[
-      "Stop geen namen, mailadressen, cijfers of andere persoonsgegevens van studenten of collega's in een AI-tool. Maak ze anoniem of laat ze weg.",
-      "Vraag je clusterlead welke AI-tool je cluster voor werk gebruikt en wat je er wel en niet in mag zetten. Vraag medestagiairs hoe zij het doen.",
+      "Zet geen persoonsgegevens of vertrouwelijke informatie in een AI-tool. De lijst hieronder laat zien wat daaronder valt.",
+      "Wil je een document uploaden waar namen in staan, zoals je werkboek? Haal die gegevens er eerst uit of maak ze anoniem. Check ook of modeltraining uit staat in de instellingen van de tool.",
       "Leg per stuk werk in drie regels vast wat jij deed, wat AI deed en wat je hebt nagekeken. Dat kun je in je stageverslag gebruiken. Check bij je opleiding welke regels die voor AI-gebruik heeft."],
+    lijst:{kop:"Dit zet je niet in AI", items:[
+      "Namen van opdrachtgevers en betrokkenen.",
+      "Adresgegevens, telefoonnummers en e-mailadressen.",
+      "Andere informatie die naar een persoon te herleiden is.",
+      "Vertrouwelijke documenten en gegevens van de organisatie."]},
     sjabloon:{kop:"Zelf, AI, gecontroleerd", tekst:"Zelf: [wat je zelf bedacht, besliste of schreef]\nAI: [waarvoor je AI gebruikte]\nGecontroleerd: [wat je hebt nagekeken, en hoe]", voorbeeld:"Voorbeeld: Zelf: de opbouw van de workshop en de keuze voor drie werkvormen. AI: een eerste versie van de instructieteksten. Gecontroleerd: teksten ingekort en nagelopen met de docent; één verzonnen bron eruit gehaald."},
-    gebruik:[], ladder:"begeleiding", wie:"lead", checken:true},
+    gebruik:[], ladder:"begeleiding", wie:"lead"},
   "ai-bouw":{
     titel:"Terug naar de laatste werkende versie",
     speelt:"Bij bouwen met AI gaat het vaak mis als je te veel tegelijk vraagt. Het model verliest het overzicht en repareert het ene door het andere te breken.",
@@ -896,10 +946,10 @@ const UITKOMSTEN = {
     titel:"Hier hoef je de ladder niet af te lopen",
     speelt:"Dit is geen vraag voor een kompas. Neem direct contact op met een mens.",
     stappen:[
-      "Neem contact op met je stagebegeleider en zeg eerlijk hoe het gaat. Je hoeft geen oplossing mee te nemen. Praat je liever met iemand anders van het MT? Dat mag ook.",
+      "Neem contact op met je stagebegeleider en zeg eerlijk hoe het gaat. Je hoeft geen oplossing mee te nemen. Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office; je kunt ook direct naar een van hen, of naar iemand anders van het MT.",
       "Neem ook contact op met je stagedocent of studieloopbaanbegeleider. Die kan meedenken over je stage en je studie.",
       "Gaat het om ongewenst gedrag, zoals intimidatie, pesten of discriminatie? Dan kun je terecht bij een vertrouwenspersoon van de HAN. Die luistert, geeft advies en helpt je verder als je dat wilt."],
-    noot:"Speelt er iets dat langer duurt, zoals ziekte, mantelzorg of geldzorgen? Een studentendecaan van je opleiding kan meedenken over wat er mogelijk is.",
+    noot:"Speelt er iets dat langer duurt, zoals ziekte, mantelzorg of geldzorgen? Een studentendecaan van je opleiding kan meedenken over wat er mogelijk is. Ben je mbo-stagiair? Dan kun je ook naar de vertrouwenspersoon of de ondersteuning van je eigen school; zij kennen jouw opleiding.",
     gebruik:["vertrouwenspersoon","decaan"], ladder:null, urgent:true}
 };
 
@@ -916,7 +966,7 @@ const FASES = {
       "Je weg vinden: zoek samen met een medestagiair uit waar het takenbord, de gedeelde map en de huisstijl van je cluster staan, en zet de links bij elkaar.",
       "Meedraaien: doe mee in de stand-up, loop mee met een collega en pak kleine taken op van het bord van je cluster.",
       "Je opdracht ophalen: vraag je clusterlead aan welke opdracht je gaat werken, voor wie die is en wie er verder bij betrokken zijn.",
-      "De afspraken kennen: weet bij wie je je afmeldt en wanneer je je stagebegeleider spreekt."],
+      "De afspraken kennen: weet bij wie je je afmeldt, stem je werktijden af met je clusterlead en weet wanneer je je stagebegeleider spreekt."],
     normaal:"Je voelt je soms nutteloos of afwachtend, en je hebt meer vragen dan antwoorden. Dat hoort bij de eerste weken. Bij de Green Office krijg je weinig taken aangereikt: er wordt verwacht dat je zelf ziet wat er moet gebeuren. Dat leer je door vragen te stellen, niet door te wachten tot iemand je iets geeft.",
     focus:"Mensen leren kennen, je weg vinden en zelf vragen stellen. Aan het eind van deze fase weet je aan welke opdracht je werkt, ook al is die nog niet scherp.",
     klaar:["Ik weet wie mijn stagebegeleider en clusterlead zijn, en wanneer ik ze spreek",
@@ -944,7 +994,7 @@ const FASES = {
     doen:["Je opdracht in één zin: ik maak [product] voor [doelgroep], zodat [effect], en het is klaar op [datum]. Kies die zin samen met je opdrachtgever.",
       "Betrokkenen in kaart brengen: wie is je opdrachtgever, wie beslist, en wie heeft verder met je opdracht te maken? Denk aan je cluster, docenten, studenten of andere opleidingen van de HAN.",
       "Een eerste verkenning: lees in wat de Green Office hier eerder over gedaan heeft en wat er over het onderwerp bekend is. Dan schrijf je je plan niet blind.",
-      "Het werkboek invullen: in je eigen woorden, steekwoorden mogen. Pas als het werkboek vol is, laat je ChatGPT of Claude er een plan van aanpak van maken. Lees het na en haal eruit wat niet klopt.",
+      "Het werkboek invullen: in je eigen woorden, steekwoorden mogen. Pas als het werkboek vol is, laat je ChatGPT of Claude er een plan van aanpak van maken. Haal eerst namen en andere persoonsgegevens eruit. Lees het resultaat na en haal eruit wat niet klopt.",
       "Plannen en akkoord vragen: maak een planning met ruimte voor tegenvallers en vraag je stagebegeleider en clusterlead om akkoord, met een datum."],
     normaal:"De opdracht verschuift nog terwijl je schrijft. Dat is geen falen: het plan is juist het moment om die keuzes vast te leggen. Hoe uitgebreid je plan moet zijn, hangt af van je studiejaar en je opleiding. In je eerste jaar is een plan van aanpak vaak eenvoudiger dan in je vierde. Kijk in je stagehandleiding wat jouw opleiding vraagt.",
     focus:"Je opdracht zo scherp krijgen dat je daarna zonder te vragen weet wat je volgende stap is, en dat iedereen die erbij betrokken is hetzelfde voor ogen heeft.",
@@ -1003,7 +1053,7 @@ const FASES = {
 
   verkennen:{naam:"Verkennen en kiezen", kort:"uitzoeken hoe het zit en kiezen wat je maakt",
     herken:"Je zoekt uit hoe het zit voordat je iets maakt. Met wat je ophaalt, bedenk je samen met anderen meerdere oplossingen en kies je er één, met een reden.",
-    doen:["De doelgroep leren kennen: spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers. Vraag naar wat ze nu doen en waar ze tegenaan lopen, niet naar wat ze van je idee vinden.",
+    doen:["De doelgroep leren kennen: spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers. Vraag naar wat ze nu doen en waar ze tegenaan lopen, niet naar wat ze van je idee vinden. Wil je een gesprek opnemen? Vraag vooraf toestemming aan iedereen.",
       "Betrokkenen in kaart brengen: wie hebben er nog meer met je opdracht te maken, en wat vinden zij belangrijk? Spreek ook hen, of laat ze weten waar je mee bezig bent.",
       "Uitzoeken wat er al is: wat heeft de Green Office hier eerder gedaan? Vraag het in je cluster en zoek in de gedeelde map.",
       "Literatuuronderzoek: wat is er in onderzoek, rapporten en vakliteratuur al bekend over je onderwerp en je doelgroep? Noteer je bronnen, dan kun je je keuze later onderbouwen.",
@@ -1069,10 +1119,11 @@ const FASES = {
     herken:"Je maakt af wat er ligt, presenteert het en zorgt dat een ander ermee verder kan als jij weg bent.",
     doen:["Afmaken wat er ligt: kies samen met je opdrachtgever wat er nog af moet en wat naar de overdracht gaat.",
       "Opleveren en presenteren: laat je eindproduct zien aan je opdrachtgever, je cluster en de andere betrokkenen.",
-      "Overdragen: schrijf op wat af is, wat de volgende stap is, waar alles staat en wie ervan weet. Spreek met je clusterlead af wie het na jou oppakt.",
+      "Overdragen: schrijf een overdracht met wat je gedaan hebt, wat het heeft opgeleverd, hoe het er nu voor staat en wat er nog moet gebeuren. Spreek met je clusterlead af wie het na jou oppakt.",
+      "Eindgesprek: plan je eindgesprek met Charlotte. Je kijkt samen terug op je stage, je ervaringen en je ontwikkeling.",
       "Je bestanden opruimen: alles in de gedeelde map, met namen die een ander begrijpt.",
       "School afronden: zorg dat je stagebegeleider weet wanneer het beoordelingsformulier ingevuld moet zijn, en lever op tijd in wat je opleiding vraagt."],
-    normaal:"De tijd dringt en er komt nog van alles bij. Maak af wat er ligt in plaats van nieuwe dingen te beginnen. Het voelt soms alsof je product nog niet af is. Met een goede overdracht kan iemand anders verder waar jij stopt.",
+    normaal:"De tijd dringt en er komt nog van alles bij. Maak af wat er ligt in plaats van nieuwe dingen te beginnen. Het voelt soms alsof je product nog niet af is. Met een goede overdracht kan iemand anders verder waar jij stopt. Je HAN-medewerkersaccount en je HAN-pas stoppen op je laatste dag vanzelf; daar hoef je niets voor te doen.",
     focus:"Afmaken en zorgen dat je werk blijft bestaan als jij weg bent.",
     klaar:["Mijn opdrachtgever weet wat hij krijgt en hoe hij ermee verder kan",
       "De andere betrokkenen weten wat er is opgeleverd en bij wie ze daarna terechtkunnen",
@@ -1080,6 +1131,7 @@ const FASES = {
       "Er ligt een overdracht: wat is af, wat is de volgende stap, waar staat alles",
       "Ik heb met mijn clusterlead afgesproken wie mijn werk na mij oppakt",
       "Mijn bestanden staan in de gedeelde map, met duidelijke namen",
+      "Mijn eindgesprek met Charlotte is gepland of gedaan",
       "Mijn stagebegeleider weet wanneer het beoordelingsformulier van school ingevuld moet zijn"],
     valkuil:["Op het laatste moment nog iets nieuws beginnen","De overdracht vergeten, zodat je werk verdwijnt als jij weggaat","Alleen je opdrachtgever informeren en de andere betrokkenen vergeten"],
     bijsturen:{tekst:"Lukt het niet meer om alles af te maken? Kies samen met je opdrachtgever wat voorgaat, en zet de rest helder in je overdracht.", vragen:["zichtbaar","keuze"]},
@@ -1087,7 +1139,8 @@ const FASES = {
     uitkomsten:["school-inleveren","school-beoordeling"],
     mbo:{doen:["Afmaken wat er ligt: kies samen met je opdrachtgever wat er nog af moet en wat naar de overdracht gaat.",
         "Opleveren en presenteren: laat je eindproduct zien aan je opdrachtgever, je cluster en de andere betrokkenen.",
-        "Overdragen: schrijf op wat af is, wat de volgende stap is, waar alles staat en wie ervan weet. Spreek met je clusterlead af wie het na jou oppakt.",
+        "Overdragen: schrijf een overdracht met wat je gedaan hebt, wat het heeft opgeleverd, hoe het er nu voor staat en wat er nog moet gebeuren. Spreek met je clusterlead af wie het na jou oppakt.",
+      "Eindgesprek: plan je eindgesprek met Charlotte. Je kijkt samen terug op je stage, je ervaringen en je ontwikkeling.",
         "Je bestanden opruimen: alles in de gedeelde map, met namen die een ander begrijpt.",
         "School afronden: zorg dat je uren compleet en afgetekend zijn en dat je praktijkopleider het beoordelingsformulier van school invult."],
       klaar:["Mijn opdrachtgever weet wat hij krijgt en hoe hij ermee verder kan",
@@ -1096,6 +1149,7 @@ const FASES = {
         "Er ligt een overdracht: wat is af, wat is de volgende stap, waar staat alles",
         "Mijn bestanden staan in de gedeelde map, met duidelijke namen",
         "Mijn stage-uren zijn compleet en afgetekend",
+        "Mijn eindgesprek met Charlotte is gepland of gedaan",
         "Mijn praktijkopleider heeft het beoordelingsformulier van school ingevuld of weet wanneer dat moet"]}}
 };
 
@@ -1142,24 +1196,72 @@ const WIJZER = [
   {taak:"Mijn keuzes bijhouden en kunnen uitleggen", rubriek:"Doorlopend", hulp:["t-logboek"], tip:"Schrijf per keuze één zin: wat je koos en waarom. Dat scheelt veel werk bij je stageverslag."}
 ];
 
+/* Vaste afspraken en praktische zaken (feedback Green Office, december 2026).
+   Staan onder Praktisch als eigen onderdeel en komen ook terug bij Vragen.
+   a: alinea's; lijst: regels "Kop: uitleg"; na: alinea's na de lijst. */
+const AFSPRAKEN = [
+  {id:"eerste-dag", titel:"Je eerste dag", vraag:"Hoe ziet mijn eerste stagedag eruit?", a:[
+    "Je stage begint met een trainingsweek. Je maakt kennis met de Green Office, je collega's en de manier van werken. De eerste trainingsdag begint meestal om 9.00 uur.",
+    "Ongeveer een week voor je start krijg je het programma van de trainingsweek. Daarin staat per dag waar en hoe laat je er moet zijn. Op je eerste dag ga je direct naar het lokaal dat in het programma staat.",
+    "Je krijgt op de eerste dag een goodiebag met een schrift, een pen en whiteboardmarkers. De lunch is geregeld.",
+    "Neem je eigen laptop mee. In de trainingsweek krijg je onder andere een AI-training waarin je zelf aan de slag gaat."]},
+  {id:"werktijden", titel:"Werktijden en thuiswerken", vraag:"Wat zijn mijn werktijden en mag ik thuiswerken?", a:[
+    "Aan het begin van je stage stem je je werktijden af met je clusterlead. Je hebt daarin ruimte. Je kunt bijvoorbeeld werken van 8.00 tot 16.00 uur, van 9.00 tot 17.00 uur of van 10.00 tot 18.00 uur.",
+    "Het is belangrijk dat je clusterlead weet wanneer je werkt. Komt het een keer beter uit om op andere tijden te werken? Dat kan in overleg. Het is niet de bedoeling dat je werktijden elke week veranderen.",
+    "De gezamenlijke lunchpauze is van 12.00 tot 13.00 uur.",
+    "Werk zo veel mogelijk op kantoor. Je werkt hier veel samen, en op kantoor kun je makkelijker overleggen, vragen stellen en samenwerken. Komt thuiswerken een keer beter uit? Dat kan in overleg met je clusterlead."]},
+  {id:"toegang", titel:"Accounts, laptop en vergoeding", vraag:"Welke accounts krijg ik, welke laptop gebruik ik en krijg ik een vergoeding?", a:[
+    "Voor je stage begint, lever je de benodigde documenten aan bij Charlotte. Zodra HR die heeft verwerkt, krijg je een HAN-medewerkersaccount en een HAN-pas. Daarmee kun je gebruikmaken van de voorzieningen voor medewerkers van de HAN.",
+    "De Green Office werkt veel met een eigen intranet, de Green Office-app. Daar staat alles wat je voor je stage nodig hebt, zoals informatie over het werk, de planning en de interne communicatie. Fabian geeft je aan het begin van je stage toegang.",
+    "Je werkt op je eigen laptop.",
+    "Je krijgt een stagevergoeding van 350 euro per maand. Er is geen aparte reiskostenvergoeding."]},
+  {id:"kanalen", titel:"Welk kanaal waarvoor", vraag:"Welke communicatiekanalen gebruiken we, en hoe snel krijg ik antwoord?", a:[
+    "De Green Office gebruikt een paar kanalen, elk met een eigen doel."],
+   lijst:[
+    "Intranet: interne communicatie, planning, ruimtes van de Green Office reserveren, het CRM, je 's ochtends melden, bestanden en notulen.",
+    "E-mail: documenten versturen, afspraken maken, vergaderingen plannen en contact met stakeholders en opdrachtgevers.",
+    "Teams: online vergaderingen.",
+    "WhatsApp: praktische berichten rond de start van de trainingsweek.",
+    "Telefoon: dringende zaken waarbij je snel iemand nodig hebt."],
+   na:[
+    "Signal wordt niet meer gebruikt. Contact met stakeholders en opdrachtgevers loopt vooral via e-mail en, als dat past, telefonisch. Niet via WhatsApp.",
+    "De vaste medewerkers reageren zo snel mogelijk, maar ze hebben ook afspraken en vrije dagen. Heb je iemand dringend nodig? Bel dan.",
+    "Leg contact met stakeholders binnen en buiten de HAN op tijd. Wacht niet tot je alle details weet. Dan hangt je planning niet af van een late reactie."]},
+  {id:"afsluiten", titel:"Je stage afsluiten", vraag:"Hoe sluit ik mijn stage af?", a:[
+    "Aan het eind van je stage schrijf je een overdracht. Daarin staat wat je gedaan hebt, wat het heeft opgeleverd, hoe het er nu voor staat en wat er nog moet gebeuren. Zo kunnen collega's of nieuwe stagiairs verder met je werk.",
+    "Je hebt een eindgesprek met Charlotte. Jullie kijken terug op je stage, je ervaringen en je persoonlijke en professionele ontwikkeling.",
+    "Op je laatste stagedag worden je HAN-medewerkersaccount en je HAN-pas automatisch stopgezet. Daar hoef je zelf niets voor te regelen. Je pas hoef je niet in te leveren."]}
+];
+
 const FAQ = [
-  {v:"Wie is mijn eerste aanspreekpunt?", a:["Je stagebegeleider, voor je stage als geheel: planning, werktijden, voortgang, afspraken met school en hoe het met je gaat. Voor je werk ga je naar je clusterlead: je opdracht, wat voorgaat en feedback op wat je maakt. Voor zaken die je cluster overstijgen ga je naar een ander MT-lid. Voor alles wat je opleiding eist naar je stagedocent.", "Je stagebegeleider en je cluster kies je zelf in het kompas, bij de hulpladder op de startpagina of onder Praktisch."], bron:"praktisch"},
-  {v:"Wie is mijn stagebegeleider?", a:["Dat kan iedereen uit het MT zijn: Charlotte, Fabian, Anouk, Sara of een van de clusterleads. Hoor je in je eerste week wie het is? Vul het dan in onder Praktisch, dan noemt het kompas je stagebegeleider voortaan bij naam. Charlotte houdt daarnaast het stageproces van alle stagiairs bij en is meestal de praktijkopleider van mbo-stagiairs."], bron:"praktisch"},
+  {v:"Wie is mijn eerste aanspreekpunt?", a:["Voor je dagelijkse werk is dat je clusterlead: je opdracht, je deadlines, je werktijden, wat voorgaat en feedback op wat je maakt. Voor je ontwikkeling en het verloop van je stage ga je naar je stagebegeleider en naar Charlotte, de coördinator stagebegeleiding: je leerproces, je voortgang, afspraken met school en hoe het met je gaat. Zijn zij er niet of kom je er samen niet uit, dan ga je naar een ander lid van het MT. Voor alles wat je opleiding eist ga je naar je stagedocent.", "Wie je stagebegeleider is en in welk cluster je werkt, vul je zelf in het kompas in: bij de hulpladder op de startpagina of onder Praktisch."], bron:"praktisch"},
+  {v:"Wie is mijn stagebegeleider?", a:["Dat kan iedereen uit het MT zijn: Charlotte, Fabian, Anouk, Sara of een van de clusterleads. Hoor je in je eerste week wie het is? Vul het dan in onder Praktisch, dan noemt het kompas je stagebegeleider voortaan bij naam. Charlotte is als coördinator stagebegeleiding voor elke stagiair het aanspreekpunt voor je ontwikkeling en het verloop van je stage, en ze is meestal de praktijkopleider van mbo-stagiairs."], bron:"praktisch"},
   {v:"Hoe meld ik me af als ik ziek of verhinderd ben?", a:["Dit zijn de vaste afspraken:"], afmelden:true, bron:"praktisch"},
-  {v:"Bij wie kan ik terecht bij ongewenst gedrag?", a:["Bij je stagebegeleider of iemand anders van het MT. Praat je liever met iemand buiten de Green Office? Dan kun je naar een vertrouwenspersoon van de HAN. Die luistert, geeft advies en helpt je verder als je dat wilt."], bron:"vertrouwenspersoon"},
+  {v:"Bij wie kan ik terecht bij ongewenst gedrag?", a:["Bij Charlotte of Fabian: zij zijn de vertrouwelijke aanspreekpunten van de Green Office. Je kunt ook naar je stagebegeleider of iemand anders van het MT. Praat je liever met iemand buiten de Green Office? Dan kun je naar een vertrouwenspersoon van de HAN. Die luistert, geeft advies en helpt je verder als je dat wilt."], bron:"vertrouwenspersoon"},
   {v:"Wat doe ik als ik niets te doen heb?", a:["Kijk samen met een medestagiair op het takenbord van je cluster, of vraag je clusterlead met wie je kunt meewerken. Stil wachten valt meer op dan een vraag stellen."], naar:"doen-wachten"},
   {v:"Hoe zelfstandig moet ik werken?", a:["Steeds zelfstandiger. De training leiderschap gebruikt de trap van eigenaarschap: onzekerheid, afhankelijkheid, verantwoordelijkheid en eigenaarschap. In je eerste weken sta je vaak op de onderste treden. Dat is normaal. Het doel is dat je aan het eind van je stage zelf ziet wat er moet gebeuren en het oppakt."]},
   {v:"Moet ik een plan van aanpak maken?", a:["Als hbo-stagiair wel: je vult het werkboek Plan van Aanpak in en laat AI er daarna een plan van maken. Hoe uitgebreid het moet zijn, hangt af van je studiejaar en je opleiding: in je eerste jaar is het vaak eenvoudiger dan in je vierde.", "Als mbo-stagiair hangt het af van je jaar. In je 2e jaar niet: je werkt aan een vaste opdracht met kaders. In je 3e jaar wel, volgens de eisen van je school; het werkboek van de Green Office is gemaakt voor hbo.", "Kies onder Waar sta ik welke stage je loopt, dan zie je de fases die bij jou horen."], bron:"werkboek"},
   {v:"Mag AI mijn plan van aanpak schrijven?", a:["AI mag het ordenen en in de vorm zetten. De inhoud komt uit jouw werkboek. Lees het resultaat altijd na: AI vult gaten op met dingen die niet kloppen."], naar:"pva-start"},
-  {v:"Welke AI-tool gebruik ik?", a:["De Vraagscherper werkt met ChatGPT en met Claude. Vraag je clusterlead welke tool je cluster voor werk gebruikt, en zet er geen persoonsgegevens in."], naar:"ai-mag", checken:true},
+  {v:"Welke AI-tools mag ik gebruiken?", a:["De Green Office werkt met ChatGPT Plus en Claude Pro. Je kunt ze gebruiken als ondersteuning bij je werk; de Vraagscherper werkt met allebei.", "Zet er geen persoonsgegevens of vertrouwelijke informatie in: geen namen van opdrachtgevers en betrokkenen, adressen, telefoonnummers, e-mailadressen, andere informatie die naar een persoon te herleiden is, en geen vertrouwelijke documenten of gegevens van de organisatie.", "Wil je bijvoorbeeld een werkboek uploaden waar namen in staan? Haal die er eerst uit of maak ze anoniem. Check ook of modeltraining uit staat. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert."], naar:"ai-mag"},
   {v:"Moet ik met een takenbord werken?", a:["Ja. Houd je eigen takenbord bij{bordplek}, of op een manier die jij prettig vindt. Taken die het cluster raken, zet je ook op het bord van je cluster. Dan ziet iedereen wat je doet en kun je laten zien wat af is."], bron:"bord"},
   {v:"Waar vind ik de GO-toolkit, het werkboek en de toolkit leiderschap?", a:["In de Green Office-app, het intranet van de Green Office. Daar staan de GO-toolkit met alle hulpmiddelen, het werkboek Plan van Aanpak en de toolkit leiderschap. In het kompas openen hulpmiddelen met een pijltje de app; zoek het hulpmiddel daar op naam."], bron:"app"},
   {v:"Waar sla ik mijn werk op?", a:["In de gedeelde map van je cluster, vanaf dag één. Niet op je eigen laptop: dan is je werk weg als jouw stage afloopt."], bron:"map"},
-  {v:"Wat doe ik als mijn opdracht halverwege verandert?", a:["Dat gebeurt vaak. Werk je planning bij met je stagebegeleider en laat de wijziging in je opdracht bevestigen door je clusterlead."], naar:"pva-planning"},
+  {v:"Wat doe ik als mijn opdracht halverwege verandert?", a:["Dat gebeurt vaak. Werk je planning bij met je clusterlead, laat de wijziging in je opdracht bevestigen en laat je stagebegeleider weten wat er verandert."], naar:"opdr-schuift"},
   {v:"Wie vult mijn beoordelingsformulier van school in?", a:["Elke opleiding heeft een eigen formulier, en dat lever je zelf aan. Geef het in je eerste weken aan je stagebegeleider (mbo-stagiairs aan hun praktijkopleider) en spreek samen af wie het invult en wanneer."], naar:"school-beoordeling"},
-  {v:"Wat gebeurt er met mijn werk als mijn stage afloopt?", a:["Het moet door kunnen. Zorg voor een overdracht: wat is af, wat is de volgende stap, waar staat alles en wie weet ervan."], bron:"fase"},
+  {v:"Wat gebeurt er met mijn werk als mijn stage afloopt?", a:["Het moet door kunnen. Schrijf een overdracht: wat je gedaan hebt, wat het heeft opgeleverd, hoe het er nu voor staat en wat er nog moet gebeuren."], bron:"fase"},
   {v:"Hoe laat ik zien wat ik zelf deed en wat AI deed?", a:["Leg per stuk werk drie regels vast. Zelf: wat je bedacht, besliste of schreef. AI: waarvoor je AI gebruikte. Gecontroleerd: wat je hebt nagekeken en hoe."], naar:"ai-mag"},
-  {v:"Welke clusters zijn er?", a:["Communicatie, onderwijs en events. De clusterleads zijn Sam Visser (communicatie), Sam Janssen (onderwijs) en Senna (events). Samen met Fabian, Charlotte, Anouk en Sara vormen zij het MT van de Green Office."], bron:"praktisch"}
+  {v:"Welke clusters zijn er?", a:["Communicatie, onderwijs en events. De clusterleads zijn Sam Visser (communicatie), Sam Janssen (onderwijs) en Senna (events). Samen met Fabian, Charlotte, Anouk en Sara vormen zij het MT van de Green Office."], bron:"praktisch"},
+  {v:"Wanneer zijn de stand-ups?", a:["De dagen, tijden, plek en afspraken over aanwezigheid worden nog intern afgestemd. Zodra dat rond is, staat het hier. Vraag het tot die tijd aan je clusterlead."], checken:true},
+  ...AFSPRAKEN.map(x => ({v:x.vraag, a:x.a, lijst:x.lijst, na:x.na, deel:x.id})),
+  {v:"Wie kan ik benaderen bij trede 5 van de hulpladder?", a:["Trede 5 is het managementteam (MT) van de Green Office. Je hebt een eigen clusterlead en je kunt bij Charlotte terecht. Zijn zij er niet, of kom je er samen niet uit? Dan ga je naar een ander lid van het MT, bijvoorbeeld Fabian, Anouk of een andere clusterlead.", "Loop bij diegene langs op kantoor, stuur een bericht via het intranet of mail."], bron:"praktisch"},
+  {v:"Wat als ik een probleem heb met mijn stagebegeleider of clusterlead?", a:["Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office. Heb je een probleem met je clusterlead? Bespreek het met Charlotte of Fabian. Gaat het om Charlotte? Ga dan naar Fabian.", "Het is belangrijk dat je je veilig en prettig voelt tijdens je stage, en dat je weet dat je ook bij iemand anders terechtkunt."], naar:"sam-begeleider"},
+  {v:"Wat doe ik als mijn begeleiders er niet zijn?", a:["Je hoeft niet te wachten tot Charlotte en je clusterlead terug zijn. Probeer het eerst met AI. Kom je er dan niet uit, ga dan naar een andere clusterlead. Je kunt ook terecht bij Fabian, Anouk of een andere vaste medewerker. De Green Office werkt als één team: iedereen kan elkaar helpen."], naar:"hier-afwezig"},
+  {v:"Wat doe ik als ik een fout maak of een deadline niet haal?", a:["Fouten maken hoort bij leren. Ga je een deadline waarschijnlijk niet halen? Zeg het zo vroeg mogelijk tegen je clusterlead, niet pas als de deadline voorbij is. Heb je een fout gemaakt? Bespreek het met Charlotte. Niemand verwacht dat alles goed gaat, wel dat je verantwoordelijkheid neemt en het op tijd laat weten."], naar:"doen-fout"},
+  {v:"Wat doe ik als mijn opdrachtgever niet reageert?", a:["Geef je opdrachtgever genoeg tijd. Hoe lang je wacht, hangt af van hoe dringend je vraag is en van je planning. Blijft een reactie te lang uit, of kun je niet verder? Bespreek het met Charlotte. Samen kies je een vervolgstap, bijvoorbeeld een herinneringsmail of bellen."], naar:"opdr-stil"},
+  {v:"Wat zijn de afspraken rond interviews en testen?", a:["Wil je een interview of een test opnemen? Vraag vooraf toestemming aan alle deelnemers. Leg uit waarom je de opname maakt en waarvoor je hem gebruikt. Geeft iemand geen toestemming, dan neem je niet op.", "Ga zorgvuldig om met wat je in interviews en testen ophaalt. Zet het niet met namen in een AI-tool."], naar:"hm-verkennen"},
+  {v:"Is de Green Office een erkend leerbedrijf voor mbo-stagiairs?", a:["Ja, voor verschillende mbo-opleidingen, waaronder opleidingen in marketing en communicatie en facilitair leidinggeven. Stem aan het begin van je stage met Charlotte af welke contactmomenten met school er zijn en wanneer je op school moet zijn."], naar:"pva-mbo"},
+  {v:"Waar kan ik als mbo-stagiair terecht voor persoonlijke ondersteuning?", a:["Ook als mbo-stagiair kun je bij Charlotte en Fabian terecht voor een vertrouwelijk gesprek. Daarnaast kun je naar de vertrouwenspersoon of de ondersteuning van je eigen mbo-school. Zij kennen jouw opleiding en kunnen je vanuit school verder helpen."]},
+  {v:"Waarvoor kan ik bij Sara terecht?", a:["Dat wordt nog met Sara afgestemd. Zij kan zelf het best aangeven waarvoor stagiairs bij haar terechtkunnen."], checken:true}
 ];
 
 /* ============================================================
@@ -1441,12 +1543,14 @@ function ladderHtml(){
 }
 
 /* De afmeldregels: eerst bij wie je je vandaag afmeldt, dan de afspraken, dan tips. */
+/* Een regel "Kop: uitleg" met de kop vet. */
+function kopRegel(t){ const d = t.indexOf(": "); return d < 0 ? "<li>" + esc(t) + "</li>" : "<li><b>" + esc(t.slice(0,d)) + "</b> " + esc(t.charAt(d+2).toUpperCase() + t.slice(d+3)) + "</li>"; }
 function afmeldHtml(){
   const mark = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="invullen">[$1]</span>');
   const regel = t => { const d = t.indexOf(": "); const r = t.slice(d+2); return `<li><b>${esc(t.slice(0,d))}</b> ${mark(r.charAt(0).toUpperCase() + r.slice(1))}</li>`; };
   const dag = ["zo","ma","di","wo","do","vr","za"][new Date().getDay()];
   const werkdag = !!AFMELDEN.bij[dag], p = persoon(AFMELDEN.bij[werkdag ? dag : "ma"]);
-  const nu = p ? `<p class="vandaag"><b>${werkdag ? "Vandaag" : "Maandag"}</b> meld je je af bij <b>${esc(p.naam)}</b>, vóór ${esc(AFMELDEN.tijd)}. Bel eerst; lukt dat niet, stuur dan een app.</p>` : "";
+  const nu = p ? `<p class="vandaag"><b>${werkdag ? "Vandaag" : "Maandag"}</b> meld je je af bij <b>${esc(p.naam)}</b>, vóór ${esc(AFMELDEN.tijd)}. Dat doe je telefonisch.</p>` : "";
   return `${nu}<ul class="lijst">${AFMELDEN.regels.map(regel).join("")}</ul>
     ${AFMELDEN.tips && AFMELDEN.tips.length ? `<h4 class="tipkop">Handig om te weten</h4><ul class="lijst">${AFMELDEN.tips.map(regel).join("")}</ul>` : ""}`;
 }
@@ -1572,13 +1676,14 @@ function zoekIndex(){
   const idx = [];
   KNOOPPUNTEN.forEach(k => idx.push({t:k.titel, s:"Ik loop vast · knooppunt", h:"#k-"+k.id, txt:(k.titel+" "+k.sub+" "+(k.opties||[]).map(o=>o.label).join(" "))}));
   Object.entries(UITKOMSTEN).filter(([id]) => id !== "anders").forEach(([id,u]) => { const k = knoopVan(id); idx.push({t:u.titel, s:"Ik loop vast · "+(k?k.titel:""), h:"#k-"+(k?k.id:"persoonlijk"), keuze:[k&&k.id,id], txt:vul([u.titel,u.speelt,...u.stappen].join(" "))}); });
-  idx.push({t:"Afmelden bij ziekte of als je verhinderd bent", s:"Praktisch · vaste afspraken", h:"#praktisch-afmelden", extra:"afmelden", txt:"afmelden afmeldt ziek ziekte verhinderd verzuim beter melden bellen appen "+AFMELDEN.regels.join(" ")});
+  idx.push({t:"Afmelden bij ziekte of als je verhinderd bent", s:"Praktisch · vaste afspraken", h:"#praktisch-afmelden", extra:"afmelden", txt:"afmelden afmeldt ziek ziekte verhinderd verzuim beter melden bellen telefonisch vrij vrije dag verlof tentamen terugkomdag afwezig naar huis "+AFMELDEN.regels.join(" ")});
   idx.push({t:"Wie doet wat bij de Green Office", s:"Praktisch · wie doet wat", h:"#praktisch-wie", txt:"wie doet wat mt stagebegeleider clusterlead coördinator "+MENSEN.map(m=>m.naam+" "+m.rol+" "+(m.wat||"")).join(" ")});
   idx.push({t:"Wie is er wanneer", s:"Praktisch · rooster", h:"#praktisch-rooster", txt:"rooster dagen aanwezig wanneer werkt welke dag maandag dinsdag woensdag donderdag vrijdag"});
   idx.push({t:"Mijn vraag staat er niet tussen", s:"Feedback op het kompas", h:"#feedback", txt:"mijn vraag staat er niet tussen ontbreekt mis ik niet gevonden"});
   idx.push({t:"Feedback geven op het kompas", s:"Feedback", h:"#feedback", txt:"feedback mis je iets klopt niet verbeteren tip idee suggestie formulier mijn vraag staat er niet tussen ontbreekt ontbreken"});
   if (CONFIG.takenbord === "kompas") idx.push({t:"Je eigen takenbord", s:"Praktisch · takenbord", h:"#praktisch-bord", txt:"takenbord bord taken kanban planning stand-up overzicht"});
-  FAQ.forEach((f,i) => idx.push({t:f.v, s:"Vragen · veelgestelde vraag", h:"#faq-"+i, txt:f.v+" "+vul(f.a.join(" "))+(f.afmelden ? " "+AFMELDEN.regels.join(" ") : "")}));
+  AFSPRAKEN.forEach(x => idx.push({t:x.titel, s:"Praktisch · vaste afspraken", h:"#praktisch-"+x.id, txt:[x.titel, x.vraag, ...x.a, ...(x.lijst||[]), ...(x.na||[])].join(" ") + (x.id === "toegang" ? " stagevergoeding geld betaald reiskosten ov inloggen intranet han-pas" : x.id === "kanalen" ? " teams whatsapp mail signal bellen bereiken reactie" : x.id === "werktijden" ? " pauze lunch uren thuis kantoor" : "")}));
+  FAQ.filter(f => !f.deel).forEach(f => { const i = FAQ.indexOf(f); idx.push({t:f.v, s:"Vragen · veelgestelde vraag", h:"#faq-"+i, txt:f.v+" "+vul(f.a.join(" "))+" "+(f.lijst||[]).join(" ")+" "+(f.na||[]).join(" ")+(f.afmelden ? " "+AFMELDEN.regels.join(" ") : "")}); });
   WIJZER.forEach((w,i) => idx.push({t:w.taak, s:"Hulpmiddelen · hulpmiddelwijzer", h:"#wijzer-"+i, txt:w.taak+" "+w.tip+" "+w.hulp.map(h=>BRONNEN[h]?BRONNEN[h].label:"").join(" ")}));
   DESIGNTHINKING.fases.forEach(d => idx.push({t:d.naam+" ("+d.nl+")", s:"Waar sta ik · Design Thinking · "+faseInfo(d.fase).naam, h:"#fase-"+d.fase, txt:"design thinking edipt "+d.naam+" "+d.nl+" "+d.tekst+" "+d.klaar}));
   faseIds.forEach(id => { const f = faseInfo(id); idx.push({t:f.naam, s:"Waar sta ik · stagefase", h:"#fase-"+id, txt:[f.naam,f.kort,f.herken,f.normaal,...(f.doen||[]),...f.klaar,...f.valkuil].join(" ")}); });
@@ -1918,7 +2023,7 @@ function viewFaq(open){
     <h1>Korte antwoorden op terugkerende vragen</h1>
     <p class="lead">Staat je vraag er niet bij? Gebruik de zoekbalk op de startpagina of de Vraagscherper, en <a href="#feedback">laat weten wat je mist</a>.</p>
   </div>
-  <div class="faq">${FAQ.map((f,i)=>`<details id="faq-${i}" ${open===i?"open":""}><summary><span>${esc(f.v)}${tag(f.checken)}</span></summary><div class="antw">${f.a.map(p=>`<p>${esc(vul(p))}</p>`).join("")}${f.afmelden ? afmeldHtml() : ""}
+  <div class="faq">${FAQ.map((f,i)=>`<details id="faq-${i}" ${open===i?"open":""}><summary><span>${esc(f.v)}${tag(f.checken)}</span></summary><div class="antw">${f.a.map(p=>`<p>${esc(vul(p))}</p>`).join("")}${f.lijst ? `<ul class="lijst">${f.lijst.map(kopRegel).join("")}</ul>` : ""}${(f.na||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${f.afmelden ? afmeldHtml() : ""}${f.deel ? `<p><a href="#praktisch-${f.deel}">Staat ook onder Praktisch</a></p>` : ""}
     ${f.naar ? `<p><a href="#k-${knoopVan(f.naar).id}" data-keuze="${f.naar}">Lees wat je nu kunt doen</a> <small style="color:var(--ink-2)">(gaat naar Ik loop vast)</small></p>` : ""}
     ${f.bron ? `<div class="chips">${bronChip(f.bron)}</div>` : ""}</div></details>`).join("")}</div>`;
   app.querySelectorAll("[data-keuze]").forEach(a => a.addEventListener("click", () => { const k = knoopVan(a.dataset.keuze); staat.keuze[k.id] = a.dataset.keuze; }));
@@ -1989,15 +2094,15 @@ function viewPraktisch(deel){
   <div class="pagina">
     <div class="eyebrow">Praktisch</div>
     <h1>Wie, wanneer en hoe het hier werkt</h1>
-    <p class="lead">Je mensen, wie waarvoor is, wie er wanneer is${metBord ? ", de afspraken over afmelden en je eigen takenbord" : " en de afspraken over afmelden"}. Alles wat je hier invult, blijft in jouw browser.</p>
+    <p class="lead">Je mensen, wie waarvoor is, wie er wanneer is, de vaste afspraken${metBord ? " en je eigen takenbord" : ""}. Alles wat je hier invult, blijft in jouw browser.</p>
     <nav class="subnav" aria-label="Onderdelen van Praktisch">
-      <a href="#praktisch-mensen">Jouw mensen</a><a href="#praktisch-wie">Wie doet wat</a><a href="#praktisch-rooster">Wie is er wanneer</a><a href="#praktisch-afmelden">Afmelden en ziekte</a>${metBord ? `<a href="#praktisch-bord">Je eigen takenbord</a>` : ""}
+      <a href="#praktisch-mensen">Jouw mensen</a><a href="#praktisch-wie">Wie doet wat</a><a href="#praktisch-rooster">Wie is er wanneer</a><a href="#praktisch-afmelden">Afmelden en ziekte</a>${AFSPRAKEN.map(x => `<a href="#praktisch-${x.id}">${esc(x.titel)}</a>`).join("")}${metBord ? `<a href="#praktisch-bord">Je eigen takenbord</a>` : ""}
     </nav>
   </div>
 
   <section class="praksectie" id="praktisch-mensen">
     <h2>Jouw mensen</h2>
-    <p class="lead">Je ${isMbo() ? "praktijkopleider" : "stagebegeleider"} is je eerste aanspreekpunt. Afmelden doe je bij vaste mensen, zie <a href="#praktisch-afmelden">Afmelden en ziekte</a>.</p>
+    <p class="lead">Je clusterlead is je eerste aanspreekpunt voor je dagelijkse werk. Voor je ontwikkeling en het verloop van je stage ga je naar je ${isMbo() ? "praktijkopleider" : "stagebegeleider"}. Afmelden doe je bij vaste mensen, zie <a href="#praktisch-afmelden">Afmelden en ziekte</a>.</p>
     <ul class="lijst" style="margin-bottom:14px"><li><b>${isMbo() ? "Praktijkopleider" : "Stagebegeleider"}</b>${esc(ROL.begeleider)}</li><li><b>Clusterlead</b>${esc(ROL.lead)}</li></ul>
     ${mijnHtml(false)}
   </section>
@@ -2027,6 +2132,11 @@ function viewPraktisch(deel){
     <p class="lead">Ziek of verhinderd? Dit zijn de vaste afspraken van de Green Office.</p>
     ${afmeldHtml()}
   </section>
+
+  ${AFSPRAKEN.map(x => `<section class="praksectie" id="praktisch-${x.id}">
+    <h2>${esc(x.titel)}</h2>
+    <div class="afspraak">${x.a.map(p => `<p>${esc(p)}</p>`).join("")}${x.lijst ? `<ul class="lijst">${x.lijst.map(kopRegel).join("")}</ul>` : ""}${(x.na||[]).map(p => `<p>${esc(p)}</p>`).join("")}</div>
+  </section>`).join("\n")}
 
   ${metBord ? `<section class="praksectie" id="praktisch-bord">
     <h2>Je eigen takenbord</h2>
@@ -2079,7 +2189,7 @@ function viewPraktisch(deel){
   $("#b-standup").addEventListener("click", async () => {
     const regel = k => bord.filter(t => t.k === k).map(t => "- " + t.t + (t.datum ? " (af op " + datumTekst(t.datum) + ")" : "")).join("\n") || "- niets";
     const tekst = `Af:\n${regel("klaar")}\n\nBezig:\n${regel("bezig")}\n\nWacht op iemand:\n${regel("wacht")}\n\nHierna:\n${regel("todo")}`;
-    try { await navigator.clipboard.writeText(tekst); $("#b-status").textContent = "Gekopieerd. Plak het in je stand-up of in Teams."; }
+    try { await navigator.clipboard.writeText(tekst); $("#b-status").textContent = "Gekopieerd. Plak het in je stand-up of in een bericht op het intranet."; }
     catch(err){ $("#b-status").textContent = "Kopiëren lukte niet in deze browser."; }
   });
   $("#b-opruimen").addEventListener("click", () => { bord = bord.filter(t => t.k !== "klaar"); bewaar(); tekenBord(); });

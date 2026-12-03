@@ -26,7 +26,7 @@ http.createServer((req, res) => {
     req.on('end', () => { const b = Buffer.concat(chunks).toString(); fs.mkdirSync(path.join(__dirname, 'iconen'), { recursive: true }); fs.writeFileSync(path.join(__dirname, 'iconen', path.basename(u)), Buffer.from(b.split(',')[1], 'base64')); res.writeHead(200); res.end('ok'); });
     return;
   }
-  if (u === '/orig') return sendFile(req, res, path.join(V4, 'studentenkompas_v4.html'), 'text/html; charset=utf-8');
+  if (u === '/orig') return sendFile(req, res, path.join(V4, 'studentenkompas_v5.html'), 'text/html; charset=utf-8');
   if (u === '/v3.mp4') return sendFile(req, res, path.join(V3, 'Studentenkompas animatie.mp4'), 'video/mp4');
   if (u === '/v') { res.writeHead(200, { 'Content-Type': 'text/html' }); return res.end('<body style="margin:0;background:#222"><video id="v" src="/v3.mp4" muted playsinline preload="auto" style="width:100%;display:block"></video>'); }
   const f = path.join(V4, 'app', u.replace(/^\/+/, '').replace(/\/$/, '/index.html'));

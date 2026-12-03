@@ -1,10 +1,10 @@
 // Bouwt de app-versie uit het originele V4-bestand: inhoud en werking blijven, de schil is nieuw.
 // Gebruik: node app/_bouw/build.js   (werkt vanuit elke map; paden zijn relatief aan dit bestand)
 const fs = require('fs'), path = require('path');
-const V4 = path.resolve(__dirname, '..', '..');                 // de map met studentenkompas_v4.html
+const V4 = path.resolve(__dirname, '..', '..');                 // de map met studentenkompas_v5.html
 const APP = path.join(V4, 'app');
 const hier = f => fs.readFileSync(path.join(__dirname, f), 'utf8').replace(/\r\n/g, '\n');
-const src = fs.readFileSync(path.join(V4, 'studentenkompas_v4.html'), 'utf8').replace(/\r\n/g, '\n');
+const src = fs.readFileSync(path.join(V4, 'studentenkompas_v5.html'), 'utf8').replace(/\r\n/g, '\n');
 
 const tussen = (s, a, b, van = 0) => { const i = s.indexOf(a, van); if (i < 0) throw new Error('niet gevonden: ' + a); const j = s.indexOf(b, i + a.length); if (j < 0) throw new Error('niet gevonden: ' + b); return [i, j]; };
 

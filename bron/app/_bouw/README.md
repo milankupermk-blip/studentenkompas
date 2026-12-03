@@ -1,6 +1,6 @@
 # Studentenkompas: app-versie bouwen
 
-De inhoud staat in `studentenkompas_v4.html` (twee mappen hoger). Deze map bevat de schil eromheen.
+De inhoud staat in `studentenkompas_v5.html` (twee mappen hoger). Deze map bevat de schil eromheen.
 Na een wijziging in de inhoud of de schil:
 
     node app/_bouw/build.js
@@ -19,7 +19,7 @@ Wat is wat in deze map:
 - `home.js`: de startpagina (kompas, knooppuntkaarten, hulpladder).
 - `extra.js`: kompasnaald, welkomstscherm, film, paginawissels, focus en opslag wissen.
 - `shell.html`: het paginaskelet (welkomstscherm, filmvenster, zijbalk, voettekst).
-- `skin.css`: de stijl bovenop de stijl van versie 4.
+- `skin.css`: de stijl bovenop de stijl van de bron.
 - `sw.js`, `manifest.webmanifest`, `iconen/`: maken de web-app installeerbaar en offline bruikbaar.
 - `server.js`: lokale testserver (`node app/_bouw/server.js`, daarna http://localhost:4175/web/).
 
