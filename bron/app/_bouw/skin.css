@@ -304,3 +304,8 @@ footer.voet .wrap{padding-block:0}
   .home{margin-top:22px}
   .proto{font-size:12.5px; padding-block:6px}
 }
+
+/* Vraagscherper: duidelijke knoppen om direct in ChatGPT of Claude te openen */
+.openin a, .optflow .rij a{display:inline-flex; align-items:center; gap:6px; padding:10px 18px; border-radius:999px; border:0; background:var(--groen); color:var(--on-groen); font-weight:700; font-size:14.5px; text-decoration:none; transition:transform .15s, filter .15s}
+.openin a:hover, .optflow .rij a:hover{color:var(--on-groen); filter:brightness(1.08); transform:translateY(-1px)}
+.openin #open-status{flex-basis:100%}
