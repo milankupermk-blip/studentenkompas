@@ -461,8 +461,8 @@ const CONFIG = {
   appBerichten: "https://green-office-app.web.app/m/#berichten", // Berichten in de Green Office-app
   wijzerTest: true,         // true = hulpmiddelwijzer draait op testdata en toont dat
   toolkitUrl: "https://fabianb88.github.io/go-hulpmiddelen/",           // adres van de GO-toolkit; rubrieken krijgen een anker (#aanpak, #verkennen, ...). Invullen zodra het kompas in het intranet staat
-  takenbord: "kompas",      // "kompas" = eigen takenbord onder Praktisch; "intranet" = verwijst naar takenbordUrl (leeg = de Green Office-app); "uit" = geen eigen takenbord in het kompas
-  takenbordUrl: "",         // alleen bij takenbord: "intranet"
+  takenbord: "intranet",     // "kompas" = eigen takenbord onder Praktisch; "intranet" = verwijst naar takenbordUrl (leeg = de Green Office-app); "uit" = geen eigen takenbord in het kompas
+  takenbordUrl: "https://green-office-app.web.app/m/#berichten",         // alleen bij takenbord: "intranet"
   roosterBevestigd: false,  // true zodra iedereen zijn dagen in "Wie is er wanneer" heeft gecheckt (haalt het checklabel weg)
   wieTekstenBevestigd: false, // true zodra iedereen zijn eigen stukje voor "Wie doet wat" heeft aangeleverd (veld wat in MENSEN)
   clusters: ["Communicatie","Onderwijs","Events"],
@@ -529,8 +529,8 @@ const BRONNEN = {
   feedback:{label:"Feedback op het kompas", soort:"kompas", intern:"#feedback", tab:"Feedback"}
 };
 /* Takenbord: in het kompas, op het intranet of uit (CONFIG.takenbord). {bordplek} in teksten wordt hierdoor ingevuld. */
-if (CONFIG.takenbord === "intranet") BRONNEN.bord = {label:"Je eigen takenbord", soort:"werkplek", url:CONFIG.takenbordUrl || ""};
-const BORDPLEK = {kompas:" in het kompas onder Praktisch", intranet:" op het intranet", uit:""}[CONFIG.takenbord] ?? "";
+if (CONFIG.takenbord === "intranet") BRONNEN.bord = {label:"Je eigen kanban (Berichten)", soort:"werkplek", url:CONFIG.takenbordUrl || ""};
+const BORDPLEK = {kompas:" in het kompas onder Praktisch", intranet:" in Berichten op het intranet", uit:""}[CONFIG.takenbord] ?? "";
 const vul = t => String(t).replace(/\{bordplek\}/g, BORDPLEK);
 
 /* Hulpladder. "actie" is wat de stagiair doet als hij bij die trede uitkomt:
@@ -669,7 +669,7 @@ const UITKOMSTEN = {
       "Kijk samen met een medestagiair op het takenbord van je cluster. Staat er iets zonder naam dat je kunt oppakken? Zet je naam erbij en noem het in de stand-up.",
       "Wacht je op iemand? Loop even langs of stuur één bericht met wat je nodig hebt en wanneer. Werk intussen verder op een aanname en schrijf die op.",
       "Staat er niets op het bord? Vraag je clusterlead: 'Ik heb deze week ruimte. Met wie kan ik meewerken?' Meelopen met een collega is ook werk, en je leert er het snelst van hoe het hier gaat."],
-    gebruik:["clusterbord","bord","scrum"], ladder:"begeleiding", wie:"lead"},
+    gebruik:["clusterbord","scrum"], ladder:"begeleiding", wie:"lead"},
   "doen-teveel":{ vragen:["buiten","lastig"],
     titel:"Kies wat voorgaat en laat het bevestigen",
     speelt:"Als stagiair zeg je makkelijk ja tegen losse verzoeken. Dan groeit je lijst, en weet niemand meer wat jij eigenlijk doet.",
@@ -985,7 +985,7 @@ const FASES = {
       "Ik weet welke opdracht ik ga doen en voor wie, ook al is die nog niet scherp"],
     valkuil:["Wachten tot iemand je een taak geeft","Alles uit de trainingsweek tegelijk willen toepassen","Vragen opsparen tot het er te veel zijn","Alleen contact hebben met mensen uit je eigen cluster"],
     bijsturen:{tekst:"Heb je na je eerste weken nog geen opdracht, of doe je alleen losse klusjes? Bespreek het dan met je stagebegeleider in plaats van af te wachten.", vragen:["wieweet","lastig"]},
-    toolkit:["tk-aanpak","tk-doorlopend"], gebruik:["praktisch","bord","clusterbord","map","huisstijl"],
+    toolkit:["tk-aanpak","tk-doorlopend"], gebruik:["praktisch","clusterbord","map","huisstijl"],
     uitkomsten:["doen-wachten","hier-wie","hier-afspraken"],
     mbo:{klaar:["Ik weet wie mijn praktijkopleider en clusterlead zijn, en wanneer ik ze spreek",
       "Ik weet hoe en bij wie ik me afmeld, en heb de nummers van Charlotte en Sam Janssen in mijn telefoon",
@@ -1250,7 +1250,7 @@ const FAQ = [
   {v:"Moet ik een plan van aanpak maken?", a:["Als hbo-stagiair wel: je vult het werkboek Plan van Aanpak in en laat AI er daarna een plan van maken. Hoe uitgebreid het moet zijn, hangt af van je studiejaar en je opleiding: in je eerste jaar is het vaak eenvoudiger dan in je vierde.", "Als mbo-stagiair hangt het af van je jaar. In je 2e jaar niet: je werkt aan een vaste opdracht met kaders. In je 3e jaar wel, volgens de eisen van je school; het werkboek van de Green Office is gemaakt voor hbo.", "Kies onder Waar sta ik welke stage je loopt, dan zie je de fases die bij jou horen."], bron:"werkboek"},
   {v:"Mag AI mijn plan van aanpak schrijven?", a:["AI mag het ordenen en in de vorm zetten. De inhoud komt uit jouw werkboek. Lees het resultaat altijd na: AI vult gaten op met dingen die niet kloppen."], naar:"pva-start"},
   {v:"Welke AI-tools mag ik gebruiken?", a:["De Green Office werkt met ChatGPT Plus en Claude Pro. Je kunt ze gebruiken als ondersteuning bij je werk; de Vraagscherper werkt met allebei.", "Zet er geen persoonsgegevens of vertrouwelijke informatie in: geen namen van opdrachtgevers en betrokkenen, adressen, telefoonnummers, e-mailadressen, andere informatie die naar een persoon te herleiden is, en geen vertrouwelijke documenten of gegevens van de organisatie.", "Wil je bijvoorbeeld een werkboek uploaden waar namen in staan? Haal die er eerst uit of maak ze anoniem. Check ook of modeltraining uit staat. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert."], naar:"ai-mag"},
-  {v:"Moet ik met een takenbord werken?", a:["Ja. Houd je eigen takenbord bij{bordplek}, of op een manier die jij prettig vindt. Taken die het cluster raken, zet je ook op het bord van je cluster. Dan ziet iedereen wat je doet en kun je laten zien wat af is."], bron:"bord"},
+  {v:"Moet ik met een takenbord werken?", a:["Ja. Houd je eigen takenbord bij{bordplek}: maak daar een chat aan en gebruik het tabblad Kanban. Taken die het cluster raken, zet je ook op het bord van je cluster. Dan ziet iedereen wat je doet en kun je laten zien wat af is."], bron:"bord"},
   {v:"Waar vind ik de GO-toolkit, het werkboek en de toolkit leiderschap?", a:["In de Green Office-app, het intranet van de Green Office. Daar staan de GO-toolkit met alle hulpmiddelen, het werkboek Plan van Aanpak en de toolkit leiderschap. In het kompas openen hulpmiddelen met een pijltje de app; zoek het hulpmiddel daar op naam."], bron:"app"},
   {v:"Waar sla ik mijn werk op?", a:["In de gedeelde map van je cluster, vanaf dag één. Niet op je eigen laptop: dan is je werk weg als jouw stage afloopt."], bron:"map"},
   {v:"Wat doe ik als mijn opdracht halverwege verandert?", a:["Dat gebeurt vaak. Werk je planning bij met je clusterlead, laat de wijziging in je opdracht bevestigen en laat je stagebegeleider weten wat er verandert."], naar:"opdr-schuift"},

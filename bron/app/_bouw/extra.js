@@ -198,7 +198,7 @@ if (wis) wis.addEventListener("click", () => {
   } catch(e){ wisStatus.textContent = "Wissen lukte niet in deze browser."; }
 });
 try { localStorage.setItem("studentenkompas-go:test", "1"); localStorage.removeItem("studentenkompas-go:test"); }
-catch(e){ if (wisStatus) wisStatus.textContent = "Let op: deze browser bewaart niets. Je takenbord en vinkjes verdwijnen als je de pagina sluit."; if (wis) wis.hidden = true; }
+catch(e){ if (wisStatus) wisStatus.textContent = "Let op: deze browser bewaart niets. Wat je invult en aanvinkt verdwijnt als je de pagina sluit."; if (wis) wis.hidden = true; }
 
 /* Paginawissel: titel en focus volgen de pagina, inhoud rijst in beeld,
    en de naald in het logo draait mee naar het onderdeel */
