@@ -402,6 +402,8 @@ footer.voet .wrap{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-
   .edipt li span{display:none}
   .rooster .lang{display:none}
   .rooster .kort{display:inline}
+  .rooster{min-width:0}
+  .rooster th,.rooster td{padding:8px 4px}
   .station small{display:none}
   .station b{font-size:12.5px}
   .station .dot{width:34px; height:34px}
@@ -501,7 +503,7 @@ const BRONNEN = {
   "t-interview":{label:"Interview en veldonderzoek", soort:"GO-toolkit", url:"", test:true},
   "t-probleem":{label:"Probleemdefinitie", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/scherpstellen.html#probleemdefinitie"},
   "t-cemodellen":{label:"Circulaire modellen", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/scherpstellen.html#circulaire-denkmodellen"},
-  "t-brainstorm":{label:"Brainstormen en prioriteren", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/ontwikkelen.html#brainstorm"},
+  "t-brainstorm":{label:"Brainstormen en prioriteren", soort:"GO-toolkit", url:"https://fabianb88.github.io/go-hulpmiddelen/ontwikkelen.html"},
   "t-prototype":{label:"Prototype of mock-up", soort:"GO-toolkit", url:"", test:true},
   "t-testen":{label:"Testen en valideren", soort:"GO-toolkit", url:"", test:true},
   "t-logboek":{label:"Onderbouwingslogboek", soort:"GO-toolkit", url:"", test:true},
@@ -516,7 +518,7 @@ const BRONNEN = {
   "el-duurzaam":{label:"Fundamenten van duurzaamheid", soort:"e-learning", url:"https://fabianb88.github.io/duurzaamheid-fundamenten/"},
   "el-onderwijs":{label:"Clustertraining Onderwijs", soort:"e-learning", url:"https://janssensam07-lang.github.io/clustertraining-onderwijs/"},
   bord:{label:"Je eigen takenbord", soort:"kompas", intern:"#praktisch-bord", tab:"Praktisch"},
-  clusterbord:{label:"Kanbanbord van je cluster (Berichten)", soort:"werkplek", url:"https://green-office-app.web.app/m/#berichten"},
+  clusterbord:{label:"Kanban van je cluster (Berichten)", soort:"werkplek", url:"https://green-office-app.web.app/m/#berichten"},
   map:{label:"Gedeelde map van je cluster", soort:"werkplek", url:""},
   huisstijl:{label:"Huisstijl Green Office", soort:"werkplek", url:""},
   decaan:{label:"Studentendecaan van je opleiding", soort:"hulp", url:""},
@@ -584,7 +586,7 @@ const KNOOPPUNTEN = [
    vraag:"Wat zoek je?",
    opties:[
      {label:"Ik weet niet wie waarvoor is", naar:"hier-wie"},
-     {label:"Ik kan bestanden, het takenbord of de huisstijl niet vinden", naar:"hier-waar"},
+     {label:"Ik kan bestanden, de kanban of de huisstijl niet vinden", naar:"hier-waar"},
      {label:"Ik ken de afspraken over werktijden en afmelden niet", naar:"hier-afspraken"},
      {label:"Mijn clusterlead en Charlotte zijn er niet", naar:"hier-afwezig"},
      {label:"Ik weet niet via welk kanaal ik iemand bereik: open Praktisch", link:"#praktisch-kanalen"}]},
@@ -666,7 +668,7 @@ const UITKOMSTEN = {
     titel:"Pak zelf het volgende op",
     speelt:"Bij de Green Office krijg je weinig taken aangereikt. Er wordt verwacht dat je zelf ziet wat er moet gebeuren. In de eerste weken is dat lastig, omdat je nog niet overziet wat er speelt.",
     stappen:[
-      "Kijk samen met een medestagiair op het takenbord van je cluster. Staat er iets zonder naam dat je kunt oppakken? Zet je naam erbij en noem het in de stand-up.",
+      "Kijk samen met een medestagiair op de kanban van je cluster. Staat er iets zonder naam dat je kunt oppakken? Zet je naam erbij en noem het in de stand-up.",
       "Wacht je op iemand? Loop even langs of stuur één bericht met wat je nodig hebt en wanneer. Werk intussen verder op een aanname en schrijf die op.",
       "Staat er niets op het bord? Vraag je clusterlead: 'Ik heb deze week ruimte. Met wie kan ik meewerken?' Meelopen met een collega is ook werk, en je leert er het snelst van hoe het hier gaat."],
     gebruik:["clusterbord","scrum"], ladder:"begeleiding", wie:"lead"},
@@ -674,7 +676,7 @@ const UITKOMSTEN = {
     titel:"Kies wat voorgaat en laat het bevestigen",
     speelt:"Als stagiair zeg je makkelijk ja tegen losse verzoeken. Dan groeit je lijst, en weet niemand meer wat jij eigenlijk doet.",
     stappen:[
-      "Zet alles op je eigen takenbord{bordplek}, met per taak voor wie het is en wanneer het af moet.",
+      "Zet alles op je eigen kanban{bordplek}, met per taak voor wie het is en wanneer het af moet.",
       "Loop die lijst samen met je clusterlead door: 'Dit doe ik eerst, dit schuif ik. Klopt dat?' Je opdracht gaat voor, tenzij je clusterlead anders besluit.",
       "Kijk in de stand-up of een medestagiair een losse klus kan overnemen, of dat jullie hem samen sneller af hebben."],
     gebruik:["bord","scrum"], ladder:"begeleiding", wie:"lead",
@@ -787,7 +789,7 @@ const UITKOMSTEN = {
     titel:"Zoek het één keer samen uit en leg het vast",
     speelt:"Bestanden, templates en de huisstijl staan op vaste plekken, maar die zijn in het begin lastig te vinden. Wie het één keer uitzoekt en opschrijft, hoeft het daarna niet meer te vragen.",
     stappen:[
-      "Vraag een medestagiair om vijf minuten mee te kijken: waar staan het takenbord, de gedeelde map en de huisstijl van jouw cluster?",
+      "Vraag een medestagiair om vijf minuten mee te kijken: waar staan de kanban, de gedeelde map en de huisstijl van jouw cluster?",
       "Zet de links in één notitie of als favoriet in je browser. Deel die notitie straks met de volgende nieuwe stagiair.",
       "Sla je werk vanaf dag één op in de gedeelde map van je cluster, niet op je eigen laptop. Dan kan een ander verder als jij weg bent."],
     gebruik:["clusterbord","map","huisstijl"], ladder:"collega"},
@@ -813,7 +815,7 @@ const UITKOMSTEN = {
     titel:"Begin bij de rubriek Aanpak",
     speelt:"Je werk is nog niet georganiseerd: geen bord, geen ritme, geen overzicht. Dan helpt geen enkele inhoudelijke methode.",
     stappen:[
-      "Maak je eigen takenbord{bordplek}, met Te doen, Bezig, Wacht op en Klaar. Het hulpmiddel Scrum en kanban laat zien hoe het werkt.",
+      "Maak je eigen kanban{bordplek}, met Te doen, Bezig, Wacht op en Klaar. Het hulpmiddel Scrum en kanban laat zien hoe het werkt.",
       "Knip je opdracht samen met een medestagiair in stukken van hooguit twee dagen werk. Hardop opknippen gaat sneller dan alleen.",
       "Kies een vast ritme: een weekdoel op maandag, een korte check met je cluster, terugkijken op vrijdag."],
     gebruik:["bord","scrum","tk-aanpak","el-scrum"], ladder:"collega"},
@@ -854,7 +856,7 @@ const UITKOMSTEN = {
     titel:"Maak taken zichtbaar, niet personen",
     speelt:"Taken blijven liggen als niet duidelijk is wie ze doet en wanneer. Meestal komt dat door vage afspraken, zelden door onwil.",
     stappen:[
-      "Zet taken samen op het bord van je cluster, met één naam en een datum. Wat geen naam heeft, doet niemand.",
+      "Zet taken samen op de kanban van je cluster, met één naam en een datum. Wat geen naam heeft, doet niemand.",
       "Benoem het met feiten in de stand-up: 'Deze taak staat al twee weken open. Wie pakt hem?'",
       "Hangt jouw werk af van een ander? Spreek samen af wanneer je het nodig hebt en wat je doet als het er dan niet is."],
     gebruik:["clusterbord","scrum","el-scrum"], ladder:"begeleiding", wie:"lead"},
@@ -970,16 +972,16 @@ const FASES = {
   landen:{naam:"Landen", kort:"de Green Office en je cluster leren kennen",
     herken:"Je eerste weken. De trainingsweek is voorbij en je kent de namen, maar hoe jouw werk eruitziet, moet nog vorm krijgen. In deze fase leer je de mensen, de clusters en de manier van werken kennen, en kom je uit bij een opdracht.",
     doen:["Mensen leren kennen: plan kennismakingen van een kwartier, ook met mensen buiten je eigen cluster. Vraag waar iemand aan werkt en waar hij hulp bij kan gebruiken.",
-      "Je weg vinden: zoek samen met een medestagiair uit waar het takenbord, de gedeelde map en de huisstijl van je cluster staan, en zet de links bij elkaar.",
-      "Meedraaien: doe mee in de stand-up, loop mee met een collega en pak kleine taken op van het bord van je cluster.",
+      "Je weg vinden: zoek samen met een medestagiair uit waar de kanban van je cluster, de gedeelde map en de huisstijl van je cluster staan, en zet de links bij elkaar.",
+      "Meedraaien: doe mee in de stand-up, loop mee met een collega en pak kleine taken op van de kanban van je cluster.",
       "Je opdracht ophalen: vraag je clusterlead aan welke opdracht je gaat werken, voor wie die is en wie er verder bij betrokken zijn.",
       "De afspraken kennen: weet bij wie je je afmeldt, stem je werktijden af met je clusterlead en weet wanneer je je stagebegeleider spreekt."],
     normaal:"Je voelt je soms nutteloos of afwachtend, en je hebt meer vragen dan antwoorden. Dat hoort bij de eerste weken. Bij de Green Office krijg je weinig taken aangereikt: er wordt verwacht dat je zelf ziet wat er moet gebeuren. Dat leer je door vragen te stellen, niet door te wachten tot iemand je iets geeft.",
     focus:"Mensen leren kennen, je weg vinden en zelf vragen stellen. Aan het eind van deze fase weet je aan welke opdracht je werkt, ook al is die nog niet scherp.",
     klaar:["Ik weet wie mijn stagebegeleider en clusterlead zijn, en wanneer ik ze spreek",
       "Ik weet hoe en bij wie ik me afmeld, en heb de nummers van Charlotte en Sam Janssen in mijn telefoon",
-      "Ik weet waar het takenbord, de gedeelde map en de huisstijl van mijn cluster staan",
-      "Ik heb mijn eigen takenbord opgezet",
+      "Ik weet waar de kanban van je cluster, de gedeelde map en de huisstijl van mijn cluster staan",
+      "Ik heb mijn eigen kanban in Berichten opgezet",
       "Ik heb met minstens drie collega's kennisgemaakt en weet waar zij aan werken",
       "Ik heb in de stand-up verteld waar ik mee bezig ben",
       "Ik weet welke opdracht ik ga doen en voor wie, ook al is die nog niet scherp"],
@@ -989,8 +991,8 @@ const FASES = {
     uitkomsten:["doen-wachten","hier-wie","hier-afspraken"],
     mbo:{klaar:["Ik weet wie mijn praktijkopleider en clusterlead zijn, en wanneer ik ze spreek",
       "Ik weet hoe en bij wie ik me afmeld, en heb de nummers van Charlotte en Sam Janssen in mijn telefoon",
-      "Ik weet waar het takenbord, de gedeelde map en de huisstijl van mijn cluster staan",
-      "Ik heb mijn eigen takenbord opgezet",
+      "Ik weet waar de kanban van je cluster, de gedeelde map en de huisstijl van mijn cluster staan",
+      "Ik heb mijn eigen kanban in Berichten opgezet",
       "Ik heb met minstens drie collega's kennisgemaakt en weet waar zij aan werken",
       "Ik heb in de stand-up verteld waar ik mee bezig ben",
       "Ik weet welke opdracht ik ga doen en voor wie, ook al is die nog niet scherp"],
@@ -1076,7 +1078,7 @@ const FASES = {
       "Ik heb samen met anderen gebrainstormd en meerdere opties bedacht",
       "Ik heb twee of drie opties naast elkaar gezet, met criteria om te kiezen",
       "Mijn opdrachtgever en ik hebben samen gekozen, en de keuze en de reden staan op papier",
-      "Mijn taken voor de komende weken staan op mijn takenbord"],
+      "Mijn taken voor de komende weken staan op mijn kanban"],
     valkuil:["Alleen lezen en niemand spreken, of alleen praten en niets lezen","Blijven verzamelen omdat kiezen eng voelt","Je eigen idee laten beoordelen in plaats van de doelgroep te leren kennen","Betrokkenen vergeten die later wel iets over je product te zeggen hebben","Kiezen zonder je opdrachtgever"],
     bijsturen:{tekst:"Klopt je opdracht nog met wat je nu weet? Leg wat je ontdekt hebt naast je plan van aanpak of je opdracht. Verandert het doel of de doelgroep, stem dat dan af met je opdrachtgever voordat je kiest.", vragen:["aanname","veilig"]},
     toolkit:["tk-verkennen","tk-scherpstellen"], gebruik:["keten","map","bord"],
@@ -1187,14 +1189,14 @@ const DESIGNTHINKING = {
 /* Hulpmiddelwijzer: wat moet je maken of doen, en welk hulpmiddel hoort erbij.
    TESTDATA. Vervangen zodra de lijst van de GO-toolkit er is. */
 const WIJZER = [
-  {taak:"Een event organiseren of een draaiboek maken", rubriek:"Aanpak", hulp:["scrum","t-stakeholder","el-crm"], tip:"Begin met wie er allemaal bij betrokken zijn en wat ieder nodig heeft. Knip het draaiboek daarna op in taken op het bord."},
+  {taak:"Een event organiseren of een draaiboek maken", rubriek:"Aanpak", hulp:["scrum","t-stakeholder","el-crm"], tip:"Begin met wie er allemaal bij betrokken zijn en wat ieder nodig heeft. Knip het draaiboek daarna op in taken op de kanban."},
   {taak:"Een lesopdracht of workshop voor docenten maken", rubriek:"Ontwikkelen", hulp:["t-gesprek","t-prototype","t-testen","el-onderwijs"], tip:"Spreek eerst een docent die het gaat gebruiken. Test daarna een proefversie van één onderdeel, niet de hele les."},
   {taak:"Een onderwijsspel of game maken", rubriek:"Ontwikkelen", hulp:["t-brainstorm","t-prototype","t-testen","el-onderwijs"], tip:"Speel een papieren versie met drie mensen voordat je iets gaat vormgeven."},
   {taak:"Een communicatiecampagne of social posts maken", rubriek:"Verkennen", hulp:["t-stakeholder","t-brainstorm","huisstijl"], tip:"Bepaal eerst voor wie de boodschap is en welk kanaal die persoon echt gebruikt."},
   {taak:"De doelgroep leren kennen", rubriek:"Verkennen", hulp:["t-interview","t-stakeholder"], tip:"Vraag naar wat mensen nu doen, niet naar wat ze van je idee vinden."},
   {taak:"Uitzoeken hoe een materiaal- of productstroom loopt", rubriek:"Verkennen", hulp:["keten","t-cemodellen","el-duurzaam"], tip:"Neem één concreet ding als voorbeeld, zoals de materialen van de duurzaamheidsweek, en volg het van begin tot eind."},
   {taak:"Kiezen wat ik precies ga maken", rubriek:"Scherpstellen", hulp:["t-probleem","t-brainstorm"], tip:"Schrijf je keuze op in één zin en leg twee of drie varianten voor aan je opdrachtgever."},
-  {taak:"Ideeën bedenken en daaruit kiezen", rubriek:"Scherpstellen", hulp:["t-brainstorm"], tip:"Eerst veel, dan kiezen. Leg de criteria vast voordat je gaat kiezen."},
+  {taak:"Ideeën bedenken en daaruit kiezen", rubriek:"Ontwikkelen", hulp:["t-brainstorm"], tip:"Eerst veel, dan kiezen. Leg de criteria vast voordat je gaat kiezen."},
   {taak:"Een circulaire oplossing bedenken of onderbouwen", rubriek:"Scherpstellen", hulp:["t-cemodellen","keten","el-duurzaam"], tip:"Laat zien waar in de keten je oplossing ingrijpt en wat er daardoor verandert."},
   {taak:"Iets testen met gebruikers", rubriek:"Ontwikkelen", hulp:["t-testen","t-prototype"], tip:"Kijk wat mensen doen met je versie. Vraag daarna wat ze missen."},
   {taak:"Een website of tool bouwen met AI", rubriek:"Ontwikkelen", hulp:["aiweb"], tip:"Leg doel, opbouw en stijl vast voordat je AI iets laat bouwen. Vraag één verandering per keer."},
@@ -1245,13 +1247,14 @@ const FAQ = [
   {v:"Wie is mijn stagebegeleider?", a:["Dat kan iedereen uit het MT zijn: Charlotte, Fabian, Anouk, Sara of een van de clusterleads. Hoor je in je eerste week wie het is? Vul het dan in onder Praktisch, dan noemt het kompas je stagebegeleider voortaan bij naam. Charlotte is als coördinator stagebegeleiding voor elke stagiair het aanspreekpunt voor je ontwikkeling en het verloop van je stage, en ze is meestal de praktijkopleider van mbo-stagiairs."], bron:"praktisch"},
   {v:"Hoe meld ik me af als ik ziek of verhinderd ben?", a:["Dit zijn de vaste afspraken:"], afmelden:true, bron:"praktisch"},
   {v:"Bij wie kan ik terecht bij ongewenst gedrag?", a:["Bij Charlotte of Fabian: zij zijn de vertrouwelijke aanspreekpunten van de Green Office. Je kunt ook naar je stagebegeleider of iemand anders van het MT. Praat je liever met iemand buiten de Green Office? Dan kun je naar een vertrouwenspersoon van de HAN. Die luistert, geeft advies en helpt je verder als je dat wilt."], bron:"vertrouwenspersoon"},
-  {v:"Wat doe ik als ik niets te doen heb?", a:["Kijk samen met een medestagiair op het takenbord van je cluster, of vraag je clusterlead met wie je kunt meewerken. Stil wachten valt meer op dan een vraag stellen."], naar:"doen-wachten"},
+  {v:"Wat doe ik als ik niets te doen heb?", a:["Kijk samen met een medestagiair op de kanban van je cluster, of vraag je clusterlead met wie je kunt meewerken. Stil wachten valt meer op dan een vraag stellen."], naar:"doen-wachten"},
   {v:"Hoe zelfstandig moet ik werken?", a:["Steeds zelfstandiger. De training leiderschap gebruikt de trap van eigenaarschap: onzekerheid, afhankelijkheid, verantwoordelijkheid en eigenaarschap. In je eerste weken sta je vaak op de onderste treden. Dat is normaal. Het doel is dat je aan het eind van je stage zelf ziet wat er moet gebeuren en het oppakt."]},
   {v:"Moet ik een plan van aanpak maken?", a:["Als hbo-stagiair wel: je vult het werkboek Plan van Aanpak in en laat AI er daarna een plan van maken. Hoe uitgebreid het moet zijn, hangt af van je studiejaar en je opleiding: in je eerste jaar is het vaak eenvoudiger dan in je vierde.", "Als mbo-stagiair hangt het af van je jaar. In je 2e jaar niet: je werkt aan een vaste opdracht met kaders. In je 3e jaar wel, volgens de eisen van je school; het werkboek van de Green Office is gemaakt voor hbo.", "Kies onder Waar sta ik welke stage je loopt, dan zie je de fases die bij jou horen."], bron:"werkboek"},
   {v:"Mag AI mijn plan van aanpak schrijven?", a:["AI mag het ordenen en in de vorm zetten. De inhoud komt uit jouw werkboek. Lees het resultaat altijd na: AI vult gaten op met dingen die niet kloppen."], naar:"pva-start"},
   {v:"Welke AI-tools mag ik gebruiken?", a:["De Green Office werkt met ChatGPT Plus en Claude Pro. Je kunt ze gebruiken als ondersteuning bij je werk; de Vraagscherper werkt met allebei.", "Zet er geen persoonsgegevens of vertrouwelijke informatie in: geen namen van opdrachtgevers en betrokkenen, adressen, telefoonnummers, e-mailadressen, andere informatie die naar een persoon te herleiden is, en geen vertrouwelijke documenten of gegevens van de organisatie.", "Wil je bijvoorbeeld een werkboek uploaden waar namen in staan? Haal die er eerst uit of maak ze anoniem. Check ook of modeltraining uit staat. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert."], naar:"ai-mag"},
-  {v:"Moet ik met een takenbord werken?", a:["Ja. Houd je eigen takenbord bij{bordplek}: maak daar een chat aan en gebruik het tabblad Kanban. Taken die het cluster raken, zet je ook op het bord van je cluster. Dan ziet iedereen wat je doet en kun je laten zien wat af is."], bron:"bord"},
-  {v:"Waar vind ik de GO-toolkit, het werkboek en de toolkit leiderschap?", a:["In de Green Office-app, het intranet van de Green Office. Daar staan de GO-toolkit met alle hulpmiddelen, het werkboek Plan van Aanpak en de toolkit leiderschap. In het kompas openen hulpmiddelen met een pijltje de app; zoek het hulpmiddel daar op naam."], bron:"app"},
+  {v:"Moet ik met een takenbord of kanban werken?", a:["Ja. Houd je eigen taken bij in een kanban in Berichten op het intranet: maak daar een chat voor jezelf aan en gebruik het tabblad Kanban. Taken die het cluster raken, zet je op de kanban van je cluster. Dan ziet iedereen wat je doet en kun je laten zien wat af is."], bron:"bord"},
+  {v:"Waar vind ik de GO-toolkit, het werkboek en de toolkit leiderschap?", a:["De knoppen in het kompas openen ze direct: de GO-toolkit springt naar het juiste hulpmiddel, het werkboek Plan van Aanpak download je als leeg Word-bestand en de toolkit leiderschap opent online. Ze staan ook in de Green Office-app, het intranet van de Green Office. Een paar hulpmiddelen hebben nog geen eigen pagina; die knoppen (met een pijltje) openen de app, en daar zoek je het hulpmiddel op naam."], bronnen:["tk-aanpak","werkboek","leiderschap"]},
+  {v:"Welke e-learnings en trainingen zijn er?", a:["De Green Office heeft eigen e-learnings, die je zelf in je eigen tempo doet. Je vindt ze ook in de Green Office-app onder Learning. Kies wat past bij wat je nu doet."], bronnen:["el-scrum","el-deconstructie","el-ai","el-crm","el-duurzaam","el-onderwijs","leiderschap"]},
   {v:"Waar sla ik mijn werk op?", a:["In de gedeelde map van je cluster, vanaf dag één. Niet op je eigen laptop: dan is je werk weg als jouw stage afloopt."], bron:"map"},
   {v:"Wat doe ik als mijn opdracht halverwege verandert?", a:["Dat gebeurt vaak. Werk je planning bij met je clusterlead, laat de wijziging in je opdracht bevestigen en laat je stagebegeleider weten wat er verandert."], naar:"opdr-schuift"},
   {v:"Wie vult mijn beoordelingsformulier van school in?", a:["Elke opleiding heeft een eigen formulier, en dat lever je zelf aan. Geef het in je eerste weken aan je stagebegeleider (mbo-stagiairs aan hun praktijkopleider) en spreek samen af wie het invult en wanneer."], naar:"school-beoordeling"},
@@ -1435,7 +1438,7 @@ function mijnHtml(compact){
       ${mbo && po
         ? `<select id="mijn-beg" data-mijn="begeleider">${MENSEN.map(m => `<option value="${m.id}" ${m.id === (staat.mijn.begeleider || po.id) ? "selected" : ""}>${esc(m.naam)}${m.id === po.id ? " (meestal)" : ""}</option>`).join("")}</select>`
         : `<select id="mijn-beg" data-mijn="begeleider"><option value="">Kies je stagebegeleider</option>${MENSEN.map(m => `<option value="${m.id}" ${m.id === staat.mijn.begeleider ? "selected" : ""}>${esc(m.naam)}</option>`).join("")}</select>`}</div>
-    <p class="mijnuitleg">${lead ? `Je clusterlead is <b>${esc(lead.naam)}</b>.` : "Kies je cluster, dan zie je wie je clusterlead is."} ${mbo && po ? `Bij mbo-stagiairs is dat meestal ${esc(po.naam)}. Is het iemand anders, kies die dan.` : "Weet je niet wie je stagebegeleider is? Vraag het in je eerste week."}</p>
+    <p class="mijnuitleg">${lead ? `Je clusterlead is <b>${esc(lead.naam)}</b>.` : "Kies je cluster, dan zie je wie je clusterlead is."} ${mbo && po ? `Je praktijkopleider is meestal ${esc(po.naam)}. Is het iemand anders, kies die dan.` : "Weet je niet wie je stagebegeleider is? Vraag het in je eerste week."}</p>
   </div>`;
 }
 function bindMijn(root, opnieuw){
@@ -1454,13 +1457,13 @@ const vragenHtml = ids => `<ul class="vragen">${ids.map(k => DOORVRAGEN[k] ? `<l
 function kopieerKnop(knop, tekst, el){
   knop.addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(tekst()); knop.textContent = "Gekopieerd"; }
-    catch(err){ const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); knop.textContent = "Geselecteerd, druk Ctrl+C"; }
-    setTimeout(() => knop.textContent = "Kopieer", 2200);
+    catch(err){ const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); knop.textContent = "Tekst geselecteerd. Kopieer hem nu zelf."; }
+    setTimeout(() => knop.textContent = "Kopieer", 3500);
   });
 }
 
 // Bij openen wordt de prompt gekopieerd en opent de AI-dienst leeg: de tekst staat dus niet in het webadres
-// (en niet in de browsergeschiedenis). De stagiair plakt hem zelf met Ctrl+V.
+// (en niet in de browsergeschiedenis). De stagiair plakt hem zelf.
 // Kopieert direct tijdens de klik, dus voordat het nieuwe venster de focus overneemt.
 function kopieNu(tekst){
   try {
@@ -1472,22 +1475,30 @@ function kopieNu(tekst){
     return ok;
   } catch(err){ return false; }
 }
-function kopieerBijOpenen(link, tekst, status, melding){
-  // De prompt gaat mee in het webadres, zodat hij al ingevuld staat. Hij wordt ook gekopieerd, als vangnet.
-  // Claude is getest tot 12.000 tekens in het adres; bij ChatGPT blijven we voorzichtig.
-  const basis = link.href.split("?")[0], isClaude = basis.includes("claude.ai");
-  const q = encodeURIComponent(tekst), past = q.length <= (isClaude ? 12000 : 6000);
-  link.href = past ? basis + "?q=" + q : basis;
-  const naam = isClaude ? "Claude" : "ChatGPT";
-  link.onclick = () => {
-    const gekopieerd = kopieNu(tekst);
-    if (!gekopieerd) { try { navigator.clipboard.writeText(tekst).catch(() => {}); } catch(err){} }
+function kopieerBijOpenen(link, tekst, status, melding, toon){
+  // De dienst opent altijd leeg: de prompt staat nooit in het webadres. Bij de klik wordt hij gekopieerd.
+  // Lukt kopiëren niet, dan opent er niets: de stagiair blijft hier en kan de tekst zelf kopiëren.
+  // toon: het element waarin de tekst al zichtbaar staat (wordt dan geselecteerd). Zonder toon komt de tekst in een eigen vak.
+  const basis = link.href.split("?")[0], naam = basis.includes("claude.ai") ? "Claude" : "ChatGPT";
+  link.href = basis;
+  const vangnet = tekstje => '<a href="' + esc(basis) + '" target="_blank" rel="noopener">' + tekstje + '</a>';
+  link.onclick = (e) => {
+    if (kopieNu(tekst)){
+      if (status) status.innerHTML = esc(melding) + " Opent er niets? " + vangnet("Open " + naam + " via deze link") + " en plak je tekst daar.";
+      return;
+    }
+    e.preventDefault();
+    try { navigator.clipboard.writeText(tekst).catch(() => {}); } catch(err){}
     if (!status) return;
-    const uitleg = past
-      ? (isClaude ? "Je prompt staat klaar in Claude. Claude verstuurt hem niet vanzelf: druk daar op Enter." : "ChatGPT opent met je prompt en begint meteen.")
-      : (gekopieerd ? melding : "Kopiëren lukte niet. Gebruik eerst de knop Kopieer en plak daarna in " + naam + ".");
-    // Gewone link als vangnet, met dezelfde prompt erin, voor als de knop zelf niets opent.
-    status.innerHTML = esc(uitleg) + ' Opent er niets? <a href="' + esc(link.href) + '" target="_blank" rel="noopener">Open ' + naam + ' via deze link</a>' + (past ? "." : " en plak met Ctrl+V.");
+    status.innerHTML = esc("Kopiëren lukte niet, daarom is " + naam + " niet geopend. Kopieer de geselecteerde tekst zelf. ") + vangnet("Open daarna " + naam) + " en plak de tekst daar.";
+    let doel = toon;
+    if (!doel){
+      doel = document.createElement("textarea"); doel.readOnly = true; doel.rows = 6; doel.value = tekst;
+      doel.setAttribute("aria-label", "Tekst om zelf te kopiëren"); doel.style.cssText = "display:block;width:100%;margin-top:8px";
+      status.appendChild(doel);
+    }
+    if (doel.select) doel.select();
+    else { const r = document.createRange(); r.selectNodeContents(doel); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   };
 }
 async function kopieTekst(knop, tekst, label){
@@ -1556,8 +1567,12 @@ function afmeldHtml(){
   const mark = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="invullen">[$1]</span>');
   const regel = t => { const d = t.indexOf(": "); const r = t.slice(d+2); return `<li><b>${esc(t.slice(0,d))}</b> ${mark(r.charAt(0).toUpperCase() + r.slice(1))}</li>`; };
   const dag = ["zo","ma","di","wo","do","vr","za"][new Date().getDay()];
-  const werkdag = !!AFMELDEN.bij[dag], p = persoon(AFMELDEN.bij[werkdag ? dag : "ma"]);
-  const nu = p ? `<p class="vandaag"><b>${werkdag ? "Vandaag" : "Maandag"}</b> meld je je af bij <b>${esc(p.naam)}</b>, vóór ${esc(AFMELDEN.tijd)}. Dat doe je telefonisch.</p>` : "";
+  const nuD = new Date(), [uu, mm] = String(AFMELDEN.tijd).split(/[.:]/).map(Number);
+  const telaat = nuD.getHours() * 60 + nuD.getMinutes() >= (uu || 8) * 60 + (mm || 0);
+  let werkdag = !!AFMELDEN.bij[dag], welke = werkdag ? dag : "ma", label = werkdag ? "Vandaag" : "Maandag";
+  if (werkdag && telaat){ const morgen = ["zo","ma","di","wo","do","vr","za"][(nuD.getDay() + 1) % 7]; if (AFMELDEN.bij[morgen]){ welke = morgen; label = "Morgen"; } else { welke = "ma"; label = "Maandag"; } }
+  const p = persoon(AFMELDEN.bij[welke]);
+  const nu = p ? `<p class="vandaag"><b>${label}</b> meld je je af bij <b>${esc(p.naam)}</b>, vóór ${esc(AFMELDEN.tijd)}. Dat doe je telefonisch.</p>` : "";
   return `${nu}<ul class="lijst">${AFMELDEN.regels.map(regel).join("")}</ul>
     ${AFMELDEN.tips && AFMELDEN.tips.length ? `<h4 class="tipkop">Handig om te weten</h4><ul class="lijst">${AFMELDEN.tips.map(regel).join("")}</ul>` : ""}`;
 }
@@ -1643,7 +1658,7 @@ function viewHome(){
       <p class="lead">Het kompas geeft je geen kant-en-klaar antwoord. Wel een richting, een eerste stap en bij wie je daarna terechtkunt.</p>
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="zoek" type="search" placeholder="Typ je vraag, bijvoorbeeld: plan van aanpak, ziek, feedback" autocomplete="off" aria-label="Zoek in het kompas">
+        <input id="zoek" type="search" placeholder="Zoek: plan van aanpak, ziek, feedback" autocomplete="off" aria-label="Zoek in het kompas">
       </div>
       <div id="zoekres" class="results" hidden></div>
       <ul class="knopen">
@@ -1683,7 +1698,7 @@ function zoekIndex(){
   const idx = [];
   KNOOPPUNTEN.forEach(k => idx.push({t:k.titel, s:"Ik loop vast · knooppunt", h:"#k-"+k.id, txt:(k.titel+" "+k.sub+" "+(k.opties||[]).map(o=>o.label).join(" "))}));
   Object.entries(UITKOMSTEN).filter(([id]) => id !== "anders").forEach(([id,u]) => { const k = knoopVan(id); idx.push({t:u.titel, s:"Ik loop vast · "+(k?k.titel:""), h:"#k-"+(k?k.id:"persoonlijk"), keuze:[k&&k.id,id], txt:vul([u.titel,u.speelt,...u.stappen].join(" "))}); });
-  idx.push({t:"Afmelden bij ziekte of als je verhinderd bent", s:"Praktisch · vaste afspraken", h:"#praktisch-afmelden", extra:"afmelden", txt:"afmelden afmeldt ziek ziekte verhinderd verzuim beter melden bellen telefonisch vrij vrije dag verlof tentamen terugkomdag afwezig naar huis "+AFMELDEN.regels.join(" ")});
+  idx.push({t:"Afmelden bij ziekte of als je verhinderd bent", s:"Praktisch · vaste afspraken", h:"#praktisch-afmelden", extra:"afmelden", txt:"afmelden afmeldt ziekmelden ziekmelding ziekgemeld telefoonnummer telefoonnummers ziek ziekte verhinderd verzuim beter melden bellen telefonisch vrij vrije dag verlof tentamen terugkomdag afwezig naar huis "+AFMELDEN.regels.join(" ")});
   idx.push({t:"Wie doet wat bij de Green Office", s:"Praktisch · wie doet wat", h:"#praktisch-wie", txt:"wie doet wat mt stagebegeleider clusterlead coördinator "+MENSEN.map(m=>m.naam+" "+m.rol+" "+(m.wat||"")).join(" ")});
   idx.push({t:"Wie is er wanneer", s:"Praktisch · rooster", h:"#praktisch-rooster", txt:"rooster dagen aanwezig wanneer werkt welke dag maandag dinsdag woensdag donderdag vrijdag"});
   idx.push({t:"Mijn vraag staat er niet tussen", s:"Feedback op het kompas", h:"#feedback", txt:"mijn vraag staat er niet tussen ontbreekt mis ik niet gevonden"});
@@ -1716,8 +1731,9 @@ function zoek(q, res){
 }
 
 function viewKnoop(id){
-  const k = KNOOPPUNTEN.find(x=>x.id===id) || (id==="persoonlijk" ? NOOD : null);
+  let k = KNOOPPUNTEN.find(x=>x.id===id) || (id==="persoonlijk" ? NOOD : null);
   if (!k){ return viewHome(); }
+  if (id === "pva" && staat.niveau === "mbo2") k = {...k, sub:"In je 2e jaar maak je geen plan van aanpak. Wel zet je je opdracht en de afspraken met school op papier.", opties:k.opties.filter(o => o.naar === "pva-mbo")};
   const opties = k.opties ? [...k.opties, ANDERS_OPTIE] : null;
   const gekozen = opties ? staat.keuze[id] : k.naar;
   app.innerHTML = `
@@ -1761,7 +1777,7 @@ function toonUitkomst(uid, k, scroll){
       ${u.afmelden ? `<div><h3>Afspraken over afmelden${tag(AFMELDEN.checken)}</h3>${afmeldHtml()}</div>` : ""}
       ${u.lijst ? `<div><h3>${esc(u.lijst.kop)}</h3><ul class="lijst">${u.lijst.items.map(t => { const d = t.indexOf(": "); const r = t.slice(d+2); return d > 0 ? `<li><b>${esc(t.slice(0,d))}</b> ${esc(r.charAt(0).toUpperCase() + r.slice(1))}</li>` : `<li>${esc(t)}</li>`; }).join("")}</ul></div>` : ""}
       ${u.sjabloon ? `<div><h3>${esc(u.sjabloon.kop)}</h3><div class="sjabloon"><pre id="sjab">${esc(u.sjabloon.tekst)}</pre><div class="balkje"><span>Plak dit onder elk stuk werk waarbij je AI gebruikte.</span><button type="button" id="sjabKopie">Kopieer</button></div></div>${u.sjabloon.voorbeeld ? `<p style="margin:10px 0 0; font-size:14px; color:var(--ink-3); max-width:68ch">${esc(u.sjabloon.voorbeeld)}</p>` : ""}</div>` : ""}
-      ${u.gebruik && u.gebruik.length ? `<div><h3>Gebruik hierbij</h3>${chipsHtml(u.gebruik)}</div>` : ""}
+      ${(() => { const g = (u.gebruik || []).filter(x => u.urgent || x !== "scherper"); return g.length ? `<div><h3>Gebruik hierbij</h3>${chipsHtml(g)}</div>` : ""; })()}
       ${u.urgent ? "" : `<div class="acties"><a class="knop" href="#scherper" id="naarScherp">Maak je vraag scherper</a>${u.anders ? `<a class="knop stil" href="#home" id="naarZoek">Zoek met je eigen woorden</a><a class="knop stil" href="#feedback" id="andersFeedback">Laat weten welke vraag je miste</a>` : `<a class="knop stil" href="#home">Ander knooppunt</a>`}</div>`}
       <div class="hielp" id="hielp">Hielp dit je verder? <button type="button" data-h="ja">Ja</button><button type="button" data-h="nee">Nog niet, wat nu?</button></div>
     </div>
@@ -1769,9 +1785,10 @@ function toonUitkomst(uid, k, scroll){
   if (u.sjabloon) kopieerKnop($("#sjabKopie"), () => u.sjabloon.tekst, $("#sjab"));
   // Naar de Vraagscherper met dit knooppunt al ingevuld, eventueel direct op AI of bericht
   const naarScherper = voor => {
-    const s = staat.scherp && !staat.scherp.voorbeeld ? {...staat.scherp} : leegScherp();
-    s.knoop = k ? k.titel : ""; s.voorbeeld = false;
-    s.doel = ""; s.geprobeerd = ""; s.vraag = "";
+    // Eigen tekst blijft staan. Hoort die bij een ander knooppunt, dan zegt de Vraagscherper dat erbij.
+    const s = {...zonderVoorbeeld(staat.scherp)}, nieuw = k ? k.titel : "";
+    if (s.knoop !== nieuw) s.vorigeVraag = [s.doel, s.geprobeerd, s.vraag].some(t => (t || "").trim());
+    s.knoop = nieuw; s.voorbeeld = false;
     staat.scherp = s; opslag.set("scherp", s);
     if (voor){ staat.voor = voor; opslag.set("voor", voor); }
   };
@@ -1855,8 +1872,20 @@ function voorbeeldScherp(){
     vraag:"Hoe kies ik tussen één lesuur en een project van drie weken, als twee mensen iets anders willen?"};
 }
 
+// Eerdere versies zetten het voorbeeld als echte waarde in de velden. Wat nog gelijk is aan het voorbeeld gaat weg; eigen tekst blijft.
+function zonderVoorbeeld(s){
+  if (!s || typeof s !== "object") return leegScherp();
+  if (!s.voorbeeld) return {...leegScherp(), ...s};
+  const vb = voorbeeldScherp(), n = {...leegScherp(), ...s, voorbeeld:false};
+  const eigen = ["doel","geprobeerd","vraag"].some(v => (s[v] || "") !== vb[v]);
+  if (!eigen) return leegScherp();
+  ["cluster","fase","knoop","doel","geprobeerd","vraag"].forEach(v => { if ((s[v] || "") === vb[v]) n[v] = ""; });
+  return n;
+}
+
 function viewScherper(){
-  const s = staat.scherp || voorbeeldScherp();
+  staat.scherp = zonderVoorbeeld(staat.scherp);
+  const s = staat.scherp;
   if (!s.voorbeeld && !s.cluster && staat.mijn.cluster) s.cluster = staat.mijn.cluster;
   if (!["ai","begeleider","coord"].includes(staat.voor)) staat.voor = "ai";
   const vb = voorbeeldScherp();
@@ -1871,10 +1900,14 @@ function viewScherper(){
   </div>
   <div class="scherp">
     <form id="sf" novalidate>
-      <div class="voorbeeldlabel">${s.voorbeeld
-        ? `Dit is een ingevuld voorbeeld. <button type="button" id="leeg">Maak leeg en begin zelf</button>`
-        : `<button type="button" id="leeg">Maak alles leeg</button><button type="button" id="toonvb">Toon het ingevulde voorbeeld</button>`}</div>
+      <div class="voorbeeldlabel"><button type="button" id="leeg">Maak alles leeg</button><span id="leeg-status" role="status"></span></div>
+      <details class="poconfig" id="vbkijk" style="margin:0 0 16px"><summary>Bekijk een ingevuld voorbeeld</summary>
+        <p style="margin:10px 0 0">Zo kan het eruitzien. Dit voorbeeld komt niet in je eigen velden.</p>
+        <p style="margin:8px 0 0"><b>Wat probeer je te bereiken?</b><br>${esc(vb.doel)}</p>
+        <p style="margin:8px 0 0"><b>Wat heb je al geprobeerd, en wat gebeurde er?</b><br>${esc(vb.geprobeerd)}</p>
+        <p style="margin:8px 0 0"><b>Wat is je vraag, in één zin?</b><br>${esc(vb.vraag)}</p></details>
       ${s.knoop ? `<div class="voorbeeldlabel knooplabel">Knooppunt: <b>${esc(s.knoop)}</b> <button type="button" id="knoopweg">Weghalen</button></div>` : ""}
+      ${s.knoop && s.vorigeVraag ? `<div class="voorbeeldlabel" id="vorige">Hier staat nog je vorige vraag. Klopt die niet meer? Gebruik dan Maak alles leeg.</div>` : ""}
       <div class="tweeveld">
         <div class="veld"><label for="vs-cluster">Je cluster</label>
           <select id="vs-cluster">${clOpt.map(([v,l])=>`<option value="${esc(v)}" ${v===(s.cluster||"")?"selected":""}>${esc(l)}</option>`).join("")}</select></div>
@@ -1900,19 +1933,19 @@ function viewScherper(){
       <p class="voorhint" id="voorhint"></p>
       <label class="optschakel" id="optbox" ${staat.voor==="ai" ? "" : "hidden"}><input type="checkbox" id="vs-opt" ${staat.opt ? "checked" : ""}><span><b>Optimaliseer eerst mijn prompt</b><small>Je laat je prompt eerst verbeteren en stelt daarna je vraag met de verbeterde versie. De afspraak dat AI meedenkt en geen eindproduct voor je maakt, blijft staan.</small></span></label>
       <div class="optflow" id="optflow" hidden>
-        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Opent de Prompt Optimizer van Fabian in ChatGPT, met je prompt al ingevuld. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
+        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Opent de Prompt Optimizer van Fabian in ChatGPT. Je verbeteropdracht wordt gekopieerd: plak hem daar in het tekstvak en verstuur. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
           <div class="rij"><a id="v-gpt" href="${esc(CONFIG.optimizerGpt || "https://chatgpt.com/")}" target="_blank" rel="noopener">Open de Prompt Optimizer in ChatGPT <span aria-hidden="true">&nearr;</span></a></div><small id="v-status" role="status"></small></div></div>
         <div class="st" id="st2"><span class="n">2</span><div><label for="vs-verbeterd"><b>Plak de verbeterde versie hier</b></label><small>Kopieer het codeblok uit ChatGPT. Het hele antwoord plakken mag ook: de Vraagscherper haalt het laatste codeblok eruit.</small>
           <textarea id="vs-verbeterd" placeholder="Plak hier de verbeterde prompt">${esc(staat.verbeterd.tekst || "")}</textarea></div></div>
-        <div class="st" id="st3"><span class="n">3</span><div><b>Stel je vraag met de verbeterde prompt</b><small>Kopieer hieronder, of open hem direct in ChatGPT of Claude.</small></div></div>
+        <div class="st" id="st3"><span class="n">3</span><div><b>Stel je vraag met de verbeterde prompt</b><small>Kopieer hem hieronder en plak hem in ChatGPT of Claude.</small></div></div>
       </div>
       <pre id="uit" tabindex="0"></pre>
-      <div class="openin" id="openin"><span>Direct openen in</span><a id="naar-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">&nearr;</span></a><a id="naar-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <span aria-hidden="true">&nearr;</span></a><span id="open-status" role="status"></span></div>
+      <div class="openin" id="openin"><span>Kopieer en open</span><a id="naar-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">&nearr;</span></a><a id="naar-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <span aria-hidden="true">&nearr;</span></a><span id="open-status" role="status"></span></div>
       <div class="tips" id="tips"></div>
     </div>
   </div>
-  <details class="poconfig"><summary>Wat doet de prompt optimizer?</summary>
-    <p style="margin:10px 0 0">Met het vinkje aan gaat je prompt eerst naar de Prompt Optimizer van Fabian, een eigen GPT in ChatGPT. Die laat een analyse en een verbeterde versie zien, maar beantwoordt je vraag nog niet. Je plakt de verbeterde versie terug en stelt daarmee je vraag in een nieuw gesprek. Je hebt hiervoor een ChatGPT-account nodig; een gratis account is genoeg.</p></details>`;
+  <details class="poconfig" id="po-uitleg" ${staat.voor==="ai" ? "" : "hidden"}><summary>Wat doet de prompt optimizer?</summary>
+    <p style="margin:10px 0 0">Met het vinkje aan laat je je prompt eerst verbeteren door de Prompt Optimizer van Fabian, een eigen GPT in ChatGPT. Je plakt je prompt daar zelf in. Die laat een analyse en een verbeterde versie zien, maar beantwoordt je vraag nog niet. Je plakt de verbeterde versie terug en stelt daarmee je vraag in een nieuw gesprek. Je hebt hiervoor een ChatGPT-account nodig; een gratis account is genoeg.</p></details>`;
   const velden = ["cluster","fase","doel","geprobeerd","vraag"];
   const lees = () => { const n = {...s}; velden.forEach(v => n[v] = $("#vs-"+v).value); return n; };
   const render = () => {
@@ -1937,7 +1970,7 @@ Wat ik al heb geprobeerd: ${leeg(n.geprobeerd)}
 Mijn vraag: ${leeg(n.vraag)}`;
     } else {
       const beg = staat.voor === "begeleider", p = beg ? mijnBeg() : (MENSEN.find(m => m.cluster && m.cluster === n.cluster) || mijnLead());
-      txt = `Hoi ${p ? p.naam : (beg ? "[naam stagebegeleider]" : "[naam clusterlead]")},
+      txt = `Hoi ${p ? p.naam.split(" ")[0] : (beg ? "[naam stagebegeleider]" : "[naam clusterlead]")},
 
 Ik loop vast en wil graag tien minuten met je sparren.
 
@@ -1961,44 +1994,54 @@ Groet,
     $("#optflow").hidden = !route;
     if (route){
       const basis = txt, opdr = CONFIG.optimizerGpt ? verbeterOpdrachtGpt(basis) : verbeterOpdracht(basis); staat.laatsteBasis = basis;
-      const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V."; vst.textContent = "";
+      const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het tekstvak van het nieuwe gesprek en verstuur."; vst.textContent = "";
       kopieerBijOpenen($("#v-gpt"), opdr, vst, vMelding);
       const geplakt = schoonGeplakt($("#vs-verbeterd").value);
       if (geplakt){
         txt = geplakt;
         if (!/eindproduct/i.test(txt)) { txt += "\n\n" + VASTE_AFSPRAKEN; aangevuld = true; }
         verouderd = !!staat.verbeterd.basis && staat.verbeterd.basis !== basis;
-      } else { wacht = true; txt = "Doe eerst stap 1 en 2. Daarna staat hier je verbeterde prompt, klaar om te kopiëren of direct te openen."; }
-      $("#st1").classList.toggle("klaar", !!geplakt); $("#st2").classList.toggle("klaar", !!geplakt);
+        if (verouderd){   // je vraag is veranderd: de oude verbeterde prompt hoort er niet meer bij
+          staat.verbeterd = {tekst:"", basis:""}; opslag.set("verbeterd", staat.verbeterd);
+          $("#vs-verbeterd").value = ""; txt = ""; aangevuld = false;
+        }
+      }
+      if (!txt || verouderd) { wacht = true; txt = "Doe eerst stap 1 en 2. Daarna staat hier je verbeterde prompt, klaar om te kopiëren of direct te openen."; }
+      $("#st1").classList.toggle("klaar", !wacht); $("#st2").classList.toggle("klaar", !wacht);
     }
     staat.wacht = wacht;
     $("#uit").textContent = txt;
     $("#uit").classList.toggle("wacht", wacht);
     $("#openin").hidden = staat.voor !== "ai" || wacht;
-    const st = $("#open-status"), klaarMelding = route ? "Verbeterde prompt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V." : "Prompt gekopieerd. Plak hem in het nieuwe gesprek met Ctrl+V.";
-    st.textContent = "Je prompt staat er dan al in. In Claude druk je zelf nog op Enter.";
-    kopieerBijOpenen($("#naar-gpt"), txt, st, klaarMelding); kopieerBijOpenen($("#naar-claude"), txt, st, klaarMelding);
+    const st = $("#open-status"), klaarMelding = route ? "Verbeterde prompt gekopieerd. Plak hem in het tekstvak van het nieuwe gesprek en verstuur." : "Prompt gekopieerd. Plak hem in het tekstvak van het nieuwe gesprek en verstuur.";
+    st.textContent = "ChatGPT of Claude opent met een leeg tekstvak. Je prompt is dan gekopieerd: plak hem daar en verstuur.";
+    kopieerBijOpenen($("#naar-gpt"), txt, st, klaarMelding, $("#uit")); kopieerBijOpenen($("#naar-claude"), txt, st, klaarMelding, $("#uit"));
     const tips = [];
-    const alles = [n.doel, n.geprobeerd, n.vraag].join(" ");
-    if (/@|\b0?6[\s-]?\d{8}\b|\b\d{6,}\b/.test(alles)) tips.push(["w","Er lijkt een mailadres, telefoonnummer of studentnummer in te staan. Haal persoonsgegevens weg voordat je dit in AI plakt."]);
-    if (!n.geprobeerd.trim()) tips.push(["w","Nog niets geprobeerd? Kijk eerst bij de knooppunten, dan heb je iets om over te praten."]);
+    const alles = [n.doel, n.geprobeerd, n.vraag, route && !wacht ? txt : ""].join(" ");   // ook de geplakte verbeterde prompt
+    const pii = staat.voor === "ai" && /@|\b0?6[\s-]?\d{8}\b|\b\d{6,}\b/.test(alles);
+    if (pii){
+      tips.unshift(["p","Er lijkt een mailadres, telefoonnummer of studentnummer in te staan. Haal die en ook namen van mensen weg voordat je dit in AI plakt. Zolang het erin staat, gaat je prompt niet automatisch mee naar ChatGPT of Claude."]);
+      ["#naar-gpt","#naar-claude"].forEach(q => { const a = $(q); if (a) a.href = a.href.split("?")[0]; });
+      st.textContent = "Let op: haal eerst de persoonsgegevens weg. ChatGPT en Claude openen nu met een leeg tekstvak.";
+    }
+    if (!n.geprobeerd.trim()){ if (n.doel.trim() || n.vraag.trim()) tips.push(["w","Nog niets geprobeerd? Kijk eerst bij de knooppunten, dan heb je iets om over te praten."]); }
     else if (n.geprobeerd.trim().length < 40) tips.push(["w","Beschrijf ook wat er gebeurde toen je het probeerde. Juist dat helpt de ander."]);
     if (n.vraag.trim() && !n.vraag.trim().endsWith("?")) tips.push(["w","Je vraag eindigt niet op een vraagteken. Wat wil je precies weten?"]);
     if (n.vraag.length > 220) tips.push(["w","Je vraag is lang. Zit er meer dan één vraag in? Kies de belangrijkste."]);
     if (/^(hoe moet|wat moet)/i.test(n.vraag.trim())) tips.push(["w","'Wat moet ik doen' legt de keuze bij een ander. Probeer: 'Ik twijfel tussen A en B, omdat ...'"]);
     if (!tips.length && n.vraag.trim()) tips.push(["g","Je vraag is concreet. Ga ermee aan de slag."]);
-    if (route && wacht) tips.push(["i","Staat de verbeteropdracht niet helemaal in ChatGPT of Claude? Hij is bij het openen al gekopieerd: plak hem met Ctrl+V in een nieuw gesprek."]);
-    if (route && verouderd) tips.push(["w","Je hebt je velden aangepast nadat je de prompt liet verbeteren. Laat hem opnieuw verbeteren, of pas de geplakte versie zelf aan."]);
+    if (route && wacht) tips.push(["i","Is het tekstvak in ChatGPT leeg? Dat klopt. Je verbeteropdracht is bij het openen gekopieerd: plak hem erin en verstuur."]);
+    if (route && verouderd) tips.push(["p","Je vraag is veranderd, daarom is de vorige verbeterde prompt weggehaald. Laat je nieuwe vraag opnieuw verbeteren in stap 1."]);
     if (route && aangevuld) tips.push(["i","In de verbeterde versie ontbrak de afspraak dat AI geen eindproduct voor je maakt. Die staat er nu onderaan bij."]);
     if (route && !wacht && !verouderd) tips.push(["g","Je vraag gebruikt nu de verbeterde prompt."]);
-    $("#tips").innerHTML = tips.map(([c,t])=>`<div><span class="${c}">${({g:"Goed", w:"Tip", i:"Daarna"})[c]}</span><span>${esc(t)}</span></div>`).join("");
+    $("#tips").innerHTML = tips.map(([c,t])=>`<div><span class="${c}">${({g:"Goed", w:"Tip", i:"Daarna", p:"Let op"})[c]}</span><span>${esc(t)}</span></div>`).join("");
   };
-  velden.forEach(v => $("#vs-"+v).addEventListener("input", render));
+  velden.forEach(v => $("#vs-"+v).addEventListener("input", () => { if (s.vorigeVraag && ["doel","geprobeerd","vraag"].includes(v)){ s.vorigeVraag = false; const el = $("#vorige"); if (el) el.hidden = true; } render(); }));
   ["cluster","fase"].forEach(v => $("#vs-"+v).addEventListener("change", render));
   app.querySelectorAll("[data-voor]").forEach(b => b.addEventListener("click", () => {
     staat.voor = b.dataset.voor; opslag.set("voor", staat.voor);
     app.querySelectorAll("[data-voor]").forEach(x => x.setAttribute("aria-pressed", x===b));
-    $("#optbox").hidden = staat.voor !== "ai"; render();
+    $("#optbox").hidden = staat.voor !== "ai"; $("#po-uitleg").hidden = staat.voor !== "ai"; render();
   }));
   $("#vs-opt").addEventListener("change", e => { staat.opt = e.target.checked; opslag.set("opt", staat.opt); render(); });
   $("#vs-verbeterd").addEventListener("input", () => {
@@ -2006,18 +2049,28 @@ Groet,
     render(); // eerst opnieuw opbouwen zonder basis, dan de huidige basis vastleggen
     staat.verbeterd.basis = staat.laatsteBasis || ""; opslag.set("verbeterd", staat.verbeterd); render();
   });
-  const lb = $("#leeg");
-  if (lb) lb.addEventListener("click", () => { staat.scherp = leegScherp(); opslag.set("scherp", staat.scherp); viewScherper(); $("#vs-doel").focus(); });
-  const tv = $("#toonvb");
-  if (tv) tv.addEventListener("click", () => { staat.scherp = voorbeeldScherp(); opslag.set("scherp", staat.scherp); viewScherper(); });
+  // Maak alles leeg: wist ook de geplakte verbeterde prompt. Staat er eigen tekst, dan eerst een bevestiging.
+  const lb = $("#leeg"); let leegZeker = 0;
+  if (lb) lb.addEventListener("click", () => {
+    const n = lees(), eigen = [n.doel, n.geprobeerd, n.vraag, $("#vs-verbeterd").value].some(t => t.trim());
+    if (eigen && !leegZeker){
+      lb.textContent = "Zeker weten? Klik nog een keer";
+      leegZeker = setTimeout(() => { leegZeker = 0; lb.textContent = "Maak alles leeg"; }, 5000);
+      return;
+    }
+    clearTimeout(leegZeker); leegZeker = 0;
+    staat.scherp = leegScherp(); opslag.set("scherp", staat.scherp);
+    staat.verbeterd = {tekst:"", basis:""}; opslag.set("verbeterd", staat.verbeterd);
+    viewScherper(); $("#leeg-status").textContent = eigen ? "Alles is leeggemaakt." : ""; $("#vs-doel").focus();
+  });
   const kw = $("#knoopweg");
   if (kw) kw.addEventListener("click", () => { const n = lees(); n.knoop = ""; staat.scherp = n; opslag.set("scherp", n); viewScherper(); });
   $("#kopieer").addEventListener("click", async (e) => {
     const b = e.currentTarget, txt = $("#uit").textContent;
     if (staat.wacht){ b.textContent = "Plak eerst de verbeterde versie"; setTimeout(()=> b.textContent = "Kopieer", 2200); $("#vs-verbeterd").focus(); return; }
     try { await navigator.clipboard.writeText(txt); b.textContent = "Gekopieerd"; }
-    catch(err){ const r = document.createRange(); r.selectNodeContents($("#uit")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Geselecteerd, druk Ctrl+C"; }
-    setTimeout(()=> b.textContent = "Kopieer", 2200);
+    catch(err){ const r = document.createRange(); r.selectNodeContents($("#uit")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Tekst geselecteerd. Kopieer hem nu zelf."; }
+    setTimeout(()=> b.textContent = "Kopieer", 3500);
   });
   render();
 }
@@ -2032,7 +2085,7 @@ function viewFaq(open){
   </div>
   <div class="faq">${FAQ.map((f,i)=>`<details id="faq-${i}" ${open===i?"open":""}><summary><span>${esc(f.v)}${tag(f.checken)}</span></summary><div class="antw">${f.a.map(p=>`<p>${esc(vul(p))}</p>`).join("")}${f.lijst ? `<ul class="lijst">${f.lijst.map(kopRegel).join("")}</ul>` : ""}${(f.na||[]).map(p=>`<p>${esc(p)}</p>`).join("")}${f.afmelden ? afmeldHtml() : ""}${f.deel ? `<p><a href="#praktisch-${f.deel}">Staat ook onder Praktisch</a></p>` : ""}
     ${f.naar ? `<p><a href="#k-${knoopVan(f.naar).id}" data-keuze="${f.naar}">Lees wat je nu kunt doen</a> <small style="color:var(--ink-2)">(gaat naar Ik loop vast)</small></p>` : ""}
-    ${f.bron ? `<div class="chips">${bronChip(f.bron)}</div>` : ""}</div></details>`).join("")}</div>`;
+    ${f.bron ? `<div class="chips">${bronChip(f.bron)}</div>` : ""}${f.bronnen ? chipsHtml(f.bronnen) : ""}</div></details>`).join("")}</div>`;
   app.querySelectorAll("[data-keuze]").forEach(a => a.addEventListener("click", () => { const k = knoopVan(a.dataset.keuze); staat.keuze[k.id] = a.dataset.keuze; }));
   if (open !== undefined){ const el = $("#faq-"+open); if (el) el.scrollIntoView({block:"center"}); }
 }
@@ -2147,7 +2200,7 @@ function viewPraktisch(deel){
 
   ${metBord ? `<section class="praksectie" id="praktisch-bord">
     <h2>Je eigen takenbord</h2>
-    <p class="lead">Houd hier bij wat je doet. Zo zie je zelf wat voorgaat, en heb je in de stand-up direct antwoord op de vraag waar je mee bezig bent. Taken die het hele cluster raken, zet je ook op het bord van je cluster.</p>
+    <p class="lead">Houd hier bij wat je doet. Zo zie je zelf wat voorgaat, en heb je in de stand-up direct antwoord op de vraag waar je mee bezig bent. Taken die het hele cluster raken, zet je ook op de kanban van je cluster.</p>
     <form class="bordform" id="bordform" autocomplete="off">
       <div class="veld"><label for="b-taak">Taak</label><input id="b-taak" required placeholder="Bijvoorbeeld: concept poster klaar voor feedback"></div>
       <div class="veld"><label for="b-wie">Voor wie</label><input id="b-wie" placeholder="Bijvoorbeeld: cluster events"></div>

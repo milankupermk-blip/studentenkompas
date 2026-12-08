@@ -283,7 +283,20 @@ footer.voet .wrap{padding-block:0}
 .opslagnoot{flex-basis:100%; font-size:13px}
 .wis{background:none; border:0; padding:4px 0; color:var(--groen-ink); text-decoration:underline; cursor:pointer; font-size:13px; min-height:24px}
 #wis-status{color:var(--warn); font-weight:600}
-.voorbeeldlabel button{min-height:24px}
+.voorbeeldlabel button{min-height:36px; padding-inline:12px}
+#wis{min-height:40px}
+.poconfig summary{min-height:36px; display:flex; align-items:center}
+.tips .p{background:var(--warn-bg); color:var(--warn); font-weight:700}
+@media (max-width:900px){ .mijn.compact{grid-template-columns:1fr} }
+@media (hover:none){ .search kbd{display:none} }
+/* Telefoon: menu in twee rijen in plaats van zijwaarts vegen; grotere vinkjes */
+@media (max-width:560px){
+  .zij nav.tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); overflow:visible; -webkit-mask-image:none; mask-image:none; padding-right:0}
+  .zij nav.tabs a{justify-content:center; padding:9px 4px; font-size:13px; min-height:40px}
+  .zij nav.tabs a svg{display:none}
+  input[type="checkbox"]{width:22px; height:22px}
+  .hero .search input{font-size:15px}
+}
 
 .welkom .acties{animation-delay:.6s}
 .welkom-in > small{animation-delay:.8s}
