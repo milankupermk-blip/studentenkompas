@@ -1388,6 +1388,59 @@ function verbeterOpdrachtGpt(prompt){
     "===BEGIN PROMPT===", prompt, "===EINDE PROMPT==="
   ].join("\n");
 }
+// Met het vinkje aan: het kompas zet de prompt zelf om naar een Enhanced Version in de opbouw van de
+// Prompt Optimizer (rol, context, situatie, werkwijze, eisen). Vaste regels, geen AI nodig.
+function enhancedVersie(n, fase, cluster){
+  const of = (t, nood) => (t || "").trim() || nood;
+  const onbekend = [];
+  if (!n.cluster) onbekend.push("mijn cluster");
+  if (!FASES[n.fase]) onbekend.push("de fase van mijn stage");
+  return [
+    "# Rol van de AI",
+    "Je bent mijn sparringpartner tijdens mijn stage bij de Green Office van de HAN. Je helpt mij zelf tot een keuze te komen. Geef mij geen kant-en-klaar antwoord, schrijf geen eindproduct voor mij en maak geen keuzes in mijn plaats.",
+    "",
+    "# Context",
+    "De Green Office werkt aan duurzaamheid met projecten als events, onderwijsproducten en onderwijsgames, verdeeld over de clusters communicatie, onderwijs en events. Ik ben stagiair en leer hier zelfstandig werken.",
+    "",
+    "# Mijn situatie",
+    "- Mijn cluster: " + cluster,
+    "- Fase van mijn stage: " + fase,
+    ...(n.knoop ? ["- Waar ik op vastloop: " + n.knoop] : []),
+    "- Wat ik wil bereiken: " + of(n.doel, "[nog invullen]"),
+    "- Wat ik al heb geprobeerd: " + of(n.geprobeerd, "[nog invullen]"),
+    "- Mijn vraag: " + of(n.vraag, "[nog invullen]"),
+    ...(onbekend.length ? ["", "Wat ik nog niet weet: " + onbekend.join(", ") + ". Vraag hiernaar als het uitmaakt voor je advies."] : []),
+    "",
+    "# Werkwijze (in deze volgorde)",
+    "1. Stel mij eerst maximaal vijf vragen die helpen scherp te krijgen wat er echt speelt. Wacht op mijn antwoorden voordat je verdergaat.",
+    "2. Wijs daarna aannames aan die ik nog niet getoetst heb.",
+    "3. Stel twee of drie volgende stappen voor die ik zelf kan zetten. Zeg per stap wat het oplevert en wie ik erbij nodig heb.",
+    "",
+    "# Eisen aan je antwoord",
+    "- Leg je redenering uit, zodat ik elke keuze later zelf kan uitleggen.",
+    "- Antwoord in het Nederlands, kort en overzichtelijk, met een kopje per stap.",
+    "- Weet je iets niet of ontbreekt er informatie? Zeg dat en vraag ernaar, in plaats van het in te vullen."
+  ].join("\n");
+}
+// Met het vinkje aan: de AI verbetert eerst zelf de prompt met de instructies van de Prompt Optimizer
+// en stelt daarna meteen de verbeterde vraag. Alles in één prompt, dus geen eigen GPT meer nodig.
+function optimaliseerEnVraag(prompt){
+  return [
+    "# Werk in twee stappen",
+    "",
+    "## Stap 1: verbeter eerst mijn prompt",
+    "Verbeter de prompt tussen ===BEGIN PROMPT=== en ===EINDE PROMPT=== volgens de instructies tussen ===BEGIN PROMPT OPTIMIZER=== en ===EINDE PROMPT OPTIMIZER===. Houd het kort: noem in maximaal vijf punten wat je verbetert, en zet daarna de Enhanced Version in één codeblok.",
+    "- Schrijf de Enhanced Version in de ik-vorm, als vraag die ik zelf aan een AI stel.",
+    "- Verander niets aan feiten, namen, data en aantallen. Neem deze onderdelen letterlijk over: " + PO_VAST.join("; ") + ".",
+    "",
+    "## Stap 2: voer daarna meteen de Enhanced Version uit",
+    "Behandel de Enhanced Version als mijn vraag aan jou en begin er direct mee, in hetzelfde antwoord. " + VASTE_AFSPRAKEN,
+    "",
+    "===BEGIN PROMPT OPTIMIZER===", PROMPT_OPTIMIZER, "===EINDE PROMPT OPTIMIZER===",
+    "",
+    "===BEGIN PROMPT===", prompt, "===EINDE PROMPT==="
+  ].join("\n");
+}
 // Haalt de verbeterde prompt uit wat de stagiair plakt: het laatste codeblok, anders alles na "Enhanced Version", anders alles.
 function schoonGeplakt(t){
   t = String(t || "").replace(/\r/g, "").trim();
@@ -1931,7 +1984,8 @@ function viewScherper(){
         <button type="button" class="knop" id="kopieer">Kopieer</button>
       </div>
       <p class="voorhint" id="voorhint"></p>
-      <label class="optschakel" id="optbox" ${staat.voor==="ai" ? "" : "hidden"}><input type="checkbox" id="vs-opt" ${staat.opt ? "checked" : ""}><span><b>Optimaliseer eerst mijn prompt</b><small>Je laat je prompt eerst verbeteren en stelt daarna je vraag met de verbeterde versie. De afspraak dat AI meedenkt en geen eindproduct voor je maakt, blijft staan.</small></span></label>
+      <label class="optschakel" id="optbox" ${staat.voor==="ai" ? "" : "hidden"}><input type="checkbox" id="vs-opt" ${staat.opt ? "checked" : ""}><span><b>Optimaliseer mijn prompt</b><small>Het kompas zet je prompt om naar een verbeterde versie in de opbouw van de Prompt Optimizer: rol, context, jouw situatie, werkwijze en eisen aan het antwoord. Die staat hieronder, klaar om te kopiëren.</small></span></label>
+      <p class="voorhint" id="optnoot" hidden><b>Geoptimaliseerd.</b> Hieronder staat je prompt in de opbouw van de Prompt Optimizer. Wat je nog niet weet, staat erin als vraag aan de AI. Kopieer en open hem zoals altijd.</p>
       <div class="optflow" id="optflow" hidden>
         <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Opent de Prompt Optimizer van Fabian in ChatGPT. Je verbeteropdracht wordt gekopieerd: plak hem daar in het tekstvak en verstuur. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
           <div class="rij"><a id="v-gpt" href="${esc(CONFIG.optimizerGpt || "https://chatgpt.com/")}" target="_blank" rel="noopener">Open de Prompt Optimizer in ChatGPT <span aria-hidden="true">&nearr;</span></a></div><small id="v-status" role="status"></small></div></div>
@@ -1945,7 +1999,8 @@ function viewScherper(){
     </div>
   </div>
   <details class="poconfig" id="po-uitleg" ${staat.voor==="ai" ? "" : "hidden"}><summary>Wat doet de prompt optimizer?</summary>
-    <p style="margin:10px 0 0">Met het vinkje aan laat je je prompt eerst verbeteren door de Prompt Optimizer van Fabian, een eigen GPT in ChatGPT. Je plakt je prompt daar zelf in. Die laat een analyse en een verbeterde versie zien, maar beantwoordt je vraag nog niet. Je plakt de verbeterde versie terug en stelt daarmee je vraag in een nieuw gesprek. Je hebt hiervoor een ChatGPT-account nodig; een gratis account is genoeg.</p></details>`;
+    <p style="margin:10px 0 0">De Prompt Optimizer van Fabian beoordeelt een prompt op vijf punten: is de rol van de AI duidelijk, is de context compleet, is helder wat er uit moet komen, is er genoeg informatie, en wat kan er misgaan. Daarna herschrijft hij de prompt in een vaste opbouw.</p>
+    <p style="margin:10px 0 0">Met het vinkje aan doet het kompas dat voor je, met vaste regels in die opbouw: <b>rol van de AI</b>, <b>context</b>, <b>jouw situatie</b>, <b>werkwijze</b> en <b>eisen aan het antwoord</b>. Wat je nog niet hebt ingevuld of niet weet, zet het kompas erin als iets waar de AI naar mag vragen. Er gaat niets naar een andere dienst: de omzetting gebeurt hier, in de pagina.</p></details>`;
   const velden = ["cluster","fase","doel","geprobeerd","vraag"];
   const lees = () => { const n = {...s}; velden.forEach(v => n[v] = $("#vs-"+v).value); return n; };
   const render = () => {
@@ -1991,8 +2046,11 @@ Groet,
       : `<b>Clusterlead${(MENSEN.find(m => m.cluster && m.cluster === n.cluster) || mijnLead()) ? ": " + esc((MENSEN.find(m => m.cluster && m.cluster === n.cluster) || mijnLead()).naam) : ""}</b> ${esc(ROL.lead)}`;
     const route = staat.voor === "ai" && staat.opt;
     let wacht = false, aangevuld = false, verouderd = false;
-    $("#optflow").hidden = !route;
+    $("#optflow").hidden = true; $("#optnoot").hidden = !route;
     if (route){
+      txt = enhancedVersie(n, fase, cluster);
+    }
+    if (false){
       const basis = txt, opdr = CONFIG.optimizerGpt ? verbeterOpdrachtGpt(basis) : verbeterOpdracht(basis); staat.laatsteBasis = basis;
       const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het tekstvak van het nieuwe gesprek en verstuur."; vst.textContent = "";
       kopieerBijOpenen($("#v-gpt"), opdr, vst, vMelding);
@@ -2033,7 +2091,7 @@ Groet,
     if (route && wacht) tips.push(["i","Is het tekstvak in ChatGPT leeg? Dat klopt. Je verbeteropdracht is bij het openen gekopieerd: plak hem erin en verstuur."]);
     if (route && verouderd) tips.push(["p","Je vraag is veranderd, daarom is de vorige verbeterde prompt weggehaald. Laat je nieuwe vraag opnieuw verbeteren in stap 1."]);
     if (route && aangevuld) tips.push(["i","In de verbeterde versie ontbrak de afspraak dat AI geen eindproduct voor je maakt. Die staat er nu onderaan bij."]);
-    if (route && !wacht && !verouderd) tips.push(["g","Je vraag gebruikt nu de verbeterde prompt."]);
+    if (route) tips.push(["g","Je prompt staat nu in de opbouw van de Prompt Optimizer: duidelijke rol, context, jouw situatie, werkwijze en eisen aan het antwoord."]);
     $("#tips").innerHTML = tips.map(([c,t])=>`<div><span class="${c}">${({g:"Goed", w:"Tip", i:"Daarna", p:"Let op"})[c]}</span><span>${esc(t)}</span></div>`).join("");
   };
   velden.forEach(v => $("#vs-"+v).addEventListener("input", () => { if (s.vorigeVraag && ["doel","geprobeerd","vraag"].includes(v)){ s.vorigeVraag = false; const el = $("#vorige"); if (el) el.hidden = true; } render(); }));
