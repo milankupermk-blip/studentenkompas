@@ -118,12 +118,12 @@ app.addEventListener("click", onthoudFocus, true);
 /* Sneltoetsen: / zet de cursor in het zoekveld, Escape sluit film of welkomstscherm */
 document.addEventListener("keydown", e => {
   if (e.key === "Escape"){
-    if (!$("#film").hidden) sluitFilm();
-    else if (!$("#welkom").hidden && !$("#welkom").classList.contains("weg")) sluitWelkom();
+    if ($("#film").open) return;   // het filmvenster sluit zichzelf
+    if (!$("#welkom").hidden && !$("#welkom").classList.contains("weg")) sluitWelkom();
     return;
   }
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || !$("#welkom").hidden || !$("#film").hidden) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || !$("#welkom").hidden || $("#film").open) return;
   e.preventDefault();
   const z = $("#zoek");
   if (z) z.focus(); else { staat.zoekFocus = true; location.hash = "home"; }
@@ -136,19 +136,19 @@ function achtergrond(uit){ ["zij","inhoud"].forEach(id => { const el = document.
 function openFilm(van){
   filmTerug = van || null;
   if (video.hidden){ video.hidden = false; $("#film-fout").hidden = true; video.load(); }   // na een fout opnieuw proberen
-  film.hidden = false; achtergrond(true); $("#welkom").inert = true;
+  if (film.showModal) film.showModal(); else film.setAttribute("open", "");
   $("#film-dicht").focus();
   const p = video.play(); if (p && p.catch) p.catch(() => {});
 }
-function sluitFilm(){
-  video.pause(); film.hidden = true;
-  $("#welkom").inert = false;
-  if ($("#welkom").hidden) achtergrond(false);
+function sluitFilm(){ if (film.close) film.close(); else { film.removeAttribute("open"); filmDicht(); } }
+function filmDicht(){
+  video.pause();
   if (filmTerug && filmTerug.focus) filmTerug.focus();
 }
 video.addEventListener("error", () => { video.hidden = true; $("#film-fout").hidden = false; });
 document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", () => openFilm(b)));
 $("#film-dicht").addEventListener("click", sluitFilm);
+film.addEventListener("close", filmDicht);   // ook na Escape, waar de focus ook staat
 film.addEventListener("click", e => { if (e.target === film) sluitFilm(); });
 
 /* Focus op de hoofdkop van de pagina: zo weet een schermlezer dat de pagina is gewisseld */
@@ -221,10 +221,10 @@ function naRoute(anim, oud){
   const doel = actief ? NAVHOEK[actief.dataset.nav] : 330;
   logoHoek += ((doel - logoHoek) % 360 + 360) % 360;
   const naald = document.getElementById("logonaald"); if (naald) naald.style.setProperty("--hoek", logoHoek + "deg");
-  if (actief && actief.scrollIntoView && innerWidth <= 1020) actief.scrollIntoView({block:"nearest", inline:"center"});
+  if (actief && innerWidth <= 1020){ const m = actief.parentElement; m.scrollLeft = actief.offsetLeft - m.offsetLeft - (m.clientWidth - actief.offsetWidth) / 2; }   // alleen het menu, niet de pagina
   if (anim){ app.classList.remove("binnen"); void app.offsetWidth; }
   app.classList.add("binnen");
   clearTimeout(binnenKlaar); binnenKlaar = setTimeout(() => app.classList.remove("binnen"), 900);
 }
-window.addEventListener("hashchange", e => { clearTimeout(draaiTimer); naRoute(true, hashVan(e.oldURL)); });
+window.addEventListener("hashchange", e => { clearTimeout(draaiTimer); if (film.open){ filmTerug = null; sluitFilm(); } naRoute(true, hashVan(e.oldURL)); });
 naRoute(false, "");

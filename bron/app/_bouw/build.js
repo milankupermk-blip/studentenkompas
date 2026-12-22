@@ -32,13 +32,12 @@ const lap = (van, naar, wat) => { if (js.includes(van)) js = js.split(van).join(
 lap('<span class="onbekend" aria-label="nog niet bekend">?</span>', '<span class="onbekend" aria-hidden="true">?</span><span class="sr">nog niet bekend</span>', 'rooster: onbekend');
 lap('<span class="er" aria-label="${esc(m.naam)} is er op ${d.toLowerCase()}"></span>', '<span class="er" aria-hidden="true"></span><span class="sr">aanwezig</span>', 'rooster: aanwezig');
 lap('<span class="niet" aria-label="niet aanwezig"></span>', '<span class="niet" aria-hidden="true"></span><span class="sr">afwezig</span>', 'rooster: afwezig');
-lap('<div id="uitkomst"></div>', '<div id="uitkomst" aria-live="polite"></div>', 'uitkomst voorlezen');
 
 const kop = `<title>Studentenkompas Green Office</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 `;
 const stijl = '<style>' + css + hier('skin.css') + '</style>\n';
 const lijf = hier('shell.html') + '\n<script>' + js + '</script>\n';
@@ -55,7 +54,7 @@ fs.writeFileSync(path.join(APP, 'Studentenkompas.html'), document_('', ''));
 
 const WEB = path.join(APP, 'web');
 fs.mkdirSync(WEB, { recursive: true });
-const pwaKop = '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D150E"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n';
+const pwaKop = '<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1D221C"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">\n';
 const pwaStaart = '<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});</' + 'script>\n';
 fs.writeFileSync(path.join(WEB, 'index.html'), document_(pwaKop, pwaStaart));
 for (const f of ['sw.js', 'manifest.webmanifest']) fs.copyFileSync(path.join(__dirname, f), path.join(WEB, f));

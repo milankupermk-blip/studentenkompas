@@ -10,10 +10,11 @@ function viewHome(){
       <p class="lead">Het kompas geeft je geen kant-en-klaar antwoord. Wel een richting, een eerste stap en bij wie je daarna terechtkunt.</p>
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="zoek" type="search" placeholder="Zoek: plan van aanpak, ziek, feedback" autocomplete="off" aria-label="Zoek in het kompas">
+        <input id="zoek" type="search" placeholder="Zoek op je vraag" autocomplete="off" aria-label="Zoek in het kompas">
         <kbd aria-hidden="true">/</kbd>
       </div>
-      <div id="zoekres" class="results" hidden></div>
+      <div id="zoekres" class="results" hidden></div><span class="sr" id="zoekstatus" role="status"></span>
+      <a class="heronood" href="#k-persoonlijk">Het gaat niet goed met mij <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="kompas" aria-hidden="true">
       ${kompasSvg()}

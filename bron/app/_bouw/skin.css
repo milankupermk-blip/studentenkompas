@@ -428,3 +428,61 @@ aside.ladder{border-radius:14px; box-shadow:none}
 @media (max-width:760px){
   .hero{border-radius:14px}
 }
+
+/* =========================================================
+   Testronde 22 december 2026: telefoon, toegankelijkheid, afwerking
+   ========================================================= */
+.film{width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; color:var(--op-nacht)}
+.film:not([open]){display:none}
+.film::backdrop{background:transparent}
+.welkom-in > small{opacity:1}
+::placeholder{color:var(--ink-2); opacity:1}
+.hero .search input::placeholder{color:var(--ink-2); opacity:1}
+.heronood{display:inline-block; margin-top:14px; padding-block:4px; font-size:14.5px; font-weight:600; color:var(--warn)}
+.poconfig summary::after{content:"+"; margin-left:auto; font-size:20px; font-weight:500; color:var(--groen)}
+.poconfig[open] summary::after{content:"\2212"}
+.poconfig{border-style:solid; border-width:1px; border-radius:12px; background:var(--surface)}
+.schakel{border-radius:12px} .schakel button{border-radius:9px}
+.subnav a{border-radius:9px} .hielp button{border-radius:9px}
+.hielp:focus{outline:none}
+.mensmeer{margin-top:6px}
+.mensmeer summary{display:inline-flex; align-items:center; min-height:32px; cursor:pointer; font-size:14px; font-weight:600; color:var(--groen-ink); text-decoration:underline; text-underline-offset:3px; list-style:none}
+.mensmeer summary::-webkit-details-marker{display:none}
+.mensmeer[open] summary{color:var(--ink-3)}
+.mensmeer .menswat{display:block; margin-top:8px; color:var(--ink); font-size:14px}
+.mensmeer .minder, .mensmeer[open] .meer{display:none} .mensmeer[open] .minder{display:inline}
+#app #uitkomst, .wijzerkaart, .praksectie, .uitkomst{scroll-margin-top:0}
+html{scroll-padding-top:20px}
+@media (max-width:1300px){ .mijn.compact{grid-template-columns:1fr} }
+@media (min-width:1021px) and (max-width:1200px){ .home .station b{font-size:12.5px} }
+@media (min-width:561px) and (max-width:1020px){
+  .zij nav.tabs a{padding-inline:9px}
+  .zij nav.tabs{padding-right:0; -webkit-mask-image:none; mask-image:none}
+}
+@media (min-width:561px) and (max-width:699px){
+  .zij nav.tabs{padding-right:28px; -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent)}
+}
+@media (min-width:561px) and (max-width:1020px) and (min-height:561px){ html{scroll-padding-top:136px} }
+@media (max-width:560px), (max-height:560px) and (max-width:1020px){
+  .zij{position:static}
+  html{scroll-padding-top:12px}
+}
+@media (max-width:560px){
+  .zij nav.tabs{-webkit-mask-image:none; mask-image:none; padding-right:0; gap:2px}
+  .zij nav.tabs a{padding:8px 2px; font-size:12.5px; min-height:44px}
+  .zij .brand{flex:1 1 0; min-width:0} .zij .brand strong{font-size:15px}
+  .protomeer{display:none}
+  .toolstrook span.balk{grid-column:1/-1 !important}
+}
+@media (max-width:360px){ .stations{grid-template-columns:1fr !important; gap:4px} .stations::before{display:none} .station{flex-direction:row; text-align:left; min-height:44px; gap:12px} .zij .brand strong{font-size:14px} .zij .brand svg{width:32px; height:32px} .filmknop{padding-right:9px} }
+@media (max-height:600px){
+  .bubbels{display:none} .welkom{overflow-y:auto}
+  .welkom-logo{width:64px; margin-bottom:0; border-radius:16px; padding:8px}
+  .welkom .acties{margin-top:10px} .welkom-in > small{margin-top:8px}
+}
+@media (pointer:coarse){
+  .chip, .subnav a, .schakel button, .hielp button, .filmknop, #wis, .mensmeer summary, .voorbeeldlabel button, .poconfig summary, .openin a, .heronood{min-height:44px}
+  .heronood{display:inline-flex; align-items:center; gap:6px}
+  .subnav a, .schakel button, .hielp button{display:inline-flex; align-items:center}
+  .kruim a, #voetfeedback a, .vastlinks a{display:inline-block; padding-block:12px}
+}

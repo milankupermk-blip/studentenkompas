@@ -34,13 +34,13 @@
   </div>
 </div>
 
-<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Introfilm Studentenkompas" hidden>
+<dialog class="film" id="film" aria-label="Introfilm Studentenkompas">
   <div class="film-in">
     <div class="film-balk"><b>Het Studentenkompas in een minuut</b><button type="button" class="film-dicht" id="film-dicht">Sluiten</button></div>
-    <video id="filmvideo" controls playsinline preload="none" src="intro.mp4"></video>
+    <video id="filmvideo" aria-label="Introfilm Studentenkompas" controls playsinline preload="none" src="intro.mp4"></video>
     <p class="film-fout" id="film-fout" hidden>De film kon niet laden. De rest van het kompas werkt gewoon.</p>
   </div>
-</div>
+</dialog>
 
 <aside class="zij" id="zij">
   <button type="button" class="skip" id="skip">Ga naar de inhoud</button>
@@ -74,7 +74,7 @@
 
 <div class="inhoud" id="inhoud">
   <div class="proto" id="protobalk" hidden>
-    <div class="wrap"><b>Prototype</b><span>Inhoud met het label <span class="tag" style="margin:0">checken</span> moet voor livegang nagekeken worden door de Green Office. Hulpmiddelen met een stippellijn hebben nog geen link; die met een pijltje openen de Green Office-app.</span></div>
+    <div class="wrap"><b>Prototype</b><span>Teksten met het label <span class="tag" style="margin:0">checken</span> kijkt de Green Office nog na. <span class="protomeer">Knoppen met &#8599; openen de Green Office-app; zoek het hulpmiddel daar op naam.</span></span></div>
   </div>
   <main class="wrap" id="app"></main>
   <footer class="voet">

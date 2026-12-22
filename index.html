@@ -4,8 +4,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0D150E"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1D221C"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{
   --paper:#F7F4F0; --surface:#FFFFFF; --ink:#1C1713; --ink-2:#7A6E66; --ink-3:#5E544D; --line:#E4DDD6;
@@ -846,6 +846,64 @@ aside.ladder{border-radius:14px; box-shadow:none}
 @media (max-width:760px){
   .hero{border-radius:14px}
 }
+
+/* =========================================================
+   Testronde 22 december 2026: telefoon, toegankelijkheid, afwerking
+   ========================================================= */
+.film{width:100%; height:100%; max-width:none; max-height:none; margin:0; border:0; color:var(--op-nacht)}
+.film:not([open]){display:none}
+.film::backdrop{background:transparent}
+.welkom-in > small{opacity:1}
+::placeholder{color:var(--ink-2); opacity:1}
+.hero .search input::placeholder{color:var(--ink-2); opacity:1}
+.heronood{display:inline-block; margin-top:14px; padding-block:4px; font-size:14.5px; font-weight:600; color:var(--warn)}
+.poconfig summary::after{content:"+"; margin-left:auto; font-size:20px; font-weight:500; color:var(--groen)}
+.poconfig[open] summary::after{content:"\2212"}
+.poconfig{border-style:solid; border-width:1px; border-radius:12px; background:var(--surface)}
+.schakel{border-radius:12px} .schakel button{border-radius:9px}
+.subnav a{border-radius:9px} .hielp button{border-radius:9px}
+.hielp:focus{outline:none}
+.mensmeer{margin-top:6px}
+.mensmeer summary{display:inline-flex; align-items:center; min-height:32px; cursor:pointer; font-size:14px; font-weight:600; color:var(--groen-ink); text-decoration:underline; text-underline-offset:3px; list-style:none}
+.mensmeer summary::-webkit-details-marker{display:none}
+.mensmeer[open] summary{color:var(--ink-3)}
+.mensmeer .menswat{display:block; margin-top:8px; color:var(--ink); font-size:14px}
+.mensmeer .minder, .mensmeer[open] .meer{display:none} .mensmeer[open] .minder{display:inline}
+#app #uitkomst, .wijzerkaart, .praksectie, .uitkomst{scroll-margin-top:0}
+html{scroll-padding-top:20px}
+@media (max-width:1300px){ .mijn.compact{grid-template-columns:1fr} }
+@media (min-width:1021px) and (max-width:1200px){ .home .station b{font-size:12.5px} }
+@media (min-width:561px) and (max-width:1020px){
+  .zij nav.tabs a{padding-inline:9px}
+  .zij nav.tabs{padding-right:0; -webkit-mask-image:none; mask-image:none}
+}
+@media (min-width:561px) and (max-width:699px){
+  .zij nav.tabs{padding-right:28px; -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 36px), transparent)}
+}
+@media (min-width:561px) and (max-width:1020px) and (min-height:561px){ html{scroll-padding-top:136px} }
+@media (max-width:560px), (max-height:560px) and (max-width:1020px){
+  .zij{position:static}
+  html{scroll-padding-top:12px}
+}
+@media (max-width:560px){
+  .zij nav.tabs{-webkit-mask-image:none; mask-image:none; padding-right:0; gap:2px}
+  .zij nav.tabs a{padding:8px 2px; font-size:12.5px; min-height:44px}
+  .zij .brand{flex:1 1 0; min-width:0} .zij .brand strong{font-size:15px}
+  .protomeer{display:none}
+  .toolstrook span.balk{grid-column:1/-1 !important}
+}
+@media (max-width:360px){ .stations{grid-template-columns:1fr !important; gap:4px} .stations::before{display:none} .station{flex-direction:row; text-align:left; min-height:44px; gap:12px} .zij .brand strong{font-size:14px} .zij .brand svg{width:32px; height:32px} .filmknop{padding-right:9px} }
+@media (max-height:600px){
+  .bubbels{display:none} .welkom{overflow-y:auto}
+  .welkom-logo{width:64px; margin-bottom:0; border-radius:16px; padding:8px}
+  .welkom .acties{margin-top:10px} .welkom-in > small{margin-top:8px}
+}
+@media (pointer:coarse){
+  .chip, .subnav a, .schakel button, .hielp button, .filmknop, #wis, .mensmeer summary, .voorbeeldlabel button, .poconfig summary, .openin a, .heronood{min-height:44px}
+  .heronood{display:inline-flex; align-items:center; gap:6px}
+  .subnav a, .schakel button, .hielp button{display:inline-flex; align-items:center}
+  .kruim a, #voetfeedback a, .vastlinks a{display:inline-block; padding-block:12px}
+}
 </style>
 </head><body>
 <div class="welkom" id="welkom" role="dialog" aria-modal="true" aria-labelledby="welkomkop" hidden>
@@ -884,13 +942,13 @@ aside.ladder{border-radius:14px; box-shadow:none}
   </div>
 </div>
 
-<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Introfilm Studentenkompas" hidden>
+<dialog class="film" id="film" aria-label="Introfilm Studentenkompas">
   <div class="film-in">
     <div class="film-balk"><b>Het Studentenkompas in een minuut</b><button type="button" class="film-dicht" id="film-dicht">Sluiten</button></div>
-    <video id="filmvideo" controls playsinline preload="none" src="intro.mp4"></video>
+    <video id="filmvideo" aria-label="Introfilm Studentenkompas" controls playsinline preload="none" src="intro.mp4"></video>
     <p class="film-fout" id="film-fout" hidden>De film kon niet laden. De rest van het kompas werkt gewoon.</p>
   </div>
-</div>
+</dialog>
 
 <aside class="zij" id="zij">
   <button type="button" class="skip" id="skip">Ga naar de inhoud</button>
@@ -924,7 +982,7 @@ aside.ladder{border-radius:14px; box-shadow:none}
 
 <div class="inhoud" id="inhoud">
   <div class="proto" id="protobalk" hidden>
-    <div class="wrap"><b>Prototype</b><span>Inhoud met het label <span class="tag" style="margin:0">checken</span> moet voor livegang nagekeken worden door de Green Office. Hulpmiddelen met een stippellijn hebben nog geen link; die met een pijltje openen de Green Office-app.</span></div>
+    <div class="wrap"><b>Prototype</b><span>Teksten met het label <span class="tag" style="margin:0">checken</span> kijkt de Green Office nog na. <span class="protomeer">Knoppen met &#8599; openen de Green Office-app; zoek het hulpmiddel daar op naam.</span></span></div>
   </div>
   <main class="wrap" id="app"></main>
   <footer class="voet">
@@ -965,13 +1023,13 @@ const CONFIG = {
    rol: functie of korte omschrijving; wat: waar iemand stagiairs mee helpt. Hier komt het korte stukje dat ieder zelf schrijft (zie CONFIG.wieTekstenBevestigd).
    dagen: welke dagen iemand op de Green Office werkt, bijvoorbeeld ["ma","di","do"]. Leeg = nog invullen. */
 const MENSEN = [
-  {id:"charlotte", naam:"Charlotte", rol:"Coördinator stagebegeleiding", wat:"Je aanspreekpunt voor je persoonlijke en professionele ontwikkeling, je leerproces en het verloop van je stage. Ze helpt je zien waar je staat, waar je tegenaan loopt en wat je volgende stap is. Ook als je te weinig uitdaging hebt, werkdruk ervaart, je grenzen lastig bewaakt of onzeker bent over hoe je het doet, kun je bij haar terecht. Daarnaast is ze er voor vragen over je opleiding, stage-eisen, beoordeling en de afstemming met school. Charlotte is een vertrouwelijk aanspreekpunt en meestal de praktijkopleider van mbo-stagiairs.", extra:"Afmelden: maandag t/m donderdag", dagen:["ma","di","wo","do"]},
-  {id:"fabian", naam:"Fabian", rol:"Hoofdcoördinator van de Green Office", wat:"Grondlegger van de Green Office. Weet hoe alles hier werkt en waarom; ga naar hem met vragen die je cluster niet kan beantwoorden. Fabian geeft je aan het begin van je stage toegang tot het intranet en is, net als Charlotte, een vertrouwelijk aanspreekpunt.", dagen:["di","wo","do"]},
-  {id:"sam-v", naam:"Sam Visser", rol:"Clusterlead communicatie", wat:["Je eerste aanspreekpunt als je in het cluster communicatie werkt: voor je dagelijkse werk, je deadlines en je aanpak. Samen stellen jullie elke week doelen en deadlines op.","Sam speelt ook een belangrijke rol bij projecten van Events en Onderwijs, en schuift aan bij die projectgroepen zodra er communicatie nodig is. Zo worden socialmediaberichten, communicatieplannen en andere communicatiemiddelen op tijd voorbereid en meegenomen in het project.","Drukwerk gaat altijd eerst langs Sam: je stuurt zelf geen bestanden of opdrachten naar de drukker. Ook alle socialmediaberichten en andere communicatie-uitingen van HAN Green Office worden eerst door Sam bekeken en goedgekeurd, voordat ze worden gepubliceerd of verspreid.","Je kunt bij Sam ook terecht voor gerichte hulp, bijvoorbeeld bij het opstellen van een communicatieplan, het ontwerpen van een spel of het maken van andere communicatiemiddelen voor een product, dienst of evenement.","Is Sam er niet en moet er iets naar de drukker of online worden gepost? Dan is Sara het volgende aanspreekpunt."], cluster:"Communicatie", dagen:["ma","di","wo","do"]},
-  {id:"sam-j", naam:"Sam Janssen", rol:"Clusterlead onderwijs", wat:["Je eerste aanspreekpunt als je in het cluster onderwijs werkt: voor je dagelijkse werk, je deadlines en je aanpak. Stelt elke week doelen en deadlines met je op.","Sam helpt je bij alle fysieke producten, van brainstorm tot en met ontwikkeling. Binnen onderwijs gaat het om spellen, trainingen, workshops, experiences, lesplannen en e-learnings. Sam is ook het eerste aanspreekpunt als er producten geleend of uitgedeeld moeten worden.","Ben je ORM-student? Dan kun je bij Sam ook terecht met vragen over je studie."], cluster:"Onderwijs", extra:"Afmelden: vrijdag", dagen:["di","wo","do","vr"]},
-  {id:"senna", naam:"Senna", rol:"Clusterlead events", wat:["Je eerste aanspreekpunt als je in het cluster events werkt: voor je dagelijkse werk, je deadlines en je aanpak. Stelt elke week doelen en deadlines met je op.","Senna helpt je bij het organiseren en uitvoeren van evenementen en denkt met je mee over de taakverdeling, de voorbereiding en de planning van een project.","Voor voorschotten en financiële aanvragen ga je naar Senna. Heb je geld nodig voor een aankoop of activiteit binnen je project? Bespreek dat dan eerst met hem en regel het niet zelf."], cluster:"Events", dagen:["ma","di","wo","do"]},
-  {id:"anouk", naam:"Anouk", rol:"Coördinator binnen de Green Office", wat:["Grondlegger van de Green Office. Kent de projecten, de afspraken en de mensen. Ga naar haar als je niet weet bij wie je binnen de HAN moet zijn.","Neem je contact op met een opleiding, docent of partner van de HAN? Overleg dan eerst met Anouk. Managers, directeuren en lectoren benader je pas na overleg met de vaste collega die bij die relatie hoort. Twijfel je, vraag het dan aan Anouk.","Voor uitnodigingen en promotie binnen de HAN ga je naar Anouk. Bij grote evenementen van de Green Office, zoals de Green Awards en het Zwaartepuntsymposium, is Anouk samen met Senna betrokken."], dagen:["ma","di","wo"]},
-  {id:"sara", naam:"Sara", rol:"Procescoördinator", wat:["Sara zorgt ervoor dat praktische en organisatorische processen binnen de Green Office goed verlopen. Je kunt bij haar terecht als je niet weet hoe iets geregeld moet worden, bij wie je moet zijn of wat de volgende stap is.","Ze organiseert trainingen, intervisies en de HGO-update, en regelt daarvoor onder andere de planning, de lokalen en de benodigdheden.","Wil je een afspraak met Fabian maken of verplaatsen? Dat loopt via Sara. Zij beheert zijn agenda en kan vaak ook helpen bepalen of je vraag echt bij Fabian hoort.","Je kunt bij haar ook terecht met vragen over de Impact Desk, dienstverlening en de praktische organisatie van je projecten, en voor een brainstormmoment of input.","Ze denkt mee over campagnes, posters, flyers en andere communicatie-uitingen. De uiteindelijke goedkeuring daarvan loopt via de clusterlead communicatie. Is die er niet en moet er iets naar de drukker of online? Dan is Sara het aanspreekpunt.","Sara werkt van dinsdag tot en met vrijdag."], dagen:["di","wo","do","vr"]}
+  {id:"charlotte", meer:"werkdruk, school en beoordeling", naam:"Charlotte", rol:"Coördinator stagebegeleiding", wat:["Je aanspreekpunt voor je persoonlijke en professionele ontwikkeling, je leerproces en het verloop van je stage. Ze helpt je zien waar je staat, waar je tegenaan loopt en wat je volgende stap is.","Ook als je te weinig uitdaging hebt, werkdruk ervaart, je grenzen lastig bewaakt of onzeker bent over hoe je het doet, kun je bij haar terecht. Daarnaast is ze er voor vragen over je opleiding, stage-eisen, beoordeling en de afstemming met school. Charlotte is een vertrouwelijk aanspreekpunt en meestal de praktijkopleider van mbo-stagiairs."], extra:"Afmelden: maandag t/m donderdag", dagen:["ma","di","wo","do"]},
+  {id:"fabian", naam:"Fabian", rol:"Hoofdcoördinator van de Green Office", wat:"Grondlegger van de Green Office. Weet hoe alles hier werkt en waarom; ga naar hem met vragen die je cluster niet kan beantwoorden. Een afspraak met Fabian maak je via Sara. Fabian geeft je aan het begin van je stage toegang tot het intranet en is, net als Charlotte, een vertrouwelijk aanspreekpunt.", dagen:["di","wo","do"]},
+  {id:"sam-v", meer:"drukwerk en social media", naam:"Sam Visser", rol:"Clusterlead communicatie", wat:["Je eerste aanspreekpunt als je in het cluster communicatie werkt: voor je dagelijkse werk, je deadlines en je aanpak. Samen stellen jullie elke week doelen en deadlines op.","Sam speelt ook een belangrijke rol bij projecten van Events en Onderwijs, en schuift aan bij die projectgroepen zodra er communicatie nodig is. Zo worden socialmediaberichten, communicatieplannen en andere communicatiemiddelen op tijd voorbereid en meegenomen in het project.","Drukwerk gaat altijd eerst langs Sam: je stuurt zelf geen bestanden of opdrachten naar de drukker. Ook alle socialmediaberichten en andere communicatie-uitingen van HAN Green Office worden eerst door Sam bekeken en goedgekeurd, voordat ze worden gepubliceerd of verspreid.","Je kunt bij Sam ook terecht voor gerichte hulp, bijvoorbeeld bij het opstellen van een communicatieplan, het ontwerpen van een spel of het maken van andere communicatiemiddelen voor een product, dienst of evenement.","Is Sam er niet en moet er iets naar de drukker of online worden gepost? Dan is Sara het volgende aanspreekpunt."], cluster:"Communicatie", dagen:["ma","di","wo","do"]},
+  {id:"sam-j", meer:"producten maken en lenen", naam:"Sam Janssen", rol:"Clusterlead onderwijs", wat:["Je eerste aanspreekpunt als je in het cluster onderwijs werkt: voor je dagelijkse werk, je deadlines en je aanpak. Stelt elke week doelen en deadlines met je op.","Sam helpt je bij alle fysieke producten, van brainstorm tot en met ontwikkeling. Binnen onderwijs gaat het om spellen, trainingen, workshops, experiences, lesplannen en e-learnings. Sam is ook het eerste aanspreekpunt als er producten geleend of uitgedeeld moeten worden.","Ben je ORM-student? Dan kun je bij Sam ook terecht met vragen over je studie."], cluster:"Onderwijs", extra:"Afmelden: vrijdag", dagen:["di","wo","do","vr"]},
+  {id:"senna", meer:"geld en evenementen", naam:"Senna", rol:"Clusterlead events", wat:["Je eerste aanspreekpunt als je in het cluster events werkt: voor je dagelijkse werk, je deadlines en je aanpak. Stelt elke week doelen en deadlines met je op.","Senna helpt je bij het organiseren en uitvoeren van evenementen en denkt met je mee over de taakverdeling, de voorbereiding en de planning van een project.","Voor voorschotten en financiële aanvragen ga je naar Senna. Heb je geld nodig voor een aankoop of activiteit binnen je project? Bespreek dat dan eerst met hem en regel het niet zelf."], cluster:"Events", dagen:["ma","di","wo","do"]},
+  {id:"anouk", meer:"contact binnen de HAN", naam:"Anouk", rol:"Coördinator binnen de Green Office", wat:["Grondlegger van de Green Office. Kent de projecten, de afspraken en de mensen. Ga naar haar als je niet weet bij wie je binnen de HAN moet zijn.","Neem je contact op met een opleiding, docent of partner van de HAN? Overleg dan eerst met Anouk. Managers, directeuren en lectoren benader je pas na overleg met de vaste collega die bij die relatie hoort. Twijfel je, vraag het dan aan Anouk.","Voor uitnodigingen en promotie binnen de HAN ga je naar Anouk. Bij grote evenementen van de Green Office, zoals de Green Awards en het Zwaartepuntsymposium, is Anouk samen met Senna betrokken."], dagen:["ma","di","wo"]},
+  {id:"sara", meer:"agenda, trainingen en regelen", naam:"Sara", rol:"Procescoördinator", wat:["Sara zorgt ervoor dat praktische en organisatorische processen binnen de Green Office goed verlopen. Je kunt bij haar terecht als je niet weet hoe iets geregeld moet worden, bij wie je moet zijn of wat de volgende stap is.","Ze organiseert trainingen, intervisies en de HGO-update, en regelt daarvoor onder andere de planning, de lokalen en de benodigdheden.","Wil je een afspraak met Fabian maken of verplaatsen? Dat loopt via Sara. Zij beheert zijn agenda en kan vaak ook helpen bepalen of je vraag echt bij Fabian hoort.","Je kunt bij haar ook terecht met vragen over de Impact Desk, dienstverlening en de praktische organisatie van je projecten, en voor een brainstormmoment of input.","Ze denkt mee over campagnes, posters, flyers en andere communicatie-uitingen. De uiteindelijke goedkeuring daarvan loopt via de clusterlead communicatie. Is die er niet en moet er iets naar de drukker of online? Dan is Sara het aanspreekpunt.","Sara werkt van dinsdag tot en met vrijdag."], dagen:["di","wo","do","vr"]}
 ];
 
 const BRONNEN = {
@@ -1027,13 +1085,13 @@ const vul = t => String(t).replace(/\{bordplek\}/g, BORDPLEK);
 const LADDER = [
   {id:"kompas", titel:"Kompas", tekst:"Zoek je knooppunt en zet de eerste stap. Reken op tien minuten.",
    actie:{tekst:"Kies een ander knooppunt dat beter past bij wat er speelt.", knop:"Naar de knooppunten", href:"#home"}},
-  {id:"collega", titel:"Medestagiairs en je cluster", tekst:"Vraag het in de stand-up of aan een stagiair die er langer zit. Vaak is het al eens opgelost.",
+  {id:"collega", titel:"Medestagiairs en je cluster", tekst:"Vraag het in de stand-up (het korte overleg over waar iedereen mee bezig is) of aan een stagiair die er langer zit. Vaak is het al eens opgelost.",
    actie:{tekst:"Vraag het vandaag in de stand-up of aan een medestagiair. Vertel wat je hier al geprobeerd hebt, dan kan de ander direct meedenken."}},
   {id:"ai", titel:"AI als sparringpartner", tekst:"Maak je vraag scherp met de Vraagscherper en plak hem in ChatGPT of Claude.",
    actie:{tekst:"Maak je vraag scherp en leg hem voor aan ChatGPT of Claude. AI stelt je eerst vragen en geeft geen kant-en-klaar antwoord.", knop:"Open de Vraagscherper voor AI", voor:"ai"}},
   {id:"begeleiding", titel:"Je stagebegeleider of clusterlead", tekst:"Neem je vraag mee en vertel wat je al geprobeerd hebt.", rollen:true},
-  {id:"mt", titel:"MT Green Office", tekst:"Het managementteam (MT). Zijn je clusterlead en Charlotte er niet, of kom je er samen niet uit? Ga dan naar een ander MT-lid, bijvoorbeeld Fabian, Anouk of een andere clusterlead.",
-   actie:{tekst:"Ga naar een ander lid van het MT, bijvoorbeeld Fabian, Anouk of een andere clusterlead. Loop even langs op kantoor, stuur een bericht via het intranet of mail. Zeg erbij wat je al met je clusterlead of Charlotte besproken hebt.", knop:"Maak een bericht", voor:"begeleider"}}
+  {id:"mt", titel:"MT Green Office", tekst:"Het managementteam (MT). Zijn je clusterlead en Charlotte er niet, of kom je er samen niet uit? Ga dan naar een ander MT-lid, bijvoorbeeld Sara, Fabian, Anouk of een andere clusterlead. Onder Praktisch zie je wie er vandaag is.",
+   actie:{tekst:"Ga naar een ander lid van het MT, bijvoorbeeld Sara, Fabian, Anouk of een andere clusterlead. Onder Praktisch zie je wie er vandaag is. Loop even langs op kantoor, stuur een bericht via het intranet of mail. Zeg erbij wat je al met je clusterlead of Charlotte besproken hebt.", knop:"Maak een bericht", voor:"mt"}}
 ];
 /* Wie waarvoor is. Staat op één plek, zodat hulpladder, Vraagscherper, Praktisch en Vragen hetzelfde zeggen. */
 const ROL = {
@@ -1155,9 +1213,9 @@ const UITKOMSTEN = {
     titel:"Pak zelf het volgende op",
     speelt:"Bij de Green Office krijg je weinig taken aangereikt. Er wordt verwacht dat je zelf ziet wat er moet gebeuren. In de eerste weken is dat lastig, omdat je nog niet overziet wat er speelt.",
     stappen:[
-      "Kijk samen met een medestagiair op de kanban van je cluster. Staat er iets zonder naam dat je kunt oppakken? Zet je naam erbij en noem het in de stand-up.",
+      "Kijk samen met een medestagiair op de kanban van je cluster (het bord met taken in Berichten). Staat er iets zonder naam dat je kunt oppakken? Zet je naam erbij en noem het in de stand-up.",
       "Wacht je op iemand? Loop even langs of stuur één bericht met wat je nodig hebt en wanneer. Werk intussen verder op een aanname en schrijf die op.",
-      "Staat er niets op het bord? Vraag je clusterlead: 'Ik heb deze week ruimte. Met wie kan ik meewerken?' Meelopen met een collega is ook werk, en je leert er het snelst van hoe het hier gaat."],
+      "Staat er niets op de kanban? Vraag je clusterlead: 'Ik heb deze week ruimte. Met wie kan ik meewerken?' Meelopen met een collega is ook werk, en je leert er het snelst van hoe het hier gaat."],
     gebruik:["clusterbord","scrum"], ladder:"begeleiding", wie:"lead"},
   "doen-teveel":{ vragen:["buiten","lastig"],
     titel:"Kies wat voorgaat en laat het bevestigen",
@@ -1170,10 +1228,10 @@ const UITKOMSTEN = {
     noot:"Komt er een nieuw verzoek bij? Antwoord met: 'Kan ik doen, dan schuift X. Is dat goed?'"},
   "doen-week":{ vragen:["morgen","lastig"],
     titel:"Maak je eigen weekdoel en laat het checken",
-    speelt:"In de trainingsweek heb je veel gehoord. Wat dat voor jouw week betekent, vult niemand voor je in. Dat is bewust: je werkt hier als collega, en collega's bepalen hun week zelf en stemmen die af.",
+    speelt:"In de trainingsweek heb je veel gehoord. Wat dat voor jouw week betekent, is nog niet altijd duidelijk. Maak daarom zelf een voorstel. Je clusterlead stelt daarna samen met jou de doelen en deadlines vast.",
     stappen:[
       "Schrijf op maandag drie dingen op die aan het eind van de week af moeten zijn. Maak ze klein en concreet: 'concept poster klaar voor feedback' in plaats van 'bezig met communicatie'.",
-      "Bespreek ze met je clusterlead; die stelt elke week doelen en deadlines met je op. Vraag er direct bij: 'Mis ik iets wat deze week belangrijk is voor het cluster?'",
+      "Bespreek ze met je clusterlead. Vraag er direct bij: 'Mis ik iets wat deze week belangrijk is voor het cluster?'",
       "Kijk op vrijdag samen met een medestagiair terug: wat is af, wat niet, en waarom? Dat is meteen materiaal voor je logboek of stageverslag."],
     gebruik:["bord","scrum","fase","el-scrum","el-deconstructie"], ladder:"begeleiding", wie:"lead"},
 
@@ -1219,14 +1277,14 @@ const UITKOMSTEN = {
       "Werk intussen verder met wat vaststaat, op een aanname die je opschrijft.",
       "Blijft een reactie te lang uit, of kun je niet verder? Bespreek het met Charlotte. Samen kies je een vervolgstap, bijvoorbeeld een herinneringsmail sturen of bellen."],
     gebruik:["werkboek","el-crm"], ladder:"begeleiding", wie:"begeleider",
-    noot:"Contact met opdrachtgevers en stakeholders loopt vooral via e-mail en, als dat past, telefonisch. Niet via WhatsApp."},
+    noot:"Contact met opdrachtgevers en andere betrokkenen loopt vooral via e-mail en, als dat past, telefonisch. Niet via WhatsApp."},
 
   "pva-start":{ vragen:["wieweet","aanname"],
     titel:"Vul het werkboek in, AI ordent daarna",
     speelt:"Een plan van aanpak voelt als een groot document. Het werkboek knipt het op in vragen. Jij levert de inhoud, AI zet het daarna in de vorm van een plan. Hoe uitgebreid je plan moet zijn, hangt af van je studiejaar en je opleiding: in je eerste jaar is het vaak eenvoudiger dan in je vierde.",
     stappen:[
       "Open het werkboek Plan van Aanpak en vul eerst de vragen in waar je het antwoord al op weet. Schrijf in je eigen woorden, steekwoorden mogen.",
-      "Loop de vragen die je niet kunt beantwoorden samen door met een medestagiair die zijn plan al af heeft, of met je opdrachtgever. Vaak is één gesprek genoeg.",
+      "Loop de vragen die je niet kunt beantwoorden samen door met een medestagiair die al een plan af heeft, of met je opdrachtgever. Vaak is één gesprek genoeg.",
       "Pas als het werkboek vol is: laat ChatGPT of Claude er een plan van aanpak van maken. Haal eerst namen en andere persoonsgegevens van je opdrachtgever en betrokkenen eruit. Lees het resultaat na en haal eruit wat niet klopt of wat AI erbij verzonnen heeft."],
     gebruik:["werkboek","scrum","el-deconstructie"], ladder:"begeleiding", wie:"begeleider",
     noot:"Mbo-stagiair in je 3e jaar? Het werkboek is gemaakt voor hbo. Kies bij dit knooppunt Ik ben mbo-stagiair, of kijk in je stagehandleiding welk format je school gebruikt."},
@@ -1235,10 +1293,10 @@ const UITKOMSTEN = {
     speelt:"Een plan zonder reactie blijft liggen, en jij weet niet of je kunt beginnen. Meestal komt dat door een open vraag als 'wil je er eens naar kijken?'",
     stappen:[
       "Vraag een kwartier om het plan samen door te lopen. Mondeling gaat vaak sneller dan per bericht.",
-      "Lukt dat niet? Stuur het dan met een concrete vraag: 'Kun je vóór donderdag laten weten of je akkoord bent met doel en planning? Zonder reactie start ik vrijdag volgens dit plan.'",
+      "Lukt dat niet? Stuur het dan met een concrete vraag: 'Kun je vóór donderdag laten weten of je akkoord bent met doel en planning? Tot die tijd werk ik aan de verkenning.'",
       "Begin intussen met wat vaststaat, zoals verkennen. Wacht niet stil."],
     gebruik:["werkboek"], ladder:"begeleiding", wie:"begeleider",
-    noot:"Twee keer gevraagd en nog geen reactie, of zijn je stagebegeleider en clusterlead er niet? Ga dan naar een ander lid van het MT, bijvoorbeeld Charlotte, Fabian of Anouk. Dan ligt het niet meer bij jou."},
+    noot:"Twee keer gevraagd en nog geen reactie, of zijn je stagebegeleider en clusterlead er niet? Ga dan naar een ander lid van het MT, bijvoorbeeld Charlotte, Fabian, Anouk of Sara. Dan ligt het niet meer bij jou."},
   "pva-planning":{ vragen:["keuze","zichtbaar"],
     titel:"Stuur bij en maak het zichtbaar",
     speelt:"Een planning die niet meer klopt is normaal. Het wordt een probleem als je doet alsof hij nog klopt.",
@@ -1254,7 +1312,7 @@ const UITKOMSTEN = {
       "Plan in je eerste week een gesprek met je praktijkopleider; meestal is dat Charlotte. Neem de stagehandleiding van school mee en loop samen de lijst hieronder langs.",
       "Zet samen je opdracht op papier: wat je maakt, voor wie, wanneer het af is en waaraan het moet voldoen. Koppel elk stuk werk aan een werkproces van je opleiding. Betrek je clusterlead erbij: die weet welk werk er in je cluster ligt. Zit je in je 3e jaar? Werk dit dan uit tot een plan van aanpak, in het format uit je stagehandleiding.",
       "Spreek met je praktijkopleider een vast weekmoment af om te laten zien wat je gedaan hebt, en laat je uren dan meteen aftekenen."],
-    lijst:{kop:"Wat er bij een mbo-stage bij komt kijken", items:[
+    lijst:{kop:"Wat er bij een mbo-stage komt kijken", items:[
       "Praktijkovereenkomst (POK): het contract tussen jou, je school en de Green Office. Je school levert hem aan. Begin pas als hij getekend is.",
       "Erkend leerbedrijf: je stageplek moet een erkend leerbedrijf zijn. De Green Office is dat voor verschillende mbo-opleidingen, waaronder opleidingen in marketing en communicatie en facilitair leidinggeven. Twijfel je of jouw opleiding erbij hoort? Vraag het Charlotte.",
       "Praktijkopleider: zo heet je stagebegeleider in mbo-taal. Bij de Green Office is dat meestal Charlotte, maar het kan ook iemand anders uit het MT zijn. Je praktijkopleider begeleidt je stage en geeft input voor je beoordeling. Voor je werk zelf ga je naar je clusterlead.",
@@ -1270,7 +1328,7 @@ const UITKOMSTEN = {
     stappen:[
       "Open Wie doet wat onder Praktisch. Daar staat wie waarvoor is en welke dagen iemand er is.",
       "Plan deze week drie kennismakingen van een kwartier met mensen buiten je eigen cluster. Vraag waar ze aan werken en waar ze hulp bij kunnen gebruiken.",
-      "Twijfel je bij wie je moet zijn? Vraag het je stagebegeleider. Die weet het meestal direct."],
+      "Weet je niet bij wie je moet zijn of hoe je iets regelt? Vraag het Sara. Zoek je iemand binnen de HAN, buiten de Green Office? Vraag het Anouk. Een afspraak met Fabian maak je via Sara."],
     gebruik:["praktisch"], ladder:"collega"},
   "hier-waar":{
     titel:"Zoek het één keer samen uit en leg het vast",
@@ -1295,7 +1353,7 @@ const UITKOMSTEN = {
     stappen:[
       "Probeer het eerst zelf verder te brengen met AI. De Vraagscherper maakt je vraag scherp.",
       "Kom je er dan niet uit? Ga naar een andere clusterlead.",
-      "Je kunt ook terecht bij Fabian, Anouk of een andere vaste medewerker. Onder Praktisch zie je wie er vandaag is."],
+      "Je kunt ook terecht bij Sara, Fabian, Anouk of een andere vaste medewerker. Onder Praktisch zie je wie er vandaag is."],
     gebruik:["scherper","praktisch"], ladder:"mt"},
 
   "hm-aanpak":{
@@ -1311,7 +1369,7 @@ const UITKOMSTEN = {
     speelt:"Je wilt iets maken, maar weet nog te weinig over de doelgroep of over wat er al bestaat. Wie nu al gaat maken, maakt het vaak twee keer.",
     stappen:[
       "Zoek uit wat er al is. Heeft de Green Office dit eerder gedaan? Vraag het in je cluster en zoek in de gedeelde map. Kijk ook wat er in onderzoek en vakliteratuur over je onderwerp bekend is.",
-      "Spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers, en de andere mensen die bij je opdracht betrokken zijn. Neem een medestagiair mee: één vraagt, één schrijft. Vraag naar wat ze nu doen, niet naar wat ze van je idee vinden. Wil je het gesprek opnemen? Vraag vooraf toestemming aan iedereen en leg uit waarvoor je de opname gebruikt.",
+      "Spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers, en de andere mensen die bij je opdracht betrokken zijn. Wil je een docent of opleiding benaderen? Overleg dan eerst met Anouk. Neem een medestagiair mee: één vraagt, één schrijft. Vraag naar wat ze nu doen, niet naar wat ze van je idee vinden. Wil je het gesprek opnemen? Vraag vooraf toestemming aan iedereen en leg uit waarvoor je de opname gebruikt.",
       "Kies één hulpmiddel uit de rubriek Verkennen en doe het binnen een dagdeel. Een ruwe eerste versie is genoeg."],
     gebruik:["tk-verkennen","keten","map","el-duurzaam"], ladder:"collega"},
   "hm-scherpstellen":{ vragen:["keuze","veilig"],
@@ -1357,18 +1415,18 @@ const UITKOMSTEN = {
     gebruik:["leiderschap"], ladder:"begeleiding", wie:"lead"},
   "sam-conflict":{
     titel:"Bespreek het, en haal hulp als dat niet lukt",
-    speelt:"Spanning onder tijdsdruk is normaal. Het wordt een probleem als het niet besproken wordt of persoonlijk wordt.",
+    speelt:"Spanning kan ontstaan, zeker als het druk is. Je moet je wel altijd veilig voelen. Daar begint dit antwoord mee.",
     stappen:[
-      "Zoek de ander op en benoem samen wat je ziet en wat het met het werk doet, zonder oordeel over de persoon.",
-      "Kom je er samen niet uit? Vraag je stagebegeleider of clusterlead om het gesprek samen met jullie te voeren.",
-      "Voelt het onveilig of gaat het over meer dan samenwerken? Sla de ladder over en ga direct naar Charlotte of Fabian, de vertrouwelijke aanspreekpunten van de Green Office, of naar iemand anders van het MT. Bij ongewenst gedrag kun je ook naar een vertrouwenspersoon van de HAN."],
+      "Voel je je onveilig, of gaat het om intimidatie, pesten of discriminatie? Ga dan niet eerst zelf in gesprek. Ga direct naar Charlotte of Fabian, de vertrouwelijke aanspreekpunten van de Green Office. Je kunt ook naar een vertrouwenspersoon van de HAN.",
+      "Speelt dat niet? Zoek de ander op en benoem samen wat je ziet en wat het met het werk doet, zonder oordeel over de persoon.",
+      "Kom je er samen niet uit? Vraag je stagebegeleider of clusterlead om het gesprek samen met jullie te voeren."],
     gebruik:["vertrouwenspersoon"], ladder:"begeleiding", wie:"begeleider"},
   "sam-begeleider":{
     titel:"Bespreek het met Charlotte of Fabian",
     speelt:"Het is belangrijk dat je je veilig en prettig voelt tijdens je stage. Loopt het niet met je clusterlead of je stagebegeleider zelf, dan kun je altijd bij iemand anders terecht. Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office.",
     stappen:[
-      "Heb je een probleem met je clusterlead? Bespreek het met Charlotte of Fabian.",
-      "Gaat het om Charlotte? Ga dan naar Fabian.",
+      "Heb je een probleem met je clusterlead of stagebegeleider? Bespreek het met Charlotte of Fabian.",
+      "Gaat het om Charlotte? Ga dan naar Fabian. Gaat het om Fabian? Ga dan naar Charlotte.",
       "Praat je liever met iemand buiten de Green Office? Dan kun je naar een vertrouwenspersoon van de HAN. Mbo-stagiairs kunnen ook naar de vertrouwenspersoon van hun eigen school."],
     gebruik:["vertrouwenspersoon","praktisch"], ladder:"mt"},
 
@@ -1385,7 +1443,7 @@ const UITKOMSTEN = {
     speelt:"AI gebruiken hoort bij het werk bij de Green Office. Je werkt hier met ChatGPT Plus en Claude Pro. De grens ligt bij wat je erin stopt, en bij of jouw eigen aandeel zichtbaar blijft. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert.",
     stappen:[
       "Zet geen persoonsgegevens of vertrouwelijke informatie in een AI-tool. De lijst hieronder laat zien wat daaronder valt.",
-      "Wil je een document uploaden waar namen in staan, zoals je werkboek? Haal die gegevens er eerst uit of maak ze anoniem. Check ook of modeltraining uit staat in de instellingen van de tool.",
+      "Wil je een document uploaden waar namen in staan, zoals je werkboek? Haal die gegevens er eerst uit of maak ze anoniem. Zet ook in de instellingen uit dat de tool van jouw gesprekken mag leren.",
       "Leg per stuk werk in drie regels vast wat jij deed, wat AI deed en wat je hebt nagekeken. Dat kun je in je stageverslag gebruiken. Check bij je opleiding welke regels die voor AI-gebruik heeft."],
     lijst:{kop:"Dit zet je niet in AI", items:[
       "Namen van opdrachtgevers en betrokkenen.",
@@ -1435,15 +1493,15 @@ const UITKOMSTEN = {
     stappen:[
       "Zoek in het kompas met je eigen woorden. Je vraag kan onder een ander knooppunt staan, of bij Vragen.",
       "Maak je vraag scherp met de Vraagscherper; dit knooppunt staat er al in. Leg hem daarna voor aan AI, of bespreek hem samen met een medestagiair.",
-      "Kom je er niet uit, neem hem dan mee naar je stagebegeleider. Laat daarna via het feedbackformulier weten welke vraag je miste, zodat hij in het kompas kan komen."],
+      "Kom je er niet uit, neem hem dan mee naar je stagebegeleider. Laat daarna via de feedbackpagina weten welke vraag je miste, zodat hij in het kompas kan komen."],
     ladder:"begeleiding", wie:"begeleider", anders:true},
 
   "persoonlijk":{
-    titel:"Hier hoef je de ladder niet af te lopen",
-    speelt:"Dit is geen vraag voor een kompas. Neem direct contact op met een mens.",
+    titel:"Je hoeft dit niet alleen op te lossen",
+    speelt:"Vervelend dat het niet goed gaat. Praat vandaag nog met iemand die je vertrouwt. Je hoeft niets voor te bereiden.",
     stappen:[
-      "Neem contact op met je stagebegeleider en zeg eerlijk hoe het gaat. Je hoeft geen oplossing mee te nemen. Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office; je kunt ook direct naar een van hen, of naar iemand anders van het MT.",
-      "Neem ook contact op met je stagedocent of studieloopbaanbegeleider. Die kan meedenken over je stage en je studie.",
+      "Kies iemand bij wie je je prettig voelt: Charlotte, Fabian of je stagebegeleider. Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office. Zeg bijvoorbeeld: 'Het gaat niet goed met me. Heb je vandaag tijd om te praten?'",
+      "Heeft het invloed op je stage of studie? Dan kun je ook je stagedocent of studieloopbaanbegeleider bellen of mailen. Dat hoeft niet meteen.",
       "Gaat het om ongewenst gedrag, zoals intimidatie, pesten of discriminatie? Dan kun je terecht bij een vertrouwenspersoon van de HAN. Die luistert, geeft advies en helpt je verder als je dat wilt."],
     noot:"Speelt er iets dat langer duurt, zoals ziekte, mantelzorg of geldzorgen? Een studentendecaan van je opleiding kan meedenken over wat er mogelijk is. Ben je mbo-stagiair? Dan kun je ook naar de vertrouwenspersoon of de ondersteuning van je eigen school; zij kennen jouw opleiding.",
     gebruik:["vertrouwenspersoon","decaan"], ladder:null, urgent:true}
@@ -1458,8 +1516,8 @@ const UITKOMSTEN = {
 const FASES = {
   landen:{naam:"Landen", kort:"de Green Office en je cluster leren kennen",
     herken:"Je eerste weken. De trainingsweek is voorbij en je kent de namen, maar hoe jouw werk eruitziet, moet nog vorm krijgen. In deze fase leer je de mensen, de clusters en de manier van werken kennen, en kom je uit bij een opdracht.",
-    doen:["Mensen leren kennen: plan kennismakingen van een kwartier, ook met mensen buiten je eigen cluster. Vraag waar iemand aan werkt en waar hij hulp bij kan gebruiken.",
-      "Je weg vinden: zoek samen met een medestagiair uit waar de kanban van je cluster, de gedeelde map en de huisstijl van je cluster staan, en zet de links bij elkaar.",
+    doen:["Mensen leren kennen: plan kennismakingen van een kwartier, ook met mensen buiten je eigen cluster. Vraag waar iemand aan werkt en waar je bij kunt helpen.",
+      "Je weg vinden: zoek samen met een medestagiair uit waar de kanban en de gedeelde map van je cluster staan, en waar de huisstijl staat, en zet de links bij elkaar.",
       "Meedraaien: doe mee in de stand-up, loop mee met een collega en pak kleine taken op van de kanban van je cluster.",
       "Je opdracht ophalen: vraag je clusterlead aan welke opdracht je gaat werken, voor wie die is en wie er verder bij betrokken zijn.",
       "De afspraken kennen: weet bij wie je je afmeldt, stem je werktijden af met je clusterlead en weet wanneer je je stagebegeleider spreekt."],
@@ -1467,7 +1525,7 @@ const FASES = {
     focus:"Mensen leren kennen, je weg vinden en zelf vragen stellen. Aan het eind van deze fase weet je aan welke opdracht je werkt, ook al is die nog niet scherp.",
     klaar:["Ik weet wie mijn stagebegeleider en clusterlead zijn, en wanneer ik ze spreek",
       "Ik weet hoe en bij wie ik me afmeld, en heb de nummers van Charlotte en Sam Janssen in mijn telefoon",
-      "Ik weet waar de kanban van je cluster, de gedeelde map en de huisstijl van mijn cluster staan",
+      "Ik weet waar ik de kanban en de gedeelde map van mijn cluster vind, en waar de huisstijl staat",
       "Ik heb mijn eigen kanban in Berichten opgezet",
       "Ik heb met minstens drie collega's kennisgemaakt en weet waar zij aan werken",
       "Ik heb in de stand-up verteld waar ik mee bezig ben",
@@ -1478,7 +1536,7 @@ const FASES = {
     uitkomsten:["doen-wachten","hier-wie","hier-afspraken"],
     mbo:{klaar:["Ik weet wie mijn praktijkopleider en clusterlead zijn, en wanneer ik ze spreek",
       "Ik weet hoe en bij wie ik me afmeld, en heb de nummers van Charlotte en Sam Janssen in mijn telefoon",
-      "Ik weet waar de kanban van je cluster, de gedeelde map en de huisstijl van mijn cluster staan",
+      "Ik weet waar ik de kanban en de gedeelde map van mijn cluster vind, en waar de huisstijl staat",
       "Ik heb mijn eigen kanban in Berichten opgezet",
       "Ik heb met minstens drie collega's kennisgemaakt en weet waar zij aan werken",
       "Ik heb in de stand-up verteld waar ik mee bezig ben",
@@ -1494,7 +1552,7 @@ const FASES = {
       "Plannen en akkoord vragen: maak een planning met ruimte voor tegenvallers en vraag je stagebegeleider en clusterlead om akkoord, met een datum."],
     normaal:"De opdracht verschuift nog terwijl je schrijft. Dat is geen falen: het plan is juist het moment om die keuzes vast te leggen. Hoe uitgebreid je plan moet zijn, hangt af van je studiejaar en je opleiding. In je eerste jaar is een plan van aanpak vaak eenvoudiger dan in je vierde. Kijk in je stagehandleiding wat jouw opleiding vraagt.",
     focus:"Je opdracht zo scherp krijgen dat je daarna zonder te vragen weet wat je volgende stap is, en dat iedereen die erbij betrokken is hetzelfde voor ogen heeft.",
-    klaar:["Ik kan mijn opdracht in twee zinnen uitleggen",
+    klaar:["Ik kan mijn opdracht in één zin uitleggen",
       "Ik weet wie de opdrachtgever is en wie beslist",
       "Ik weet wie er verder bij mijn opdracht betrokken zijn, en hoe ik ze bij mijn werk betrek",
       "Het werkboek is ingevuld in mijn eigen woorden",
@@ -1549,7 +1607,7 @@ const FASES = {
 
   verkennen:{naam:"Verkennen en kiezen", kort:"uitzoeken hoe het zit en kiezen wat je maakt",
     herken:"Je zoekt uit hoe het zit voordat je iets maakt. Met wat je ophaalt, bedenk je samen met anderen meerdere oplossingen en kies je er één, met een reden.",
-    doen:["De doelgroep leren kennen: spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers. Vraag naar wat ze nu doen en waar ze tegenaan lopen, niet naar wat ze van je idee vinden. Wil je een gesprek opnemen? Vraag vooraf toestemming aan iedereen.",
+    doen:["De doelgroep leren kennen: spreek zo veel mogelijk mensen uit de doelgroep, zoals studenten, docenten of bezoekers. Wil je een docent of opleiding benaderen? Overleg dan eerst met Anouk. Vraag naar wat ze nu doen en waar ze tegenaan lopen, niet naar wat ze van je idee vinden. Wil je een gesprek opnemen? Vraag vooraf toestemming aan iedereen.",
       "Betrokkenen in kaart brengen: wie hebben er nog meer met je opdracht te maken, en wat vinden zij belangrijk? Spreek ook hen, of laat ze weten waar je mee bezig bent.",
       "Uitzoeken wat er al is: wat heeft de Green Office hier eerder gedaan? Vraag het in je cluster en zoek in de gedeelde map.",
       "Literatuuronderzoek: wat is er in onderzoek, rapporten en vakliteratuur al bekend over je onderwerp en je doelgroep? Noteer je bronnen, dan kun je je keuze later onderbouwen.",
@@ -1577,6 +1635,7 @@ const FASES = {
       "Testen met de doelgroep: laat mensen je versie gebruiken en kijk wat ze doen. Vraag daarna wat ze missen.",
       "Betrokkenen meenemen: laat je opdrachtgever en de andere betrokkenen tussentijds zien wat er ligt, zodat er aan het eind geen verrassingen zijn.",
       "Aanpassen en vastleggen: schrijf op wat je verandert en waarom. Dat is ook materiaal voor je stageverslag.",
+      "Publiceren of drukken: laat communicatie-uitingen en drukwerk eerst goedkeuren door Sam Visser. Stuur zelf niets naar de drukker. Is Sam er niet? Ga dan naar Sara.",
       "Halverwege terugkijken: vergelijk je planning met wat er echt ligt, vraag feedback aan je stagebegeleider en clusterlead, en leg je leerdoelen naast je werk."],
     normaal:"Het gaat langzamer dan gepland en je twijfelt of het goed genoeg is. Laat eerder iets zien dan je prettig vindt: halve versies leveren de beste feedback op. Ook normaal: je planning klopt niet meer helemaal. Bijsturen is een vaardigheid en geen teken dat het misging.",
     focus:"Maken, laten zien, aanpassen. Liever drie rondes met een ruwe versie dan één ronde met een perfecte.",
@@ -1598,6 +1657,7 @@ const FASES = {
         "Testen met de doelgroep: laat mensen je versie gebruiken en kijk wat ze doen. Vraag daarna wat ze missen.",
         "Betrokkenen meenemen: laat je opdrachtgever en de andere betrokkenen tussentijds zien wat er ligt, zodat er aan het eind geen verrassingen zijn.",
         "Aanpassen en vastleggen: schrijf op wat je verandert en waarom.",
+        "Publiceren of drukken: laat communicatie-uitingen en drukwerk eerst goedkeuren door Sam Visser. Stuur zelf niets naar de drukker. Is Sam er niet? Ga dan naar Sara.",
         "Halverwege terugkijken: vergelijk je opdracht met wat er echt ligt, vraag feedback aan je praktijkopleider en clusterlead, en check welke werkprocessen je nog moet laten zien."],
       klaar:["Er ligt een eerste versie die iemand kan bekijken of gebruiken",
         "Ik heb die versie getest met mensen uit de doelgroep",
@@ -1621,7 +1681,7 @@ const FASES = {
       "School afronden: zorg dat je stagebegeleider weet wanneer het beoordelingsformulier ingevuld moet zijn, en lever op tijd in wat je opleiding vraagt."],
     normaal:"De tijd dringt en er komt nog van alles bij. Maak af wat er ligt in plaats van nieuwe dingen te beginnen. Het voelt soms alsof je product nog niet af is. Met een goede overdracht kan iemand anders verder waar jij stopt. Je HAN-medewerkersaccount en je HAN-pas stoppen op je laatste dag vanzelf; daar hoef je niets voor te doen.",
     focus:"Afmaken en zorgen dat je werk blijft bestaan als jij weg bent.",
-    klaar:["Mijn opdrachtgever weet wat hij krijgt en hoe hij ermee verder kan",
+    klaar:["Mijn opdrachtgever weet wat er klaar is en hoe het verder kan",
       "De andere betrokkenen weten wat er is opgeleverd en bij wie ze daarna terechtkunnen",
       "Ik heb mijn eindproduct gepresenteerd of laten zien",
       "Er ligt een overdracht: wat is af, wat is de volgende stap, waar staat alles",
@@ -1639,7 +1699,7 @@ const FASES = {
       "Eindgesprek: plan je eindgesprek met Charlotte. Je kijkt samen terug op je stage, je ervaringen en je ontwikkeling.",
         "Je bestanden opruimen: alles in de gedeelde map, met namen die een ander begrijpt.",
         "School afronden: zorg dat je uren compleet en afgetekend zijn en dat je praktijkopleider het beoordelingsformulier van school invult."],
-      klaar:["Mijn opdrachtgever weet wat hij krijgt en hoe hij ermee verder kan",
+      klaar:["Mijn opdrachtgever weet wat er klaar is en hoe het verder kan",
         "De andere betrokkenen weten wat er is opgeleverd en bij wie ze daarna terechtkunnen",
         "Ik heb mijn eindproduct gepresenteerd of laten zien",
         "Er ligt een overdracht: wat is af, wat is de volgende stap, waar staat alles",
@@ -1676,10 +1736,10 @@ const DESIGNTHINKING = {
 /* Hulpmiddelwijzer: wat moet je maken of doen, en welk hulpmiddel hoort erbij.
    TESTDATA. Vervangen zodra de lijst van de GO-toolkit er is. */
 const WIJZER = [
-  {taak:"Een event organiseren of een draaiboek maken", rubriek:"Aanpak", hulp:["scrum","t-stakeholder","el-crm"], tip:"Begin met wie er allemaal bij betrokken zijn en wat ieder nodig heeft. Knip het draaiboek daarna op in taken op de kanban."},
-  {taak:"Een lesopdracht of workshop voor docenten maken", rubriek:"Ontwikkelen", hulp:["t-gesprek","t-prototype","t-testen","el-onderwijs"], tip:"Spreek eerst een docent die het gaat gebruiken. Test daarna een proefversie van één onderdeel, niet de hele les."},
-  {taak:"Een onderwijsspel of game maken", rubriek:"Ontwikkelen", hulp:["t-brainstorm","t-prototype","t-testen","el-onderwijs"], tip:"Speel een papieren versie met drie mensen voordat je iets gaat vormgeven."},
-  {taak:"Een communicatiecampagne of social posts maken", rubriek:"Verkennen", hulp:["t-stakeholder","t-brainstorm","huisstijl"], tip:"Bepaal eerst voor wie de boodschap is en welk kanaal die persoon echt gebruikt."},
+  {taak:"Een event organiseren of een draaiboek maken", rubriek:"Aanpak", hulp:["scrum","t-stakeholder","el-crm"], tip:"Begin met wie er allemaal bij betrokken zijn en wat ieder nodig heeft. Knip het draaiboek daarna op in taken op de kanban. Heb je geld nodig voor een aankoop of activiteit? Bespreek het eerst met Senna en regel het niet zelf."},
+  {taak:"Een lesopdracht of workshop voor docenten maken", rubriek:"Ontwikkelen", hulp:["t-gesprek","t-prototype","t-testen","el-onderwijs"], tip:"Overleg eerst met Anouk welke docent je kunt benaderen. Spreek daarna een docent die het gaat gebruiken. Test dan een proefversie van één onderdeel, niet de hele les."},
+  {taak:"Een onderwijsspel of game maken", rubriek:"Ontwikkelen", hulp:["t-brainstorm","t-prototype","t-testen","el-onderwijs"], tip:"Speel een papieren versie met drie mensen voordat je iets gaat vormgeven. Heb je geld nodig voor een aankoop of activiteit? Bespreek het eerst met Senna en regel het niet zelf."},
+  {taak:"Een communicatiecampagne of social posts maken", rubriek:"Verkennen", hulp:["t-stakeholder","t-brainstorm","huisstijl"], tip:"Bepaal eerst voor wie de boodschap is en welk kanaal die persoon echt gebruikt. Laat alles goedkeuren door Sam Visser voordat je het plaatst, verspreidt of laat drukken. Is Sam er niet? Ga dan naar Sara."},
   {taak:"De doelgroep leren kennen", rubriek:"Verkennen", hulp:["t-interview","t-stakeholder"], tip:"Vraag naar wat mensen nu doen, niet naar wat ze van je idee vinden."},
   {taak:"Uitzoeken hoe een materiaal- of productstroom loopt", rubriek:"Verkennen", hulp:["keten","t-cemodellen","el-duurzaam"], tip:"Neem één concreet ding als voorbeeld, zoals de materialen van de duurzaamheidsweek, en volg het van begin tot eind."},
   {taak:"Kiezen wat ik precies ga maken", rubriek:"Scherpstellen", hulp:["t-probleem","t-brainstorm"], tip:"Schrijf je keuze op in één zin en leg twee of drie varianten voor aan je opdrachtgever."},
@@ -1715,14 +1775,15 @@ const AFSPRAKEN = [
     "De Green Office gebruikt een paar kanalen, elk met een eigen doel."],
    lijst:[
     "Intranet: interne communicatie, planning, ruimtes van de Green Office reserveren, het CRM, je 's ochtends melden, bestanden en notulen.",
-    "E-mail: documenten versturen, afspraken maken, vergaderingen plannen en contact met stakeholders en opdrachtgevers.",
+    "E-mail: documenten versturen, afspraken maken, vergaderingen plannen en contact met betrokkenen en opdrachtgevers.",
     "Teams: online vergaderingen.",
     "WhatsApp: praktische berichten rond de start van de trainingsweek.",
-    "Telefoon: dringende zaken waarbij je snel iemand nodig hebt."],
+    "Telefoon: dringende zaken waarbij je snel iemand nodig hebt.",
+    "Social media en drukwerk: altijd eerst langs Sam Visser. Is Sam er niet, dan ga je naar Sara."],
    na:[
-    "Signal wordt niet meer gebruikt. Contact met stakeholders en opdrachtgevers loopt vooral via e-mail en, als dat past, telefonisch. Niet via WhatsApp.",
+    "Signal wordt niet meer gebruikt. Contact met betrokkenen en opdrachtgevers loopt vooral via e-mail en, als dat past, telefonisch. Niet via WhatsApp.",
     "De vaste medewerkers reageren zo snel mogelijk, maar ze hebben ook afspraken en vrije dagen. Heb je iemand dringend nodig? Bel dan.",
-    "Leg contact met stakeholders binnen en buiten de HAN op tijd. Wacht niet tot je alle details weet. Dan hangt je planning niet af van een late reactie."]},
+    "Begin op tijd met contact leggen. Wil je een opleiding, docent of partner van de HAN benaderen? Overleg dan eerst met Anouk. Managers, directeuren en lectoren benader je pas na overleg met de vaste collega die bij die relatie hoort. Weet je niet wie dat is? Vraag het Anouk."]},
   {id:"afsluiten", titel:"Je stage afsluiten", vraag:"Hoe sluit ik mijn stage af?", a:[
     "Aan het eind van je stage schrijf je een overdracht. Daarin staat wat je gedaan hebt, wat het heeft opgeleverd, hoe het er nu voor staat en wat er nog moet gebeuren. Zo kunnen collega's of nieuwe stagiairs verder met je werk.",
     "Je hebt een eindgesprek met Charlotte. Jullie kijken terug op je stage, je ervaringen en je persoonlijke en professionele ontwikkeling.",
@@ -1734,14 +1795,19 @@ const FAQ = [
   {v:"Wie is mijn stagebegeleider?", a:["Dat kan iedereen uit het MT zijn: Charlotte, Fabian, Anouk, Sara of een van de clusterleads. Hoor je in je eerste week wie het is? Vul het dan in onder Praktisch, dan noemt het kompas je stagebegeleider voortaan bij naam. Charlotte is als coördinator stagebegeleiding voor elke stagiair het aanspreekpunt voor je ontwikkeling en het verloop van je stage, en ze is meestal de praktijkopleider van mbo-stagiairs."], bron:"praktisch"},
   {v:"Hoe meld ik me af als ik ziek of verhinderd ben?", a:["Dit zijn de vaste afspraken:"], afmelden:true, bron:"praktisch"},
   {v:"Bij wie kan ik terecht bij ongewenst gedrag?", a:["Bij Charlotte of Fabian: zij zijn de vertrouwelijke aanspreekpunten van de Green Office. Je kunt ook naar je stagebegeleider of iemand anders van het MT. Praat je liever met iemand buiten de Green Office? Dan kun je naar een vertrouwenspersoon van de HAN. Die luistert, geeft advies en helpt je verder als je dat wilt."], bron:"vertrouwenspersoon"},
-  {v:"Wat doe ik als ik niets te doen heb?", a:["Kijk samen met een medestagiair op de kanban van je cluster, of vraag je clusterlead met wie je kunt meewerken. Stil wachten valt meer op dan een vraag stellen."], naar:"doen-wachten"},
+  {v:"Wat doe ik als ik niets te doen heb?", a:["Kijk samen met een medestagiair op de kanban van je cluster, of vraag je clusterlead met wie je kunt meewerken. Een vraag stellen mag altijd."], naar:"doen-wachten"},
   {v:"Hoe zelfstandig moet ik werken?", a:["Steeds zelfstandiger. De training leiderschap gebruikt de trap van eigenaarschap: onzekerheid, afhankelijkheid, verantwoordelijkheid en eigenaarschap. In je eerste weken sta je vaak op de onderste treden. Dat is normaal. Het doel is dat je aan het eind van je stage zelf ziet wat er moet gebeuren en het oppakt."]},
-  {v:"Moet ik een plan van aanpak maken?", a:["Als hbo-stagiair wel: je vult het werkboek Plan van Aanpak in en laat AI er daarna een plan van maken. Hoe uitgebreid het moet zijn, hangt af van je studiejaar en je opleiding: in je eerste jaar is het vaak eenvoudiger dan in je vierde.", "Als mbo-stagiair hangt het af van je jaar. In je 2e jaar niet: je werkt aan een vaste opdracht met kaders. In je 3e jaar wel, volgens de eisen van je school; het werkboek van de Green Office is gemaakt voor hbo.", "Kies onder Waar sta ik welke stage je loopt, dan zie je de fases die bij jou horen."], bron:"werkboek"},
+  {v:"Moet ik een plan van aanpak maken?", zoek:"pva", a:["Als hbo-stagiair wel: je vult het werkboek Plan van Aanpak in en laat AI er daarna een plan van maken. Hoe uitgebreid het moet zijn, hangt af van je studiejaar en je opleiding: in je eerste jaar is het vaak eenvoudiger dan in je vierde.", "Als mbo-stagiair hangt het af van je jaar. In je 2e jaar niet: je werkt aan een vaste opdracht met kaders. In je 3e jaar wel, volgens de eisen van je school; het werkboek van de Green Office is gemaakt voor hbo.", "Kies onder Waar sta ik welke stage je loopt, dan zie je de fases die bij jou horen."], bron:"werkboek"},
   {v:"Mag AI mijn plan van aanpak schrijven?", a:["AI mag het ordenen en in de vorm zetten. De inhoud komt uit jouw werkboek. Lees het resultaat altijd na: AI vult gaten op met dingen die niet kloppen."], naar:"pva-start"},
-  {v:"Welke AI-tools mag ik gebruiken?", a:["De Green Office werkt met ChatGPT Plus en Claude Pro. Je kunt ze gebruiken als ondersteuning bij je werk; de Vraagscherper werkt met allebei.", "Zet er geen persoonsgegevens of vertrouwelijke informatie in: geen namen van opdrachtgevers en betrokkenen, adressen, telefoonnummers, e-mailadressen, andere informatie die naar een persoon te herleiden is, en geen vertrouwelijke documenten of gegevens van de organisatie.", "Wil je bijvoorbeeld een werkboek uploaden waar namen in staan? Haal die er eerst uit of maak ze anoniem. Check ook of modeltraining uit staat. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert."], naar:"ai-mag"},
-  {v:"Moet ik met een takenbord of kanban werken?", a:["Ja. Houd je eigen taken bij in een kanban in Berichten op het intranet: maak daar een chat voor jezelf aan en gebruik het tabblad Kanban. Taken die het cluster raken, zet je op de kanban van je cluster. Dan ziet iedereen wat je doet en kun je laten zien wat af is."], bron:"bord"},
+  {v:"Welke AI-tools mag ik gebruiken?", a:["De Green Office werkt met ChatGPT Plus en Claude Pro. Je kunt ze gebruiken als ondersteuning bij je werk; de Vraagscherper werkt met allebei.", "Zet er geen persoonsgegevens of vertrouwelijke informatie in: geen namen van opdrachtgevers en betrokkenen, adressen, telefoonnummers, e-mailadressen, andere informatie die naar een persoon te herleiden is, en geen vertrouwelijke documenten of gegevens van de organisatie.", "Wil je bijvoorbeeld een werkboek uploaden waar namen in staan? Haal die er eerst uit of maak ze anoniem. Zet ook in de instellingen uit dat de tool van jouw gesprekken mag leren. Je blijft zelf verantwoordelijk voor wat je deelt en voor de kwaliteit van wat je met AI oplevert."], naar:"ai-mag"},
+  {v:"Moet ik met een kanban werken?", a:["Ja. Een kanban is een bord met taken. Houd je eigen taken bij in Berichten op het intranet: maak daar een chat voor jezelf aan en gebruik het tabblad Kanban. Taken die het cluster raken, zet je op de kanban van je cluster. Dan ziet iedereen wat je doet en kun je laten zien wat af is."], bron:"bord"},
   {v:"Waar vind ik de GO-toolkit, het werkboek en de toolkit leiderschap?", a:["De knoppen in het kompas openen ze direct: de GO-toolkit springt naar het juiste hulpmiddel, het werkboek Plan van Aanpak download je als leeg Word-bestand en de toolkit leiderschap opent online. Ze staan ook in de Green Office-app, het intranet van de Green Office. Een paar hulpmiddelen hebben nog geen eigen pagina; die knoppen (met een pijltje) openen de app, en daar zoek je het hulpmiddel op naam."], bronnen:["tk-aanpak","werkboek","leiderschap"]},
   {v:"Welke e-learnings en trainingen zijn er?", a:["De Green Office heeft eigen e-learnings, die je zelf in je eigen tempo doet. Je vindt ze ook in de Green Office-app onder Learning. Kies wat past bij wat je nu doet."], bronnen:["el-scrum","el-deconstructie","el-ai","el-crm","el-duurzaam","el-onderwijs","leiderschap"]},
+  {v:"Mag ik zelf iets op social media zetten of laten drukken?", a:["Nee, dat gaat altijd eerst langs Sam Visser. Sam bekijkt alle berichten, posters, flyers en andere communicatie en moet ze eerst goedkeuren. Stuur zelf niets naar de drukker. Is Sam er niet? Ga dan naar Sara."], bron:"praktisch", zoek:"instagram linkedin facebook tiktok post posten plaatsen poster flyer drukwerk drukker printen goedkeuring"},
+  {v:"Ik heb geld nodig voor mijn project. Wat doe ik?", a:["Ga naar Senna, ook voor een voorschot. Bespreek het voordat je iets koopt en regel het niet zelf."], bron:"praktisch", zoek:"budget declareren declaratie voorschot aankoop kopen bestellen betalen bonnetje kosten"},
+  {v:"Mag ik zelf een docent, opleiding of lector benaderen?", a:["Overleg eerst met Anouk als je een opleiding, docent of partner van de HAN wilt benaderen. Managers, directeuren en lectoren benader je pas na overleg met de vaste collega die bij die relatie hoort. Twijfel je? Vraag het Anouk."], bron:"praktisch", zoek:"manager directeur partner contact mailen uitnodigen promotie"},
+  {v:"Iemand wil een product lenen. Bij wie moet ik zijn?", a:["Bij Sam Janssen. Dat geldt ook als er producten uitgedeeld moeten worden."], bron:"praktisch", zoek:"uitlenen lenen spel spellen uitdelen materiaal"},
+  {v:"Hoe maak ik een afspraak met Fabian?", a:["Via Sara. Zij beheert zijn agenda en kan meedenken of je vraag bij Fabian hoort."], bron:"praktisch", zoek:"agenda afspraak plannen verzetten"},
   {v:"Waar sla ik mijn werk op?", a:["In de gedeelde map van je cluster, vanaf dag één. Niet op je eigen laptop: dan is je werk weg als jouw stage afloopt."], bron:"map"},
   {v:"Wat doe ik als mijn opdracht halverwege verandert?", a:["Dat gebeurt vaak. Werk je planning bij met je clusterlead, laat de wijziging in je opdracht bevestigen en laat je stagebegeleider weten wat er verandert."], naar:"opdr-schuift"},
   {v:"Wie vult mijn beoordelingsformulier van school in?", a:["Elke opleiding heeft een eigen formulier, en dat lever je zelf aan. Geef het in je eerste weken aan je stagebegeleider (mbo-stagiairs aan hun praktijkopleider) en spreek samen af wie het invult en wanneer."], naar:"school-beoordeling"},
@@ -1750,9 +1816,9 @@ const FAQ = [
   {v:"Welke clusters zijn er?", a:["Communicatie, onderwijs en events. De clusterleads zijn Sam Visser (communicatie), Sam Janssen (onderwijs) en Senna (events). Samen met Fabian, Charlotte, Anouk en Sara vormen zij het MT van de Green Office."], bron:"praktisch"},
   {v:"Wanneer zijn de stand-ups?", a:["De dagen, tijden, plek en afspraken over aanwezigheid worden nog intern afgestemd. Zodra dat rond is, staat het hier. Vraag het tot die tijd aan je clusterlead."], checken:true},
   ...AFSPRAKEN.map(x => ({v:x.vraag, a:x.a, lijst:x.lijst, na:x.na, deel:x.id})),
-  {v:"Wie kan ik benaderen bij trede 5 van de hulpladder?", a:["Trede 5 is het managementteam (MT) van de Green Office. Je hebt een eigen clusterlead en je kunt bij Charlotte terecht. Zijn zij er niet, of kom je er samen niet uit? Dan ga je naar een ander lid van het MT, bijvoorbeeld Fabian, Anouk of een andere clusterlead.", "Loop bij diegene langs op kantoor, stuur een bericht via het intranet of mail."], bron:"praktisch"},
-  {v:"Wat als ik een probleem heb met mijn stagebegeleider of clusterlead?", a:["Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office. Heb je een probleem met je clusterlead? Bespreek het met Charlotte of Fabian. Gaat het om Charlotte? Ga dan naar Fabian.", "Het is belangrijk dat je je veilig en prettig voelt tijdens je stage, en dat je weet dat je ook bij iemand anders terechtkunt."], naar:"sam-begeleider"},
-  {v:"Wat doe ik als mijn begeleiders er niet zijn?", a:["Je hoeft niet te wachten tot Charlotte en je clusterlead terug zijn. Probeer het eerst met AI. Kom je er dan niet uit, ga dan naar een andere clusterlead. Je kunt ook terecht bij Fabian, Anouk of een andere vaste medewerker. De Green Office werkt als één team: iedereen kan elkaar helpen."], naar:"hier-afwezig"},
+  {v:"Wie kan ik benaderen bij trede 5 van de hulpladder?", a:["Trede 5 is het managementteam (MT) van de Green Office. Je hebt een eigen clusterlead en je kunt bij Charlotte terecht. Zijn zij er niet, of kom je er samen niet uit? Dan ga je naar een ander lid van het MT, bijvoorbeeld Sara, Fabian, Anouk of een andere clusterlead. Onder Praktisch zie je wie er vandaag is.", "Loop bij diegene langs op kantoor, stuur een bericht via het intranet of mail."], bron:"praktisch"},
+  {v:"Wat als ik een probleem heb met mijn stagebegeleider of clusterlead?", a:["Charlotte en Fabian zijn de vertrouwelijke aanspreekpunten van de Green Office. Heb je een probleem met je clusterlead of stagebegeleider? Bespreek het met Charlotte of Fabian. Gaat het om Charlotte? Ga dan naar Fabian. Gaat het om Fabian? Ga dan naar Charlotte.", "Het is belangrijk dat je je veilig en prettig voelt tijdens je stage, en dat je weet dat je ook bij iemand anders terechtkunt."], naar:"sam-begeleider"},
+  {v:"Wat doe ik als mijn begeleiders er niet zijn?", a:["Je hoeft niet te wachten tot Charlotte en je clusterlead terug zijn. Probeer het eerst met AI. Kom je er dan niet uit, ga dan naar een andere clusterlead. Je kunt ook terecht bij Sara, Fabian, Anouk of een andere vaste medewerker. De Green Office werkt als één team: iedereen kan elkaar helpen."], naar:"hier-afwezig"},
   {v:"Wat doe ik als ik een fout maak of een deadline niet haal?", a:["Fouten maken hoort bij leren. Ga je een deadline waarschijnlijk niet halen? Zeg het zo vroeg mogelijk tegen je clusterlead, niet pas als de deadline voorbij is. Heb je een fout gemaakt? Bespreek het met Charlotte. Niemand verwacht dat alles goed gaat, wel dat je verantwoordelijkheid neemt en het op tijd laat weten."], naar:"doen-fout"},
   {v:"Wat doe ik als mijn opdrachtgever niet reageert?", a:["Geef je opdrachtgever genoeg tijd. Hoe lang je wacht, hangt af van hoe dringend je vraag is en van je planning. Blijft een reactie te lang uit, of kun je niet verder? Bespreek het met Charlotte. Samen kies je een vervolgstap, bijvoorbeeld een herinneringsmail of bellen."], naar:"opdr-stil"},
   {v:"Wat zijn de afspraken rond interviews en testen?", a:["Wil je een interview of een test opnemen? Vraag vooraf toestemming aan alle deelnemers. Leg uit waarom je de opname maakt en waarvoor je hem gebruikt. Geeft iemand geen toestemming, dan neem je niet op.", "Ga zorgvuldig om met wat je in interviews en testen ophaalt. Zet het niet met namen in een AI-tool."], naar:"hm-verkennen"},
@@ -1945,11 +2011,21 @@ const VASTE_AFSPRAKEN = "Vaste afspraken, niet aanpassen: je bent mijn sparringp
 const $ = s => document.querySelector(s);
 const app = $("#app");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Bewaart in deze browser. Is de opslag geblokkeerd, dan onthoudt het kompas het zolang de pagina open is.
+// Een waarde van het verkeerde soort (kapotte of oude opslag) telt niet mee.
+const geheugen = {};
 const opslag = {
-  get(k, d){ try{ const v = localStorage.getItem("studentenkompas-go:"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem("studentenkompas-go:"+k, JSON.stringify(v)); }catch(e){} }
+  get(k, d){
+    let x;
+    try { const v = localStorage.getItem("studentenkompas-go:"+k); if (v === null) return k in geheugen && geheugen[k] !== null ? geheugen[k] : d; x = JSON.parse(v); }
+    catch(e){ return k in geheugen && geheugen[k] !== null ? geheugen[k] : d; }
+    if (d === null || d === undefined) return x;
+    return x !== null && typeof x === typeof d && Array.isArray(x) === Array.isArray(d) ? x : d;
+  },
+  set(k, v){ geheugen[k] = v; try{ localStorage.setItem("studentenkompas-go:"+k, JSON.stringify(v)); delete geheugen[k]; }catch(e){} }
 };
-const staat = { keuze:{}, scherp: opslag.get("scherp", null), voor: opslag.get("voor", "ai"), opt: opslag.get("opt", false), verbeterd: opslag.get("verbeterd", {tekst:"", basis:""}) };
+try { localStorage.removeItem("studentenkompas-go:verbeterd"); } catch(e){}   // rest van de oude plakstap
+const staat = { keuze:{}, scherp: opslag.get("scherp", null), voor: opslag.get("voor", "ai"), opt: opslag.get("opt", false) };
 const knoopVan = uitId => KNOOPPUNTEN.find(k => (k.opties||[]).some(o => o.naar === uitId)) || (uitId === "persoonlijk" ? NOOD : null);
 const tag = on => (on && CONFIG.prototype) ? '<span class="tag">checken</span>' : "";
 const faseIds = Object.keys(FASES);
@@ -1962,10 +2038,12 @@ const isMbo = () => staat.niveau !== "hbo";
 staat.model = opslag.get("model", "toolkit") === "dt" ? "dt" : "toolkit";
 // Fase met de mbo-invulling eroverheen als de stagiair mbo koos
 // Jouw mensen: zelf gekozen stagebegeleider, clusterlead volgt uit je cluster
-staat.mijn = opslag.get("mijn", {cluster:"", begeleider:""});
+staat.mijn = {cluster:"", begeleider:"", ...opslag.get("mijn", {})};
 const persoon = id => MENSEN.find(m => m.id === id) || null;
 const mijnBeg = () => persoon(staat.mijn.begeleider || (isMbo() ? CONFIG.praktijkopleider : ""));
 const mijnLead = () => MENSEN.find(m => m.cluster && m.cluster === staat.mijn.cluster) || null;
+// De clusterlead bij een ingevulde Vraagscherper: koos je daar zelf een cluster (of "weet ik niet"), dan telt die keuze
+const leadVoor = n => MENSEN.find(m => m.cluster && m.cluster === n.cluster) || (n.clusterZelf ? null : mijnLead());
 const metNaam = (label, p) => p ? label + " (" + p.naam + ")" : label;
 function mijnHtml(compact){
   const lead = mijnLead(), mbo = isMbo(), po = persoon(CONFIG.praktijkopleider);
@@ -1984,20 +2062,44 @@ function mijnHtml(compact){
 function bindMijn(root, opnieuw){
   root.querySelectorAll("[data-mijn]").forEach(el => el.addEventListener("change", () => {
     if (el.dataset.mijn === "niveau"){ staat.niveau = geldigNiveau(el.value); opslag.set("niveau", staat.niveau); IDX = null; }
-    else { staat.mijn[el.dataset.mijn] = el.value; opslag.set("mijn", staat.mijn); }
+    else {
+      staat.mijn[el.dataset.mijn] = el.value; opslag.set("mijn", staat.mijn);
+      if (el.dataset.mijn === "cluster" && staat.scherp){ staat.scherp = {...staat.scherp, cluster:el.value, clusterZelf:false}; opslag.set("scherp", staat.scherp); }
+    }
     if (opnieuw) opnieuw();
   }));
 }
-const faseInfo = id => { const f = FASES[id]; if (!f) return null; if (!isMbo()) return f; return {...f, ...(f.mbo || {}), ...(staat.niveau === "mbo3" && f.mbo3 ? f.mbo3 : {}), isMbo:true}; };
+// Mbo: zelfde fases, met eigen woorden waar dat nodig is
+FASES.landen.mbo.doen = FASES.landen.doen.map(t => t.replace("stagebegeleider", "praktijkopleider"));
+const mbo2Tekst = {   // begin van de hbo-regel: wat een stagiair in het 2e jaar leest
+  "Literatuuronderzoek:": "Informatie zoeken: zoek op wat er al bekend is over je onderwerp. Vraag je clusterlead waar je kunt beginnen.",
+  "Brainstormen:": "Ideeën bedenken: bedenk samen met een medestagiair een paar ideeën die binnen je opdracht passen.",
+  "Kiezen:": "Kiezen: bedenk binnen je opdracht twee manieren om het aan te pakken. Bespreek met je clusterlead welke het beste past.",
+  "Ik heb literatuuronderzoek": "Ik heb opgezocht wat er al bekend is over mijn onderwerp",
+  "Ik heb samen met anderen gebrainstormd": "Ik heb samen met een medestagiair ideeën bedacht",
+  "Ik heb twee of drie opties": "Ik heb twee manieren bedacht om mijn opdracht aan te pakken",
+  "Mijn opdrachtgever en ik": "Ik heb met mijn clusterlead gekozen welke manier het beste past, en weet waarom",
+  "Kiezen zonder je opdrachtgever": "Kiezen zonder je clusterlead"
+};
+const voorMbo2 = l => l.map(t => { const k = Object.keys(mbo2Tekst).find(k => t.startsWith(k)); return k ? mbo2Tekst[k] : t; });
+FASES.verkennen.mbo2 = {
+  herken:"Je zoekt uit hoe het zit voordat je iets maakt. Daarna kies je hoe je je opdracht aanpakt, binnen de kaders die je hebt gekregen.",
+  doen: voorMbo2(FASES.verkennen.doen), klaar: voorMbo2(FASES.verkennen.klaar), valkuil: voorMbo2(FASES.verkennen.valkuil),
+  normaal: FASES.verkennen.normaal.replace("met je opdrachtgever af", "met je clusterlead af"),
+  focus:"Mensen spreken, informatie zoeken en kiezen hoe je je opdracht aanpakt."
+};
+const faseInfo = id => { const f = FASES[id]; if (!f) return null; if (!isMbo()) return f; return {...f, ...(f.mbo || {}), ...(f[staat.niveau] || {}), isMbo:true}; };
 
 if (CONFIG.prototype) $("#protobalk").hidden = false;
 $("#voetfeedback").innerHTML = `<a href="#feedback">Mis je iets in het kompas? Geef feedback</a>`;
 
 const vragenHtml = ids => `<ul class="vragen">${ids.map(k => DOORVRAGEN[k] ? `<li><span>${esc(DOORVRAGEN[k])}</span></li>` : "").join("")}</ul>`;
 function kopieerKnop(knop, tekst, el){
+  const st = document.createElement("span"); st.className = "sr"; st.setAttribute("role", "status"); knop.after(st);
+  const zeg = t => { knop.textContent = t; st.textContent = t; };
   knop.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(tekst()); knop.textContent = "Gekopieerd"; }
-    catch(err){ const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); knop.textContent = "Tekst geselecteerd. Kopieer hem nu zelf."; }
+    try { await navigator.clipboard.writeText(tekst()); zeg("Gekopieerd"); }
+    catch(err){ const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); zeg("Tekst geselecteerd. Kopieer hem nu zelf."); }
     setTimeout(() => knop.textContent = "Kopieer", 3500);
   });
 }
@@ -2015,14 +2117,27 @@ function kopieNu(tekst){
     return ok;
   } catch(err){ return false; }
 }
-function kopieerBijOpenen(link, tekst, status, melding, toon){
+// Herkent mailadressen, telefoonnummers (ook met spaties of +31) en studentnummers. Bedragen in euro tellen niet mee.
+function persoonsgegevens(t){
+  t = String(t);
+  const z = t.replace(/(?:€|eur)\s*\d[\d.,]*|\d[\d.,]*\s*(?:euro?\b|€)/gi, " ").replace(/\b\d{1,2}[.:]\d{2}\s*(?:-|–|tot|uur)\s*(?:\d{1,2}[.:]\d{2})?/g, " ").replace(/\b\d{1,2}[-\/. ]\d{1,2}[-\/. ]20\d{2}\b/g, " x ");
+  return /[^\s@]+\s?(?:@|\[at\]|\(at\))\s?[^\s@]+\.[a-z]{2,}/i.test(t)
+    || /(?:^|[^\d])(?:(?:\+\d{2}|00\d{2}|31(?=\s?6))(?:[\s.\-–\/()]{0,3}\d){8,11}|0(?:[\s.\-–\/()]{0,3}\d){9})(?!\d)/.test(z.replace(/\(0\)/g, ""))
+    || /\bs\d{6,8}\b/i.test(z) || /\b\d{6,7}\b(?!\s*[a-z]{2})/i.test(z);
+}
+function kopieerBijOpenen(link, tekst, status, melding, toon, let_op){
   // De dienst opent altijd leeg: de prompt staat nooit in het webadres. Bij de klik wordt hij gekopieerd.
   // Lukt kopiëren niet, dan opent er niets: de stagiair blijft hier en kan de tekst zelf kopiëren.
   // toon: het element waarin de tekst al zichtbaar staat (wordt dan geselecteerd). Zonder toon komt de tekst in een eigen vak.
   const basis = link.href.split("?")[0], naam = basis.includes("claude.ai") ? "Claude" : "ChatGPT";
-  link.href = basis;
+  link.href = basis; link.dataset.zeker = "";
   const vangnet = tekstje => '<a href="' + esc(basis) + '" target="_blank" rel="noopener">' + tekstje + '</a>';
   link.onclick = (e) => {
+    if (let_op && !link.dataset.zeker){   // eerst waarschuwen, pas bij een tweede klik kopiëren
+      e.preventDefault(); link.dataset.zeker = "1";
+      if (status) status.textContent = "Nog niet gekopieerd: er lijken persoonsgegevens in te staan. Haal ze eerst weg. Klopt dat niet? Klik dan nog een keer op " + naam + ".";
+      return;
+    }
     if (kopieNu(tekst)){
       if (status) status.innerHTML = esc(melding) + " Opent er niets? " + vangnet("Open " + naam + " via deze link") + " en plak je tekst daar.";
       return;
@@ -2107,14 +2222,14 @@ function afmeldHtml(){
   const mark = t => esc(t).replace(/\[([^\]]+)\]/g, '<span class="invullen">[$1]</span>');
   const regel = t => { const d = t.indexOf(": "); const r = t.slice(d+2); return `<li><b>${esc(t.slice(0,d))}</b> ${mark(r.charAt(0).toUpperCase() + r.slice(1))}</li>`; };
   const dag = ["zo","ma","di","wo","do","vr","za"][new Date().getDay()];
-  const nuD = new Date(), [uu, mm] = String(AFMELDEN.tijd).split(/[.:]/).map(Number);
+  const nuD = new Date(), [uu, mm] = (String(AFMELDEN.tijd).match(/\d+/g) || []).map(Number);
   const telaat = nuD.getHours() * 60 + nuD.getMinutes() >= (uu || 8) * 60 + (mm || 0);
   let werkdag = !!AFMELDEN.bij[dag], welke = werkdag ? dag : "ma", label = werkdag ? "Vandaag" : "Maandag";
   if (werkdag && telaat){ const morgen = ["zo","ma","di","wo","do","vr","za"][(nuD.getDay() + 1) % 7]; if (AFMELDEN.bij[morgen]){ welke = morgen; label = "Morgen"; } else { welke = "ma"; label = "Maandag"; } }
   const p = persoon(AFMELDEN.bij[welke]);
   const nu = p ? `<p class="vandaag"><b>${label}</b> meld je je af bij <b>${esc(p.naam)}</b>, vóór ${esc(AFMELDEN.tijd)}. Dat doe je telefonisch.</p>` : "";
   return `${nu}<ul class="lijst">${AFMELDEN.regels.map(regel).join("")}</ul>
-    ${AFMELDEN.tips && AFMELDEN.tips.length ? `<h4 class="tipkop">Handig om te weten</h4><ul class="lijst">${AFMELDEN.tips.map(regel).join("")}</ul>` : ""}`;
+    ${AFMELDEN.tips && AFMELDEN.tips.length ? `<h4 class="tipkop" role="heading" aria-level="3">Handig om te weten</h4><ul class="lijst">${AFMELDEN.tips.map(regel).join("")}</ul>` : ""}`;
 }
 
 /* Bij Verkennen en kiezen en Maken en testen: GO-toolkit of Design Thinking */
@@ -2122,7 +2237,7 @@ function werkwijzeHtml(actief){
   const dt = staat.model === "dt";
   const hier = DESIGNTHINKING.fases.filter(d => d.fase === actief);
   return `<div class="blok breed werkwijze">
-    <div class="werkkop"><h3>Werkwijze in je project</h3>
+    <div class="werkkop"><h3 role="heading" aria-level="2">Werkwijze in je project</h3>
       <div class="schakel" role="group" aria-label="Werkwijze">
         <button type="button" data-model="toolkit" aria-pressed="${!dt}">GO-toolkit</button>
         <button type="button" data-model="dt" aria-pressed="${dt}">Design Thinking</button>
@@ -2145,8 +2260,8 @@ function niveauHtml(){
   const n = staat.niveau;
   const uitleg = {
     hbo:`Je maakt een plan van aanpak met het werkboek. Hoe uitgebreid dat moet zijn, hangt af van je studiejaar en je opleiding. Mbo-stagiair? Kies je jaar, dan zie je de fases die bij jouw stage horen.`,
-    mbo2:`In je 2e jaar maak je <b>geen plan van aanpak</b>. Je werkt aan een vaste opdracht met kaders. Fase 2 laat zien wat er bij een mbo-stage bij komt kijken: praktijkovereenkomst, begeleiders, werkprocessen en uren. <a href="#k-pva" data-keuze="pva-mbo">Lees de mbo-route</a>`,
-    mbo3:`In je 3e jaar maak je <b>wel een plan van aanpak</b>, volgens de eisen van je school. Fase 2 laat zien wat erin hoort en wat er verder bij een mbo-stage bij komt kijken: praktijkovereenkomst, begeleiders, werkprocessen en uren. <a href="#k-pva" data-keuze="pva-mbo">Lees de mbo-route</a>`
+    mbo2:`In je 2e jaar maak je <b>geen plan van aanpak</b>. Je werkt aan een vaste opdracht met kaders. Fase 2 laat zien wat er bij een mbo-stage komt kijken: praktijkovereenkomst, begeleiders, werkprocessen en uren. <a href="#k-pva" data-keuze="pva-mbo">Lees de mbo-route</a>`,
+    mbo3:`In je 3e jaar maak je <b>wel een plan van aanpak</b>, volgens de eisen van je school. Fase 2 laat zien wat erin hoort en wat er verder bij een mbo-stage komt kijken: praktijkovereenkomst, begeleiders, werkprocessen en uren. <a href="#k-pva" data-keuze="pva-mbo">Lees de mbo-route</a>`
   };
   return `<div class="niveau${isMbo() ? " mbo" : ""}">
     <span class="label">Welke stage loop je?</span>
@@ -2169,7 +2284,7 @@ function volgendeTredeHtml(u){
   if (!u.ladder){
     const beg = mijnBeg();
     return `<div class="eyebrow">Je volgende stap</div>
-      <p style="margin:6px 0 0">Neem vandaag nog contact op met ${esc(metNaam("je stagebegeleider", beg))} of een van de andere mensen hierboven. Je hoeft niet eerst iets uit te zoeken of op te lossen.</p>`;
+      <p style="margin:6px 0 0">Neem vandaag nog contact op met ${esc(metNaam(isMbo() ? "je praktijkopleider" : "je stagebegeleider", beg))} of een van de andere mensen hierboven. Je hoeft niet eerst iets uit te zoeken of op te lossen.</p>`;
   }
   const doel = Math.max(0, LADDER.findIndex(l => l.id === u.ladder));
   const l = {...LADDER[doel]};
@@ -2200,10 +2315,11 @@ function viewHome(){
       <p class="lead">Het kompas geeft je geen kant-en-klaar antwoord. Wel een richting, een eerste stap en bij wie je daarna terechtkunt.</p>
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="13" y1="13" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <input id="zoek" type="search" placeholder="Zoek: plan van aanpak, ziek, feedback" autocomplete="off" aria-label="Zoek in het kompas">
+        <input id="zoek" type="search" placeholder="Zoek op je vraag" autocomplete="off" aria-label="Zoek in het kompas">
         <kbd aria-hidden="true">/</kbd>
       </div>
-      <div id="zoekres" class="results" hidden></div>
+      <div id="zoekres" class="results" hidden></div><span class="sr" id="zoekstatus" role="status"></span>
+      <a class="heronood" href="#k-persoonlijk">Het gaat niet goed met mij <span aria-hidden="true">&rarr;</span></a>
     </div>
     <div class="kompas" aria-hidden="true">
       ${kompasSvg()}
@@ -2247,35 +2363,82 @@ function viewHome(){
   bindMijn(app, () => { const y = scrollY; viewHome(); scrollTo(0, y); });
   const inp = $("#zoek"), res = $("#zoekres");
   if (staat.zoekFocus){ staat.zoekFocus = false; setTimeout(() => inp.focus(), 0); }
-  inp.addEventListener("input", () => zoek(inp.value, res));
+  inp.addEventListener("input", () => zoek(inp.value, res)); zoekToetsen(inp, res);
+  if (staat.zoekTerm){ inp.value = staat.zoekTerm; zoek(inp.value, res); }
 }
 
 function zoekIndex(){
   const idx = [];
   KNOOPPUNTEN.forEach(k => idx.push({t:k.titel, s:"Ik loop vast · knooppunt", h:"#k-"+k.id, txt:(k.titel+" "+k.sub+" "+(k.opties||[]).map(o=>o.label).join(" "))}));
-  Object.entries(UITKOMSTEN).filter(([id]) => id !== "anders").forEach(([id,u]) => { const k = knoopVan(id); idx.push({t:u.titel, s:"Ik loop vast · "+(k?k.titel:""), h:"#k-"+(k?k.id:"persoonlijk"), keuze:[k&&k.id,id], txt:vul([u.titel,u.speelt,...u.stappen].join(" "))}); });
-  idx.push({t:"Afmelden bij ziekte of als je verhinderd bent", s:"Praktisch · vaste afspraken", h:"#praktisch-afmelden", extra:"afmelden", txt:"afmelden afmeldt ziekmelden ziekmelding ziekgemeld telefoonnummer telefoonnummers ziek ziekte verhinderd verzuim beter melden bellen telefonisch vrij vrije dag verlof tentamen terugkomdag afwezig naar huis "+AFMELDEN.regels.join(" ")});
+  Object.entries(UITKOMSTEN).filter(([id]) => id !== "anders" && !(staat.niveau === "mbo2" && /^pva-(?!mbo)/.test(id))).forEach(([id,u]) => { const k = knoopVan(id); idx.push({t:u.titel, s:"Ik loop vast · "+(k?k.titel:""), h:"#k-"+(k?k.id:"persoonlijk"), keuze:[k&&k.id,id], txt:vul([u.titel,u.speelt,...u.stappen].join(" "))+(id === "persoonlijk" ? " "+NOOD.titel+" "+NOOD.sub+" stress burn-out overspannen paniek angst eenzaam somber depressief verdrietig prive huilen mentaal gepest pesten ongelukkig ik voel me niet goed ik zit er doorheen burn out hulp" : /^sam-(conflict|begeleider)$/.test(id) ? " ruzie conflict spanning gepest" : "")}); });
+  idx.push({t:"Afmelden bij ziekte of als je verhinderd bent", s:"Praktisch · vaste afspraken", h:"#praktisch-afmelden", extra:"afmelden", txt:"afmelden afmeldt ziekmelden ziekmelding ziekgemeld telefoonnummer telefoonnummers ziek ziekte verhinderd verzuim beter melden bellen telefonisch vrij vrije dag verlof vakantie tentamen terugkomdag afwezig naar huis "+AFMELDEN.regels.join(" ")});
   idx.push({t:"Wie doet wat bij de Green Office", s:"Praktisch · wie doet wat", h:"#praktisch-wie", txt:"wie doet wat mt stagebegeleider clusterlead coördinator "+MENSEN.map(m=>m.naam+" "+m.rol+" "+[].concat(m.wat||"").join(" ")).join(" ")});
+  idx.push({t:"Maak je vraag scherp", s:"Vraagscherper", h:"#scherper", txt:"vraagscherper vraag scherp prompt bericht stagebegeleider clusterlead ai chatgpt claude optimaliseer"});
   idx.push({t:"Wie is er wanneer", s:"Praktisch · rooster", h:"#praktisch-rooster", txt:"rooster dagen aanwezig wanneer werkt welke dag maandag dinsdag woensdag donderdag vrijdag"});
   idx.push({t:"Mijn vraag staat er niet tussen", s:"Feedback op het kompas", h:"#feedback", txt:"mijn vraag staat er niet tussen ontbreekt mis ik niet gevonden"});
   idx.push({t:"Feedback geven op het kompas", s:"Feedback", h:"#feedback", txt:"feedback mis je iets klopt niet verbeteren tip idee suggestie formulier mijn vraag staat er niet tussen ontbreekt ontbreken"});
   if (CONFIG.takenbord === "kompas") idx.push({t:"Je eigen takenbord", s:"Praktisch · takenbord", h:"#praktisch-bord", txt:"takenbord bord taken kanban planning stand-up overzicht"});
-  AFSPRAKEN.forEach(x => idx.push({t:x.titel, s:"Praktisch · vaste afspraken", h:"#praktisch-"+x.id, txt:[x.titel, x.vraag, ...x.a, ...(x.lijst||[]), ...(x.na||[])].join(" ") + (x.id === "toegang" ? " stagevergoeding geld betaald reiskosten ov inloggen intranet han-pas" : x.id === "kanalen" ? " teams whatsapp mail signal bellen bereiken reactie" : x.id === "werktijden" ? " pauze lunch uren thuis kantoor" : "")}));
-  FAQ.filter(f => !f.deel).forEach(f => { const i = FAQ.indexOf(f); idx.push({t:f.v, s:"Vragen · veelgestelde vraag", h:"#faq-"+i, txt:f.v+" "+vul(f.a.join(" "))+" "+(f.lijst||[]).join(" ")+" "+(f.na||[]).join(" ")+(f.afmelden ? " "+AFMELDEN.regels.join(" ") : "")}); });
+  AFSPRAKEN.forEach(x => idx.push({t:x.titel, s:"Praktisch · vaste afspraken", h:"#praktisch-"+x.id, txt:[x.titel, x.vraag, ...x.a, ...(x.lijst||[]), ...(x.na||[])].join(" ") + (x.id === "toegang" ? " stagevergoeding salaris loon geld betaald reiskosten ov inloggen wachtwoord wifi intranet han-pas" : x.id === "kanalen" ? " teams whatsapp mail signal bellen bereiken reactie" : x.id === "werktijden" ? " pauze lunch uren thuis kantoor" : "")}));
+  FAQ.filter(f => !f.deel).forEach(f => { const i = FAQ.indexOf(f); idx.push({t:f.v, s:"Vragen · veelgestelde vraag", h:"#faq-"+i, txt:f.v+" "+vul(f.a.join(" "))+" "+(f.lijst||[]).join(" ")+" "+(f.na||[]).join(" ")+(f.afmelden ? " "+AFMELDEN.regels.join(" ") : ""), k:f.zoek || ""}); });
   WIJZER.forEach((w,i) => idx.push({t:w.taak, s:"Hulpmiddelen · hulpmiddelwijzer", h:"#wijzer-"+i, txt:w.taak+" "+w.tip+" "+w.hulp.map(h=>BRONNEN[h]?BRONNEN[h].label:"").join(" ")}));
   DESIGNTHINKING.fases.forEach(d => idx.push({t:d.naam+" ("+d.nl+")", s:"Waar sta ik · Design Thinking · "+faseInfo(d.fase).naam, h:"#fase-"+d.fase, txt:"design thinking edipt "+d.naam+" "+d.nl+" "+d.tekst+" "+d.klaar}));
   faseIds.forEach(id => { const f = faseInfo(id); idx.push({t:f.naam, s:"Waar sta ik · stagefase", h:"#fase-"+id, txt:[f.naam,f.kort,f.herken,f.normaal,...(f.doen||[]),...f.klaar,...f.valkuil].join(" ")}); });
   return idx;
 }
 let IDX = null;
+// Zelfde schrijfwijze aan beide kanten: kleine letters, zonder accenten en streepjes
+const plat = t => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[-\u2010-\u2015']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+// Hooguit één typfout: een letter te veel, te weinig, anders of omgewisseld
+function bijna(a, b){
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+const STOP = new Set("ik je jij me mij mijn we wij er te het de een is ben zijn was moet moeten hoe wat waar wie wanneer dan dat dit die van voor met op in om aan en of ook al nog als kan mag heb hebben word wordt naar bij zo zit".split(" "));
+// Trefwoorden tellen net zo zwaar als de titel. Sleutel: de link of de uitkomst.
+const TREFWOORD = {
+  "#praktisch-wie":MENSEN.map(m => m.naam).join(" ") + " team mt collega collegas orm",
+  "#praktisch-rooster":"rooster aanwezig vrijdag maandag",
+  "#praktisch-werktijden":"uren werkuren werktijd beginnen begint laat pauze lunch thuis",
+  "#praktisch-toegang":"wachtwoord wifi account laptop pas geld salaris loon vergoeding",
+  "#praktisch-kanalen":"mail mailen appen whatsapp teams intranet bellen",
+  "#scherper":"prompt prompts chatgpt claude ai optimizer vraagscherper",
+  "doen-teveel":"druk drukte werkdruk veel werk taken", "hier-waar":"logo huisstijl bestanden map kanban", "sam-conflict":"ruzie conflict"
+};
+// Wie zich slecht voelt, krijgt hulp altijd bovenaan
+const NOODZIN = /voel (me|mij)|niet (zo )?(goed|lekker) met (me|mij)|doorheen|burn ?out|stress|overspann|paniek|angst|(^| )bang( |$)|somber|depress|eenza|(^| )huil|zelfmoord|suicid|(^| )dood|niet meer leven|trek het niet|gepest|pesten|intimid|discrimin|onveilig/;
+function zoekHits(q){
+  if (!IDX){ IDX = zoekIndex(); IDX.forEach(r => { r.k = r.k || TREFWOORD[r.h] || TREFWOORD[(r.keuze || [])[1]] || ""; r.p = plat(r.txt + " " + r.t + " " + r.k); r.w = new Set(r.p.split(" ")); r.wt = new Set(plat(r.t + " " + r.k).split(" ")); }); }
+  const alle = plat(q).split(" ").filter(w => w.length > 1), inhoud = alle.filter(w => !STOP.has(w)), woorden = inhoud.length ? inhoud : alle;
+  if (!woorden.length) return null;
+  const punt = (w, lijst, ruim) => {
+    if (lijst.has(w)) return 4;
+    let p = 0;
+    for (const x of lijst){
+      if (w.length > 3 && x.startsWith(w)) return 2;
+      if (w.length > 4 && x.includes(w)) p = 1;
+      if (ruim && w.length > 4 && !p && (bijna(w, x) || (x.length > w.length + 1 && bijna(w, x.slice(0, w.length))))) p = 1;
+    }
+    return p;
+  };
+  const ronde = ruim => {
+    const m = IDX.map(r => woorden.map(w => punt(w, r.w, ruim)));
+    const gewicht = woorden.map((w, j) => Math.log(1 + IDX.length / (1 + m.filter(x => x[j]).length)));
+    return IDX.map((r, i) => ({r, n: m[i].filter(Boolean).length, sc: woorden.reduce((s, w, j) => s + (m[i][j] ? (m[i][j] + 2 * punt(w, r.wt, ruim)) * gewicht[j] : 0), 0)}))
+      .filter(x => x.n && x.n >= Math.ceil(woorden.length / 2)).sort((a,b) => b.n - a.n || b.sc - a.sc);
+  };
+  let l = ronde(false); if (!l.length) l = ronde(true);
+  if (NOODZIN.test(plat(q))){ const h = IDX.find(r => r.h === "#k-persoonlijk"); if (h) l = [{r:h}, ...l.filter(x => x.r !== h)]; }
+  return l.slice(0, 6);
+}
 function zoek(q, res){
-  q = q.trim().toLowerCase();
-  if (q.length < 2){ res.hidden = true; return; }
-  IDX = IDX || zoekIndex();
-  const woorden = q.split(/\s+/).filter(w=>w.length>1);
-  const hits = IDX.map(r => { const t = r.txt.toLowerCase(); let sc = 0; woorden.forEach(w => { if(t.includes(w)) sc += 1 + (r.t.toLowerCase().includes(w)?2:0); }); return {r,sc}; })
-    .filter(x => x.sc >= woorden.length).sort((a,b)=>b.sc-a.sc).slice(0,6);
+  const st = $("#zoekstatus"), zeg = t => { if (st) st.textContent = t; };
+  staat.zoekTerm = q;
+  const hits = q.trim().length < 2 ? null : zoekHits(q);
+  if (!hits){ res.hidden = true; res.innerHTML = ""; zeg(""); return; }
   res.hidden = false;
+  zeg(hits.length ? hits.length + (hits.length === 1 ? " resultaat" : " resultaten") : "Niets gevonden");
   res.innerHTML = hits.length
     ? hits.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.r.t)}<small>${esc(x.r.s)}</small></button>${x.r.extra === "afmelden" ? `<div class="zoekextra">${afmeldHtml()}</div>` : ""}`).join("")
     : `<div class="leeg">Niets gevonden. Kies hieronder het knooppunt dat het dichtst in de buurt komt, of gebruik de Vraagscherper. Mis je dit in het kompas? <a href="#feedback">Laat het weten</a>.</div>`;
@@ -2285,32 +2448,45 @@ function zoek(q, res){
     location.hash = r.h.slice(1);
   }));
 }
+// Enter opent het eerste resultaat, de pijlen lopen door de lijst
+function zoekToetsen(inp, res){
+  inp.addEventListener("keydown", e => {
+    const eerste = !res.hidden && res.querySelector("button"); if (!eerste) return;
+    if (e.key === "Enter"){ e.preventDefault(); eerste.click(); }
+    if (e.key === "ArrowDown"){ e.preventDefault(); eerste.focus(); }
+  });
+  res.addEventListener("keydown", e => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const l = [...res.querySelectorAll("button")], i = l.indexOf(document.activeElement); if (i < 0) return;
+    e.preventDefault(); (e.key === "ArrowDown" ? l[i + 1] || l[i] : l[i - 1] || inp).focus();
+  });
+}
 
 function viewKnoop(id){
   let k = KNOOPPUNTEN.find(x=>x.id===id) || (id==="persoonlijk" ? NOOD : null);
-  if (!k){ return viewHome(); }
+  if (!k){ history.replaceState(null, "", "#home"); return viewHome(); }
   if (id === "pva" && staat.niveau === "mbo2") k = {...k, sub:"In je 2e jaar maak je geen plan van aanpak. Wel zet je je opdracht en de afspraken met school op papier.", opties:k.opties.filter(o => o.naar === "pva-mbo")};
   const opties = k.opties ? [...k.opties, ANDERS_OPTIE] : null;
-  const gekozen = opties ? staat.keuze[id] : k.naar;
+  const gekozen = opties ? (opties.some(o => o.naar && o.naar === staat.keuze[id]) ? staat.keuze[id] : "") : k.naar;
   app.innerHTML = `
   <div class="pagina">
     <div class="kruim"><a href="#home">Ik loop vast</a> / ${esc(k.titel)}</div>
     <div class="eyebrow">${opties ? "Knooppunt" : "Direct hulp"}</div>
     <h1>${esc(k.titel)}</h1>
     <p class="lead">${esc(k.sub)}</p>
-    ${opties ? `<div class="vraagblok"><h2>${esc(k.vraag)}</h2><div class="opties" role="group">
+    ${opties ? `<div class="vraagblok"><h2 id="keuzevraag">${esc(k.vraag)}</h2><div class="opties" role="group" aria-labelledby="keuzevraag">
       ${opties.map((o,i)=> o.link
         ? `<a class="optie optielink" href="${esc(o.link)}"><span class="bol" aria-hidden="true"></span><span>${esc(o.label)}</span><span class="pijl" aria-hidden="true">&rarr;</span></a>`
         : `<button type="button" class="optie" data-i="${i}" aria-pressed="${!!o.naar && o.naar===gekozen}"><span class="bol" aria-hidden="true"></span>${esc(o.label)}</button>`).join("")}
     </div></div>` : ""}
-    <div id="uitkomst" aria-live="polite"></div>
+    <div id="uitkomst"></div><span class="sr" id="uitkomststatus" role="status"></span>
   </div>`;
   if (opties){
     app.querySelectorAll("button.optie").forEach(b => b.addEventListener("click", () => {
       const o = opties[+b.dataset.i];
       staat.keuze[id] = o.naar;
       app.querySelectorAll("button.optie").forEach(x => x.setAttribute("aria-pressed", x===b));
-      toonUitkomst(o.naar, k, true);
+      toonUitkomst(o.naar, k, true); $("#uitkomststatus").textContent = "Uitkomst hieronder: " + UITKOMSTEN[o.naar].titel;
     }));
   }
   if (gekozen) toonUitkomst(gekozen, k, false);
@@ -2322,7 +2498,7 @@ function toonUitkomst(uid, k, scroll){
   box.innerHTML = `
   <article class="uitkomst${u.urgent?" urgent":""}">
     <div class="kop">
-      <div class="eyebrow">${u.urgent ? "Sla de ladder over" : "Wat er waarschijnlijk speelt"}</div>
+      <div class="eyebrow">${u.urgent ? "Wat nu helpt" : "Wat er waarschijnlijk speelt"}</div>
       <h2>${esc(u.titel)}${tag(u.checken)}</h2>
       <p>${esc(u.speelt)}</p>
     </div>
@@ -2358,9 +2534,10 @@ function toonUitkomst(uid, k, scroll){
     const ja = b.dataset.h === "ja";
     const fb = `<p class="fbregel">Mis je iets in dit antwoord? <a href="#feedback" id="naarFeedback">Laat het weten</a>, dan wordt het kompas beter.</p>`;
     const h = $("#hielp");
-    if (ja){ h.innerHTML = "Mooi. Zet je stap nu, voordat je iets anders gaat doen."; return; }
+    if (ja){ h.innerHTML = u.urgent ? "Fijn. Je hoeft dit niet alleen te doen." : "Mooi. Zet je stap nu, voordat je iets anders gaat doen."; h.tabIndex = -1; h.focus({preventScroll:true}); return; }
     h.classList.add("open");
-    h.innerHTML = volgendeTredeHtml(u) + fb;
+    h.innerHTML = volgendeTredeHtml(u) + (u.urgent ? "" : fb);
+    h.tabIndex = -1; h.focus({preventScroll:true});
     const kn = h.querySelector("[data-trede-voor]");
     if (kn) kn.addEventListener("click", () => naarScherper(kn.dataset.tredeVoor));
     const nf = h.querySelector("#naarFeedback");
@@ -2392,18 +2569,18 @@ function viewFase(id){
   </div>
   ${f ? `
   <div class="fasegrid">
-    ${f.doen && f.doen.length ? `<div class="blok breed"><h3>Wat je in deze fase doet</h3><ul class="doen">${f.doen.map(t => { const d = t.indexOf(": "); return `<li><span>${d > 0 ? `<b>${esc(t.slice(0,d))}</b>${esc(t.charAt(d+2).toUpperCase() + t.slice(d+3))}` : esc(t)}</span></li>`; }).join("")}</ul></div>` : ""}
-    <div class="blok normaal"><h3>Wat normaal is</h3><p>${esc(f.normaal)}</p></div>
-    <div class="blok"><h3>Hier draait het om</h3><p>${esc(f.focus)}</p></div>
-    <div class="blok"><h3>Klaar om door te gaan als</h3>
+    ${f.doen && f.doen.length ? `<div class="blok breed"><h3 role="heading" aria-level="2">Wat je in deze fase doet</h3><ul class="doen">${f.doen.map(t => { const d = t.indexOf(": "); return `<li><span>${d > 0 ? `<b>${esc(t.slice(0,d))}</b>${esc(t.charAt(d+2).toUpperCase() + t.slice(d+3))}` : esc(t)}</span></li>`; }).join("")}</ul></div>` : ""}
+    <div class="blok normaal"><h3 role="heading" aria-level="2">Wat normaal is</h3><p>${esc(f.normaal)}</p></div>
+    <div class="blok"><h3 role="heading" aria-level="2">Hier draait het om</h3><p>${esc(f.focus)}</p></div>
+    <div class="blok"><h3 role="heading" aria-level="2">Klaar om door te gaan als</h3>
       <ul class="check">${f.klaar.map((c,i)=>`<li><label><input type="checkbox" id="klaar-${actief}-${i}" data-i="${i}" ${vinkjes.includes(i)?"checked":""}><span>${esc(vul(c))}</span></label></li>`).join("")}</ul>
       <div class="voortgang" id="vg"></div>
     </div>
-    <div class="blok"><h3>Valkuilen</h3><ul>${f.valkuil.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></div>
-    ${f.bijsturen ? `<div class="blok breed bijsturen"><h3>Bijsturen in deze fase</h3><p>${esc(f.bijsturen.tekst)}</p>${f.bijsturen.vragen ? vragenHtml(f.bijsturen.vragen) : ""}</div>` : ""}
+    <div class="blok"><h3 role="heading" aria-level="2">Valkuilen</h3><ul>${f.valkuil.map(v=>`<li>${esc(v)}</li>`).join("")}</ul></div>
+    ${f.bijsturen ? `<div class="blok breed bijsturen"><h3 role="heading" aria-level="2">Bijsturen in deze fase</h3><p>${esc(f.bijsturen.tekst)}</p>${f.bijsturen.vragen ? vragenHtml(f.bijsturen.vragen) : ""}</div>` : ""}
     ${actief === "verkennen" || actief === "maken" ? werkwijzeHtml(actief) : ""}
-    ${f.uitkomsten && f.uitkomsten.length ? `<div class="blok breed"><h3>Loop je hier vast?</h3><ul class="vastlinks">${f.uitkomsten.filter(id => UITKOMSTEN[id]).map(id => `<li><a href="#k-${knoopVan(id).id}" data-keuze="${id}">${esc(UITKOMSTEN[id].titel)}</a><small>${esc(knoopVan(id).titel)}</small></li>`).join("")}</ul></div>` : ""}
-    <div class="blok breed"><h3>Uit de GO-toolkit en je werkplek</h3>${chipsHtml([...f.toolkit, ...f.gebruik])}<p style="margin:12px 0 0; font-size:14px; color:var(--ink-3)">Weet je wat je moet maken, maar niet welk hulpmiddel erbij hoort? <a href="#wijzer">Open de hulpmiddelwijzer</a>.</p></div>
+    ${f.uitkomsten && f.uitkomsten.length ? `<div class="blok breed"><h3 role="heading" aria-level="2">Loop je hier vast?</h3><ul class="vastlinks">${f.uitkomsten.filter(id => UITKOMSTEN[id]).map(id => `<li><a href="#k-${knoopVan(id).id}" data-keuze="${id}">${esc(UITKOMSTEN[id].titel)}</a><small>${esc(knoopVan(id).titel)}</small></li>`).join("")}</ul></div>` : ""}
+    <div class="blok breed"><h3 role="heading" aria-level="2">Uit de GO-toolkit en je werkplek</h3>${chipsHtml([...f.toolkit, ...f.gebruik])}<p style="margin:12px 0 0; font-size:14px; color:var(--ink-3)">Weet je wat je moet maken, maar niet welk hulpmiddel erbij hoort? <a href="#wijzer">Open de hulpmiddelwijzer</a>.</p></div>
   </div>` : ""}`;
   bindRoute(app);
   app.querySelectorAll("[data-model]").forEach(b => b.addEventListener("click", () => { staat.model = b.dataset.model; opslag.set("model", staat.model); const y = scrollY; viewFase(actief); scrollTo(0, y); }));
@@ -2442,8 +2619,8 @@ function zonderVoorbeeld(s){
 function viewScherper(){
   staat.scherp = zonderVoorbeeld(staat.scherp);
   const s = staat.scherp;
-  if (!s.voorbeeld && !s.cluster && staat.mijn.cluster) s.cluster = staat.mijn.cluster;
-  if (!["ai","begeleider","coord"].includes(staat.voor)) staat.voor = "ai";
+  if (!s.voorbeeld && !s.cluster && !s.clusterZelf && staat.mijn.cluster) s.cluster = staat.mijn.cluster;
+  if (!["ai","begeleider","coord","mt"].includes(staat.voor)) staat.voor = "ai";
   const vb = voorbeeldScherp();
   const faseOpt = [["","Weet ik niet"],...faseIds.map(k=>[k,faseInfo(k).naam])];
   const clOpt = [["","Weet ik niet / geen cluster"],...CONFIG.clusters.map(c=>[c,c])];
@@ -2452,7 +2629,7 @@ function viewScherper(){
   <div class="pagina">
     <div class="eyebrow">Trede 3 van de hulpladder</div>
     <h1>Maak je vraag scherp</h1>
-    <p class="lead">Een scherpe vraag is het halve antwoord. Vul de velden in: je krijgt een prompt voor ChatGPT of Claude, of een bericht voor je stagebegeleider of clusterlead. Lukt het niet om een veld in te vullen? Dan is dat vaak je eigenlijke vraag.</p>
+    <p class="lead">Een scherpe vraag is het halve antwoord. Vul de velden in: je krijgt een prompt (een opdracht voor AI) voor ChatGPT of Claude, of een bericht voor je stagebegeleider of clusterlead. Lukt het niet om een veld in te vullen? Dan is dat vaak je eigenlijke vraag.</p>
   </div>
   <div class="scherp">
     <form id="sf" novalidate>
@@ -2481,21 +2658,15 @@ function viewScherper(){
       <div class="balkje">
         <div class="schakel" role="group" aria-label="Voor wie">
           <button type="button" data-voor="ai" aria-pressed="${staat.voor==="ai"}">Voor AI</button>
-          <button type="button" data-voor="begeleider" aria-pressed="${staat.voor==="begeleider"}">Voor je stagebegeleider</button>
+          <button type="button" data-voor="begeleider" aria-pressed="${staat.voor==="begeleider"}">Voor je ${isMbo() ? "praktijkopleider" : "stagebegeleider"}</button>
           <button type="button" data-voor="coord" aria-pressed="${staat.voor==="coord"}">Voor je clusterlead</button>
+          ${staat.voor==="mt" ? `<button type="button" data-voor="mt" aria-pressed="true">Voor een ander MT-lid</button>` : ""}
         </div>
-        <button type="button" class="knop" id="kopieer">Kopieer</button>
+        <button type="button" class="knop" id="kopieer">Kopieer</button><span class="sr" id="kopie-status" role="status"></span>
       </div>
       <p class="voorhint" id="voorhint"></p>
       <label class="optschakel" id="optbox" ${staat.voor==="ai" ? "" : "hidden"}><input type="checkbox" id="vs-opt" ${staat.opt ? "checked" : ""}><span><b>Optimaliseer mijn prompt</b><small>Het kompas zet je prompt om naar een verbeterde versie in de opbouw van de Prompt Optimizer: rol, context, jouw situatie, werkwijze en eisen aan het antwoord. Die staat hieronder, klaar om te kopiëren.</small></span></label>
-      <p class="voorhint" id="optnoot" hidden><b>Geoptimaliseerd.</b> Hieronder staat je prompt in de opbouw van de Prompt Optimizer. Wat je nog niet weet, staat erin als vraag aan de AI. Kopieer en open hem zoals altijd.</p>
-      <div class="optflow" id="optflow" hidden>
-        <div class="st" id="st1"><span class="n">1</span><div><b>Laat je prompt verbeteren</b><small>Opent de Prompt Optimizer van Fabian in ChatGPT. Je verbeteropdracht wordt gekopieerd: plak hem daar in het tekstvak en verstuur. Je krijgt een analyse en onderaan de verbeterde versie in een codeblok.</small>
-          <div class="rij"><a id="v-gpt" href="${esc(CONFIG.optimizerGpt || "https://chatgpt.com/")}" target="_blank" rel="noopener">Open de Prompt Optimizer in ChatGPT <span aria-hidden="true">&nearr;</span></a></div><small id="v-status" role="status"></small></div></div>
-        <div class="st" id="st2"><span class="n">2</span><div><label for="vs-verbeterd"><b>Plak de verbeterde versie hier</b></label><small>Kopieer het codeblok uit ChatGPT. Het hele antwoord plakken mag ook: de Vraagscherper haalt het laatste codeblok eruit.</small>
-          <textarea id="vs-verbeterd" placeholder="Plak hier de verbeterde prompt">${esc(staat.verbeterd.tekst || "")}</textarea></div></div>
-        <div class="st" id="st3"><span class="n">3</span><div><b>Stel je vraag met de verbeterde prompt</b><small>Kopieer hem hieronder en plak hem in ChatGPT of Claude.</small></div></div>
-      </div>
+      <p class="voorhint" id="optnoot" hidden><b>Geoptimaliseerd.</b> Hieronder staat je verbeterde prompt. Zie je nog [nog invullen] staan? Vul dat veld eerst in.</p>
       <pre id="uit" tabindex="0"></pre>
       <div class="openin" id="openin"><span>Kopieer en open</span><a id="naar-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT <span aria-hidden="true">&nearr;</span></a><a id="naar-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude <span aria-hidden="true">&nearr;</span></a><span id="open-status" role="status"></span></div>
       <div class="tips" id="tips"></div>
@@ -2503,7 +2674,7 @@ function viewScherper(){
   </div>
   <details class="poconfig" id="po-uitleg" ${staat.voor==="ai" ? "" : "hidden"}><summary>Wat doet de prompt optimizer?</summary>
     <p style="margin:10px 0 0">De Prompt Optimizer van Fabian beoordeelt een prompt op vijf punten: is de rol van de AI duidelijk, is de context compleet, is helder wat er uit moet komen, is er genoeg informatie, en wat kan er misgaan. Daarna herschrijft hij de prompt in een vaste opbouw.</p>
-    <p style="margin:10px 0 0">Met het vinkje aan doet het kompas dat voor je, met vaste regels in die opbouw: <b>rol van de AI</b>, <b>context</b>, <b>jouw situatie</b>, <b>werkwijze</b> en <b>eisen aan het antwoord</b>. Wat je nog niet hebt ingevuld of niet weet, zet het kompas erin als iets waar de AI naar mag vragen. Er gaat niets naar een andere dienst: de omzetting gebeurt hier, in de pagina.</p></details>`;
+    <p style="margin:10px 0 0">Met het vinkje aan doet het kompas dat voor je, met vaste regels in die opbouw: <b>rol van de AI</b>, <b>context</b>, <b>jouw situatie</b>, <b>werkwijze</b> en <b>eisen aan het antwoord</b>. Weet je je cluster of fase niet? Dan vraagt de AI ernaar. Andere lege velden vul je zelf nog in. Er gaat niets naar een andere dienst: de omzetting gebeurt hier, in de pagina.</p></details>`;
   const velden = ["cluster","fase","doel","geprobeerd","vraag"];
   const lees = () => { const n = {...s}; velden.forEach(v => n[v] = $("#vs-"+v).value); return n; };
   const render = () => {
@@ -2527,8 +2698,8 @@ ${n.knoop ? "Waar ik op vastloop: "+n.knoop+"\n" : ""}Wat ik wil bereiken: ${lee
 Wat ik al heb geprobeerd: ${leeg(n.geprobeerd)}
 Mijn vraag: ${leeg(n.vraag)}`;
     } else {
-      const beg = staat.voor === "begeleider", p = beg ? mijnBeg() : (MENSEN.find(m => m.cluster && m.cluster === n.cluster) || mijnLead());
-      txt = `Hoi ${p ? p.naam.split(" ")[0] : (beg ? "[naam stagebegeleider]" : "[naam clusterlead]")},
+      const beg = staat.voor === "begeleider", mt = staat.voor === "mt", p = mt ? null : beg ? mijnBeg() : leadVoor(n);
+      txt = `Hoi ${p ? p.naam.split(" ")[0] : (mt ? "[naam MT-lid]" : beg ? (isMbo() ? "[naam praktijkopleider]" : "[naam stagebegeleider]") : "[naam clusterlead]")},
 
 Ik loop vast en wil graag tien minuten met je sparren.
 
@@ -2546,74 +2717,46 @@ Groet,
     hint.hidden = staat.voor === "ai";
     hint.innerHTML = staat.voor === "begeleider"
       ? `<b>${isMbo() ? "Praktijkopleider" : "Stagebegeleider"}${mijnBeg() ? ": " + esc(mijnBeg().naam) : ""}</b> ${esc(ROL.begeleider)}`
-      : `<b>Clusterlead${(MENSEN.find(m => m.cluster && m.cluster === n.cluster) || mijnLead()) ? ": " + esc((MENSEN.find(m => m.cluster && m.cluster === n.cluster) || mijnLead()).naam) : ""}</b> ${esc(ROL.lead)}`;
+      : staat.voor === "mt" ? `<b>Ander MT-lid</b> Kies iemand die er vandaag is. <a href="#praktisch-rooster">Kijk wie er wanneer is</a>. Zeg erbij wat je al met je clusterlead of begeleider besproken hebt.`
+      : `<b>Clusterlead${leadVoor(n) ? ": " + esc(leadVoor(n).naam) : ""}</b> ${esc(ROL.lead)}`;
     const route = staat.voor === "ai" && staat.opt;
-    let wacht = false, aangevuld = false, verouderd = false;
-    $("#optflow").hidden = true; $("#optnoot").hidden = !route;
-    if (route){
-      txt = enhancedVersie(n, fase, cluster);
-    }
-    if (false){
-      const basis = txt, opdr = CONFIG.optimizerGpt ? verbeterOpdrachtGpt(basis) : verbeterOpdracht(basis); staat.laatsteBasis = basis;
-      const vst = $("#v-status"), vMelding = "Verbeteropdracht gekopieerd. Plak hem in het tekstvak van het nieuwe gesprek en verstuur."; vst.textContent = "";
-      kopieerBijOpenen($("#v-gpt"), opdr, vst, vMelding);
-      const geplakt = schoonGeplakt($("#vs-verbeterd").value);
-      if (geplakt){
-        txt = geplakt;
-        if (!/eindproduct/i.test(txt)) { txt += "\n\n" + VASTE_AFSPRAKEN; aangevuld = true; }
-        verouderd = !!staat.verbeterd.basis && staat.verbeterd.basis !== basis;
-        if (verouderd){   // je vraag is veranderd: de oude verbeterde prompt hoort er niet meer bij
-          staat.verbeterd = {tekst:"", basis:""}; opslag.set("verbeterd", staat.verbeterd);
-          $("#vs-verbeterd").value = ""; txt = ""; aangevuld = false;
-        }
-      }
-      if (!txt || verouderd) { wacht = true; txt = "Doe eerst stap 1 en 2. Daarna staat hier je verbeterde prompt, klaar om te kopiëren of direct te openen."; }
-      $("#st1").classList.toggle("klaar", !wacht); $("#st2").classList.toggle("klaar", !wacht);
-    }
-    staat.wacht = wacht;
+    $("#optnoot").hidden = !route;
+    if (route) txt = enhancedVersie(n, fase, cluster);
     $("#uit").textContent = txt;
-    $("#uit").classList.toggle("wacht", wacht);
-    $("#openin").hidden = staat.voor !== "ai" || wacht;
+    $("#openin").hidden = staat.voor !== "ai"; $("#kopieer").textContent = "Kopieer";
+    const pii = staat.voor === "ai" && persoonsgegevens([n.doel, n.geprobeerd, n.vraag].join(" ; "));
+    staat.pii = pii; staat.piiZeker = false;
     const st = $("#open-status"), klaarMelding = route ? "Verbeterde prompt gekopieerd. Plak hem in het tekstvak van het nieuwe gesprek en verstuur." : "Prompt gekopieerd. Plak hem in het tekstvak van het nieuwe gesprek en verstuur.";
     st.textContent = "ChatGPT of Claude opent met een leeg tekstvak. Je prompt is dan gekopieerd: plak hem daar en verstuur.";
-    kopieerBijOpenen($("#naar-gpt"), txt, st, klaarMelding, $("#uit")); kopieerBijOpenen($("#naar-claude"), txt, st, klaarMelding, $("#uit"));
+    kopieerBijOpenen($("#naar-gpt"), txt, st, klaarMelding, $("#uit"), pii); kopieerBijOpenen($("#naar-claude"), txt, st, klaarMelding, $("#uit"), pii);
     const tips = [];
-    const alles = [n.doel, n.geprobeerd, n.vraag, route && !wacht ? txt : ""].join(" ");   // ook de geplakte verbeterde prompt
-    const pii = staat.voor === "ai" && /@|\b0?6[\s-]?\d{8}\b|\b\d{6,}\b/.test(alles);
     if (pii){
-      tips.unshift(["p","Er lijkt een mailadres, telefoonnummer of studentnummer in te staan. Haal die en ook namen van mensen weg voordat je dit in AI plakt. Zolang het erin staat, gaat je prompt niet automatisch mee naar ChatGPT of Claude."]);
-      ["#naar-gpt","#naar-claude"].forEach(q => { const a = $(q); if (a) a.href = a.href.split("?")[0]; });
-      st.textContent = "Let op: haal eerst de persoonsgegevens weg. ChatGPT en Claude openen nu met een leeg tekstvak.";
+      tips.push(["p","Er lijkt een mailadres, telefoonnummer of studentnummer in te staan. Haal dat weg, en ook namen van mensen, voordat je dit in AI zet."]);
+      st.textContent = "Let op: haal eerst de persoonsgegevens weg. Tot die tijd wordt je prompt niet zomaar gekopieerd.";
     }
     if (!n.geprobeerd.trim()){ if (n.doel.trim() || n.vraag.trim()) tips.push(["w","Nog niets geprobeerd? Kijk eerst bij de knooppunten, dan heb je iets om over te praten."]); }
     else if (n.geprobeerd.trim().length < 40) tips.push(["w","Beschrijf ook wat er gebeurde toen je het probeerde. Juist dat helpt de ander."]);
     if (n.vraag.trim() && !n.vraag.trim().endsWith("?")) tips.push(["w","Je vraag eindigt niet op een vraagteken. Wat wil je precies weten?"]);
     if (n.vraag.length > 220) tips.push(["w","Je vraag is lang. Zit er meer dan één vraag in? Kies de belangrijkste."]);
     if (/^(hoe moet|wat moet)/i.test(n.vraag.trim())) tips.push(["w","'Wat moet ik doen' legt de keuze bij een ander. Probeer: 'Ik twijfel tussen A en B, omdat ...'"]);
+    const mist = [["doel","wat je wilt bereiken"],["geprobeerd","wat je al hebt geprobeerd"],["vraag","je vraag"]].filter(([v]) => !n[v].trim()).map(([,t]) => t);
+    if (route && mist.length) tips.push(["w","Vul nog in: " + mist.join(", ") + ". Dan wordt je prompt pas echt goed."]);
     if (!tips.length && n.vraag.trim()) tips.push(["g","Je vraag is concreet. Ga ermee aan de slag."]);
-    if (route && wacht) tips.push(["i","Is het tekstvak in ChatGPT leeg? Dat klopt. Je verbeteropdracht is bij het openen gekopieerd: plak hem erin en verstuur."]);
-    if (route && verouderd) tips.push(["p","Je vraag is veranderd, daarom is de vorige verbeterde prompt weggehaald. Laat je nieuwe vraag opnieuw verbeteren in stap 1."]);
-    if (route && aangevuld) tips.push(["i","In de verbeterde versie ontbrak de afspraak dat AI geen eindproduct voor je maakt. Die staat er nu onderaan bij."]);
-    if (route) tips.push(["g","Je prompt staat nu in de opbouw van de Prompt Optimizer: duidelijke rol, context, jouw situatie, werkwijze en eisen aan het antwoord."]);
+    if (route && !mist.length && !pii) tips.push(["g","Je prompt staat nu in de opbouw van de Prompt Optimizer: duidelijke rol, context, jouw situatie, werkwijze en eisen aan het antwoord."]);
     $("#tips").innerHTML = tips.map(([c,t])=>`<div><span class="${c}">${({g:"Goed", w:"Tip", i:"Daarna", p:"Let op"})[c]}</span><span>${esc(t)}</span></div>`).join("");
   };
   velden.forEach(v => $("#vs-"+v).addEventListener("input", () => { if (s.vorigeVraag && ["doel","geprobeerd","vraag"].includes(v)){ s.vorigeVraag = false; const el = $("#vorige"); if (el) el.hidden = true; } render(); }));
-  ["cluster","fase"].forEach(v => $("#vs-"+v).addEventListener("change", render));
+  ["cluster","fase"].forEach(v => $("#vs-"+v).addEventListener("change", () => { if (v === "cluster") s.clusterZelf = true; render(); }));
   app.querySelectorAll("[data-voor]").forEach(b => b.addEventListener("click", () => {
     staat.voor = b.dataset.voor; opslag.set("voor", staat.voor);
     app.querySelectorAll("[data-voor]").forEach(x => x.setAttribute("aria-pressed", x===b));
     $("#optbox").hidden = staat.voor !== "ai"; $("#po-uitleg").hidden = staat.voor !== "ai"; render();
   }));
   $("#vs-opt").addEventListener("change", e => { staat.opt = e.target.checked; opslag.set("opt", staat.opt); render(); });
-  $("#vs-verbeterd").addEventListener("input", () => {
-    staat.verbeterd = { tekst: $("#vs-verbeterd").value, basis: "" };
-    render(); // eerst opnieuw opbouwen zonder basis, dan de huidige basis vastleggen
-    staat.verbeterd.basis = staat.laatsteBasis || ""; opslag.set("verbeterd", staat.verbeterd); render();
-  });
-  // Maak alles leeg: wist ook de geplakte verbeterde prompt. Staat er eigen tekst, dan eerst een bevestiging.
+  // Maak alles leeg. Staat er eigen tekst, dan eerst een bevestiging.
   const lb = $("#leeg"); let leegZeker = 0;
   if (lb) lb.addEventListener("click", () => {
-    const n = lees(), eigen = [n.doel, n.geprobeerd, n.vraag, $("#vs-verbeterd").value].some(t => t.trim());
+    const n = lees(), eigen = [n.doel, n.geprobeerd, n.vraag].some(t => t.trim());
     if (eigen && !leegZeker){
       lb.textContent = "Zeker weten? Klik nog een keer";
       leegZeker = setTimeout(() => { leegZeker = 0; lb.textContent = "Maak alles leeg"; }, 5000);
@@ -2621,16 +2764,16 @@ Groet,
     }
     clearTimeout(leegZeker); leegZeker = 0;
     staat.scherp = leegScherp(); opslag.set("scherp", staat.scherp);
-    staat.verbeterd = {tekst:"", basis:""}; opslag.set("verbeterd", staat.verbeterd);
     viewScherper(); $("#leeg-status").textContent = eigen ? "Alles is leeggemaakt." : ""; $("#vs-doel").focus();
   });
   const kw = $("#knoopweg");
   if (kw) kw.addEventListener("click", () => { const n = lees(); n.knoop = ""; staat.scherp = n; opslag.set("scherp", n); viewScherper(); });
   $("#kopieer").addEventListener("click", async (e) => {
     const b = e.currentTarget, txt = $("#uit").textContent;
-    if (staat.wacht){ b.textContent = "Plak eerst de verbeterde versie"; setTimeout(()=> b.textContent = "Kopieer", 2200); $("#vs-verbeterd").focus(); return; }
-    try { await navigator.clipboard.writeText(txt); b.textContent = "Gekopieerd"; }
-    catch(err){ const r = document.createRange(); r.selectNodeContents($("#uit")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Tekst geselecteerd. Kopieer hem nu zelf."; }
+    const zeg = t => { b.textContent = t; $("#kopie-status").textContent = t; };
+    if (staat.pii && !staat.piiZeker){ staat.piiZeker = true; zeg("Persoonsgegevens! Toch kopiëren?"); setTimeout(() => { if (b.textContent.startsWith("Persoons")){ b.textContent = "Kopieer"; staat.piiZeker = false; } }, 6000); return; }
+    try { await navigator.clipboard.writeText(txt); zeg("Gekopieerd"); }
+    catch(err){ const r = document.createRange(); r.selectNodeContents($("#uit")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); zeg("Tekst geselecteerd. Kopieer hem nu zelf."); }
     setTimeout(()=> b.textContent = "Kopieer", 3500);
   });
   render();
@@ -2648,7 +2791,7 @@ function viewFaq(open){
     ${f.naar ? `<p><a href="#k-${knoopVan(f.naar).id}" data-keuze="${f.naar}">Lees wat je nu kunt doen</a> <small style="color:var(--ink-2)">(gaat naar Ik loop vast)</small></p>` : ""}
     ${f.bron ? `<div class="chips">${bronChip(f.bron)}</div>` : ""}${f.bronnen ? chipsHtml(f.bronnen) : ""}</div></details>`).join("")}</div>`;
   app.querySelectorAll("[data-keuze]").forEach(a => a.addEventListener("click", () => { const k = knoopVan(a.dataset.keuze); staat.keuze[k.id] = a.dataset.keuze; }));
-  if (open !== undefined){ const el = $("#faq-"+open); if (el) el.scrollIntoView({block:"center"}); }
+  if (open !== undefined){ const el = $("#faq-"+open); if (el) el.scrollIntoView({block:"start"}); }
 }
 
 function viewWijzer(nr){
@@ -2660,7 +2803,7 @@ function viewWijzer(nr){
     <h1>Welk hulpmiddel hoort bij wat je moet maken?</h1>
     <p class="lead">Kies wat je moet maken of doen. Je ziet welk hulpmiddel uit de GO-toolkit erbij past, in welke rubriek het staat en waar je mee begint.</p>
   </div>
-  ${CONFIG.wijzerTest ? `<div class="testbalk"><b>Testversie.</b> De taken en koppelingen zijn een eerste opzet. Namen en nummers van de hulpmiddelen volgen de GO-toolkit zodra die lijst er is.</div>` : ""}
+  ${CONFIG.wijzerTest ? `<div class="testbalk"><b>Testversie.</b> De taken en koppelingen zijn een eerste opzet. Mis je een taak? <a href="#feedback">Laat het weten</a>.</div>` : ""}
   <div class="wijzer">
     <div>
       <div class="search">
@@ -2732,7 +2875,7 @@ function viewPraktisch(deel){
     <h2>Wie doet wat${tag(!CONFIG.wieTekstenBevestigd)}</h2>
     <p class="lead">Samen vormen zij het MT van de Green Office. De clusterleads sturen elk een cluster aan.</p>
     <ul class="mensen">${MENSEN.map(m => `<li>
-      <b>${esc(m.naam)}</b><span>${esc(m.rol)}</span>${m.wat ? [].concat(m.wat).map(p => `<span class="menswat">${esc(p)}</span>`).join("") : ""}${m.extra ? `<small class="mensextra">${esc(m.extra)}</small>` : ""}
+      <b>${esc(m.naam)}</b><span>${esc(m.rol)}</span>${[].concat(m.wat || []).slice(0,1).map(p => `<span class="menswat">${esc(p)}</span>`).join("")}${[].concat(m.wat || []).length > 1 ? `<details class="mensmeer"><summary><span class="meer">Lees meer${m.meer ? ": " + esc(m.meer) : ""}</span><span class="minder">Lees minder</span><span class="sr"> over ${esc(m.naam)}</span></summary>${m.wat.slice(1).map(p => `<span class="menswat">${esc(p)}</span>`).join("")}</details>` : ""}${m.extra ? `<small class="mensextra">${esc(m.extra)}</small>` : ""}
       ${(beg && m.id === beg.id) || (lead && m.id === lead.id) ? `<span class="badges">${beg && m.id === beg.id ? `<span class="badge">${isMbo() ? "Jouw praktijkopleider" : "Jouw stagebegeleider"}</span>` : ""}${lead && m.id === lead.id ? '<span class="badge">Jouw clusterlead</span>' : ""}</span>` : ""}
     </li>`).join("")}</ul>
   </section>
@@ -2830,7 +2973,7 @@ function viewFeedback(){
   const opgeslagen = opslag.get("feedback", null);
   const d = Object.assign({over:"", hielp:"", mis:"", wens:""}, opgeslagen && typeof opgeslagen === "object" ? opgeslagen : {});
   if (staat.feedbackOver){ d.over = staat.feedbackOver; staat.feedbackOver = ""; }
-  const onderwerpen = ["Het kompas in het algemeen", ...KNOOPPUNTEN.map(k => k.titel), NOOD.titel, "Waar sta ik", "Vraagscherper", "Hulpmiddelwijzer", "Praktisch", "Veelgestelde vragen"];
+  const onderwerpen = ["Het kompas in het algemeen", ...KNOOPPUNTEN.map(k => k.titel), "Waar sta ik", "Vraagscherper", "Hulpmiddelwijzer", "Praktisch", "Veelgestelde vragen"];
   if (d.over && !onderwerpen.includes(d.over)) onderwerpen.unshift(d.over);
   const naam = CONFIG.feedbackNaar || "de beheerder van het kompas";
   app.innerHTML = `
@@ -2838,7 +2981,7 @@ function viewFeedback(){
   <div class="pagina">
     <div class="eyebrow">Feedback op het kompas</div>
     <h1>Mis je iets in het kompas?</h1>
-    <p class="lead">Vul in wat je miste of wat niet klopte. Het kompas maakt er een bericht van dat je via Berichten in de Green Office-app naar ${esc(naam)} stuurt. Zo wordt het kompas beter voor de volgende stagiair.</p>
+    <p class="lead">Vul in wat je miste of wat niet klopte. Het kompas maakt er een bericht van dat je via Berichten in de Green Office-app naar ${esc(naam)} stuurt. Zo wordt het kompas beter voor de volgende stagiair. Schrijf hier niets persoonlijks. Heb je hulp nodig? <a href="#k-persoonlijk">Begin dan hier</a>.</p>
   </div>
   <div class="scherp">
     <form id="fbform" novalidate>
@@ -2877,7 +3020,7 @@ Groet,
     const tips = [];
     if (!n.mis.trim()) tips.push(["w","Vul in wat je miste of wat niet klopte. Dat is het belangrijkste deel."]);
     else if (n.mis.trim().length < 30) tips.push(["w","Beschrijf ook waar je zocht en wat je verwachtte te vinden. Dan is het makkelijker te verbeteren."]);
-    if (/@|\b0?6[\s-]?\d{8}\b|\b\d{6,}\b/.test(n.mis + " " + n.wens)) tips.push(["w","Er lijkt een mailadres, telefoonnummer of studentnummer in te staan. Laat persoonsgegevens weg."]);
+    if (persoonsgegevens(n.mis + " " + n.wens)) tips.push(["w","Er lijkt een mailadres, telefoonnummer of studentnummer in te staan. Laat persoonsgegevens weg."]);
     if (!tips.length) tips.push(["g","Je bericht is klaar. Kopieer het en stuur het in de Green Office-app."]);
     $("#fb-tips").innerHTML = tips.map(([c,t]) => `<div><span class="${c}">${c === "g" ? "Goed" : "Tip"}</span><span>${esc(t)}</span></div>`).join("");
   };
@@ -2889,7 +3032,6 @@ Groet,
     render();
   }));
   kopieerKnop($("#fb-kopie"), () => $("#fb-uit").textContent, $("#fb-uit"));
-  $("#fb-kopie").addEventListener("click", () => { $("#fb-status").textContent = "Open nu Berichten en plak je bericht in een gesprek met " + naam + "."; });
   $("#fb-leeg").addEventListener("click", () => { opslag.set("feedback", null); viewFeedback(); $("#fb-mis").focus(); });
   render();
 }
@@ -3029,12 +3171,12 @@ app.addEventListener("click", onthoudFocus, true);
 /* Sneltoetsen: / zet de cursor in het zoekveld, Escape sluit film of welkomstscherm */
 document.addEventListener("keydown", e => {
   if (e.key === "Escape"){
-    if (!$("#film").hidden) sluitFilm();
-    else if (!$("#welkom").hidden && !$("#welkom").classList.contains("weg")) sluitWelkom();
+    if ($("#film").open) return;   // het filmvenster sluit zichzelf
+    if (!$("#welkom").hidden && !$("#welkom").classList.contains("weg")) sluitWelkom();
     return;
   }
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
-  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || !$("#welkom").hidden || !$("#film").hidden) return;
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || !$("#welkom").hidden || $("#film").open) return;
   e.preventDefault();
   const z = $("#zoek");
   if (z) z.focus(); else { staat.zoekFocus = true; location.hash = "home"; }
@@ -3047,19 +3189,19 @@ function achtergrond(uit){ ["zij","inhoud"].forEach(id => { const el = document.
 function openFilm(van){
   filmTerug = van || null;
   if (video.hidden){ video.hidden = false; $("#film-fout").hidden = true; video.load(); }   // na een fout opnieuw proberen
-  film.hidden = false; achtergrond(true); $("#welkom").inert = true;
+  if (film.showModal) film.showModal(); else film.setAttribute("open", "");
   $("#film-dicht").focus();
   const p = video.play(); if (p && p.catch) p.catch(() => {});
 }
-function sluitFilm(){
-  video.pause(); film.hidden = true;
-  $("#welkom").inert = false;
-  if ($("#welkom").hidden) achtergrond(false);
+function sluitFilm(){ if (film.close) film.close(); else { film.removeAttribute("open"); filmDicht(); } }
+function filmDicht(){
+  video.pause();
   if (filmTerug && filmTerug.focus) filmTerug.focus();
 }
 video.addEventListener("error", () => { video.hidden = true; $("#film-fout").hidden = false; });
 document.querySelectorAll("[data-film]").forEach(b => b.addEventListener("click", () => openFilm(b)));
 $("#film-dicht").addEventListener("click", sluitFilm);
+film.addEventListener("close", filmDicht);   // ook na Escape, waar de focus ook staat
 film.addEventListener("click", e => { if (e.target === film) sluitFilm(); });
 
 /* Focus op de hoofdkop van de pagina: zo weet een schermlezer dat de pagina is gewisseld */
@@ -3132,12 +3274,12 @@ function naRoute(anim, oud){
   const doel = actief ? NAVHOEK[actief.dataset.nav] : 330;
   logoHoek += ((doel - logoHoek) % 360 + 360) % 360;
   const naald = document.getElementById("logonaald"); if (naald) naald.style.setProperty("--hoek", logoHoek + "deg");
-  if (actief && actief.scrollIntoView && innerWidth <= 1020) actief.scrollIntoView({block:"nearest", inline:"center"});
+  if (actief && innerWidth <= 1020){ const m = actief.parentElement; m.scrollLeft = actief.offsetLeft - m.offsetLeft - (m.clientWidth - actief.offsetWidth) / 2; }   // alleen het menu, niet de pagina
   if (anim){ app.classList.remove("binnen"); void app.offsetWidth; }
   app.classList.add("binnen");
   clearTimeout(binnenKlaar); binnenKlaar = setTimeout(() => app.classList.remove("binnen"), 900);
 }
-window.addEventListener("hashchange", e => { clearTimeout(draaiTimer); naRoute(true, hashVan(e.oldURL)); });
+window.addEventListener("hashchange", e => { clearTimeout(draaiTimer); if (film.open){ filmTerug = null; sluitFilm(); } naRoute(true, hashVan(e.oldURL)); });
 naRoute(false, "");
 
 </script>
